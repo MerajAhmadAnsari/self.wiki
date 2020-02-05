@@ -11,4 +11,12 @@
 3. GenerationType.SEQUENCE
 * Used select statement to fetch last saved primary key and then generate new one.
 * No performance impact
-* Client can define custom schema of their choice-
+* Client can define custom schema of their choice
+ 
+|   DB name        |AUTO       |        IDENTITY           |              SEQUENCE       |     Table       |
+-------------------|-----------|---------------------------|-----------------------------|------------------
+|   Oracle         | ---       |        No                 |             Yes             |                 | -------------------|-----------|---------------------------|-----------------------------|------------------
+|   PostgreSQL     | ---       |        Yes                |             Yes             |                 | -------------------|-----------|---------------------------|-----------------------------|------------------
+|   MySQL          | ---       |        Yes                |             Yes             |                 | -------------------|-----------|---------------------------|-----------------------------|------------------
+|  SQL Server      | ---       |        Yes                |             --              |                 | -------------------|-----------|---------------------------|-----------------------------|------------------
+|   H2             | ---       |        Yes                |             ---             |                 |
