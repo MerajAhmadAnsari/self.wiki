@@ -12,6 +12,10 @@
 * PerProvider must assign primary key by using DB sequence
 * No performance impact
 * Client can define custom schema of their choice
+* Client can define sequence like -
+`CREATE SEQUENCE emp_sequence`
+      `INCREMENT BY 1`
+      `START WITH 1`
 4. GenerationType.TABLE
 * Slow and rarely used nowdays.
 * * PerProvider must assign primary key by using DB table
