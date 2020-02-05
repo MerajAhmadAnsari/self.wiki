@@ -6,15 +6,15 @@
 *  delegate responsibility to persistence provider to decide best strategy. 
 * Normally persistence provider choose SEQUENCE
 2. GenerationType.IDENTITY
-* Auto increment based based on the DB
+* PerProvider must assign primary key by using DB identity column
 * For DB point of view it is very good/easy but If used then persistence provider may face Performance hit because it disable batch updates.
 3. GenerationType.SEQUENCE
-* Used select statement to fetch last saved primary key and then generate new one.
+* PerProvider must assign primary key by using DB sequence
 * No performance impact
 * Client can define custom schema of their choice
 4. GenerationType.TABLE
 * Slow and rarely used nowdays.
-* it simulates sequence.
+* * PerProvider must assign primary key by using DB table
 
 |   DB name        |AUTO       |        IDENTITY           |              SEQUENCE       |     Table       |
 -------------------|-----------|---------------------------|-----------------------------|------------------
