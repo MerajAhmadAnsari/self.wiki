@@ -66,5 +66,23 @@ Instead of creating new "address_id" column in owning entity, mark primary key o
     `private User user;`
 
 3. Using a join table-
+This depicts non mandatory relationship. Think about user and workstation entity where an user can have/have not workstation and vice versa.
+
+![1-1 mapping image](https://www.baeldung.com/wp-content/uploads/2018/12/1-1-JT.png)
+
+Use Join table to depict optional 1-1 relationship.
+* Owning entity can have following fields-
+    `@OneToOne(cascade = CascadeType.ALL)`
+    `@JoinTable(name = "emp_workstation", `
+      `joinColumns = `
+        `{ @JoinColumn(name = "employee_id", referencedColumnName = "id") },`
+      `inverseJoinColumns = `
+        `{ @JoinColumn(name = "workstation_id", referencedColumnName = "id") })`
+    `private WorkStation workStation;`
+
+* Non owning entity can have -
+   ` @OneToOne(mappedBy = "workStation")`
+    `private Employee employee;`
+
 ### One to many mapping
 ### Many to many mapping
