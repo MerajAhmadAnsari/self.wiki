@@ -33,15 +33,6 @@
 There are 3 ways to handle 1-1 mapping-
 1. Using a foreign key-
 
-
-|       USER| Table    |
-------------|-----------
-|   id      |   INT    |
-------------|-----------
-|  name     |char(64)  |
-------------|-----------
-|address_id |  INT     | 
-
 Lets consider the relation ship between user and address. A user can have 1 address. An address can be a independent entity  but a user can not exist without address. So that means user is owning address entity.
 * Define non owning entity object(Address) in owning entity
 * Annotate newly defined non owning entity with @OneToOne annotation in owning entity(User)
