@@ -32,6 +32,7 @@
 ### One to One mapping
 There are 3 ways to handle 1-1 mapping-
 1. Using a foreign key-
+![1-1 mapping image](https://www.baeldung.com/wp-content/uploads/2018/12/1-1_FK.png)
 
 Lets consider the relation ship between user and address. A user can have 1 address. An address can be a independent entity  but a user can not exist without address. So that means user is owning address entity.
 * Define non owning entity object(Address) in owning entity
@@ -47,7 +48,22 @@ Lets consider the relation ship between user and address. A user can have 1 addr
 **Problem ** with this approach is to use one unwanted foreign key reference column in owning entity
 
 2. Using a shared Primary key-
+![1-1 mapping image](https://www.baeldung.com/wp-content/uploads/2018/12/1-1-SK.png)
+
 Instead of creating new "address_id" column in owning entity, mark primary key of non owning entity as foreign key of owning entity.
+* At owning side, define non owning entity with @OneToOne(mappedBy = "<reference of owning entity in Non owning entity>") annotation -
+`    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)`
+    `private Address address;`
+* At non owning side, define primary key without any generation strategy-
+   `public class Address { `
+    `@Id`
+    `@Column(name = "id")`
+    `private Long id;`
+
+* Define owning entity in non woning entity with @OneToOne and @MapsId annotation-
+`    @OneToOne`
+`    @MapsId`
+    `private User user;`
 
 3. Using a join table-
 ### One to many mapping
