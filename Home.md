@@ -36,7 +36,14 @@ Lets consider the relation ship between user and address. A user can have 1 addr
 * Define non owning entity object(Address) in owning entity
 * Annotate newly defined non owning entity with @OneToOne annotation in owning entity(User)
 * Define @JoinColumn(name = "<foreign_key_column_name>", referencedColumnName = "<non owning entity primary key name>") annotation in owning entity(User) 
+    `@OneToOne(cascade = CascadeType.ALL)`
+    `@JoinColumn(name = "address_id", referencedColumnName = "id")`
+    `private Address address;`
 * Define Owning entity object in non owning entity and annotate it with @OneToOne(mappedBy = "<name of owning entity's non owning object name>")
+    `@OneToOne(mappedBy = "address")`
+    `private User user;`
+
+**Problem **with this approach is to use one unwanted foreign key reference column in owning entity
 
 2. Using a shared Primary key-
 3. Using a join table-
