@@ -29,8 +29,16 @@
 |   H2             | ---       |        Yes                |             ---             |                 |
 
 ## Mapping
-1. One to One mapping
+### One to One mapping
+There are 3 ways to handle 1-1 mapping-
+1. Using a foreign key-
+Lets consider the relation ship between user and address. A user can have 1 address. An address can be a independent entity  but a user can not exist without address. So that means user is owning address entity.
+* Define non owning entity object(Address) in owning entity
+* Annotate newly defined non owning entity with @OneToOne annotation in owning entity(User)
+* Define @JoinColumn(name = "<foreign_key_column_name>", referencedColumnName = "<non owning entity primary key name>") annotation in owning entity(User) 
+* Define Owning entity object in non owning entity and annotate it with @OneToOne(mappedBy = "<name of owning entity's non owning object name>")
 
-2. One to many mapping
-
-3. Many to many mapping
+2. Using a shared Primary key-
+3. Using a join table-
+### One to many mapping
+### Many to many mapping
