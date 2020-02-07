@@ -88,3 +88,17 @@ Use Join table to depict optional 1-1 relationship.
 
 ### One to many mapping
 ### Many to many mapping
+
+# Spring Actuator
+* Add following dependency-
+`<dependency>`
+  `<groupId>org.springframework.boot</groupId>`
+  `<artifactId>spring-boot-starter-actuator</artifactId>`
+  `<version>1.4.2.RELEASE</version>`
+`</dependency>`
+
+*Following are the important endpointgs-
+1. /health – Shows application health information (a simple ‘status’ when accessed over an unauthenticated connection or full message details when authenticated). It is not sensitive by default.
+2. /info – Displays arbitrary application info. Not sensitive by default.
+3. /metrics – Shows ‘metrics’ information for the current application. It is also sensitive by default.
+4. /trace – Displays trace information (by default the last few HTTP requests). 
