@@ -68,12 +68,17 @@ Lets consider the relation ship between user and address. A user can have 1 addr
 * Define non owning entity object(Address) in owning entity
 * Annotate newly defined non owning entity with @OneToOne annotation in owning entity(User)
 * Define @JoinColumn(name = "<foreign_key_column_name>", referencedColumnName = "<non owning entity primary key name>") annotation in owning entity(User) 
-    `@OneToOne(cascade = CascadeType.ALL)`
-    `@JoinColumn(name = "address_id", referencedColumnName = "id")`
-    `private Address address;`
+
+```
+    @OneToOne(cascade = CascadeType.ALL)
+    @JoinColumn(name = "address_id", referencedColumnName = "id")
+    private Address address;
+```
 * Define Owning entity object in non owning entity and annotate it with @OneToOne(mappedBy = "<name of owning entity's non owning object name>")
-    `@OneToOne(mappedBy = "address")`
-    `private User user;`
+```
+    @OneToOne(mappedBy = "address")
+    private User user;
+```
 
 **Problem ** with this approach is to use one unwanted foreign key reference column in owning entity
 
@@ -83,18 +88,24 @@ Lets consider the relation ship between user and address. A user can have 1 addr
 
 Instead of creating new "address_id" column in owning entity, mark primary key of non owning entity as foreign key of owning entity.
 * At owning side, define non owning entity with @OneToOne(mappedBy = "<reference of owning entity in Non owning entity>") annotation -
-`    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)`
-    `private Address address;`
+```
+    @OneToOne(mappedBy = "user", cascade = CascadeType.ALL)
+    `private Address address;
+```
 * At non owning side, define primary key without any generation strategy-
-   `public class Address { `
-    `@Id`
-    `@Column(name = "id")`
-    `private Long id;`
+```
+   public class Address { 
+   @Id
+   @Column(name = "id")
+   private Long id;
+```
 
 * Define owning entity in non woning entity with @OneToOne and @MapsId annotation-
-`    @OneToOne`
-`    @MapsId`
-    `private User user;`
+```
+    @OneToOne
+    @MapsId
+    private User user;
+```
 
 3. Using a join table-
 This depicts non mandatory relationship. Think about user and workstation entity where an user can have/have not workstation and vice versa.
@@ -103,18 +114,21 @@ This depicts non mandatory relationship. Think about user and workstation entity
 
 Use Join table to depict optional 1-1 relationship.
 * Owning entity can have following fields-
-
-    `@OneToOne(cascade = CascadeType.ALL)`
-    `@JoinTable(name = "emp_workstation", `
-      `joinColumns = `
-        `{ @JoinColumn(name = "employee_id", referencedColumnName = "id") },`
-      `inverseJoinColumns = `
-        `{ @JoinColumn(name = "workstation_id", referencedColumnName = "id") })`
-    `private WorkStation workStation;`
+```
+    @OneToOne(cascade = CascadeType.ALL)`
+    @JoinTable(name = "emp_workstation", `
+      joinColumns = `
+        { @JoinColumn(name = "employee_id", referencedColumnName = "id") },
+          inverseJoinColumns = 
+        { @JoinColumn(name = "workstation_id", referencedColumnName = "id") })
+    private WorkStation workStation;
+```
 
 * Non owning entity can have -
-   ` @OneToOne(mappedBy = "workStation")`
-    `private Employee employee;`
+```
+    @OneToOne(mappedBy = "workStation")
+    private Employee employee;
+```
 
 ### One to many mapping
 * Lets consider the example of "Order" and "OrderItem" table. User table rows can refer one role table entity
@@ -124,59 +138,63 @@ Use Join table to depict optional 1-1 relationship.
 1. Unidirectional Many to One
 
 * Lets assume OrderItem entity represent "many" side owns the foreign key of "one" side(here Order)
-`@Entiry`
-`public class OrdeItem{`
+```
+@Entiry
+public class OrdeItem{
 
-`@ManyToOne`
-`private Order order;//Note-1/2`
-`--------------------`
-`--------------------`
-`}`
+@ManyToOne
+private Order order;//Note-1/2
+--------------------
+--------------------
+}
+```
 
 Note 1 - By default Hibernate will create foreign key relation ship based on <Entity name>_<pk name> So hibernate will create a new column "order_id" representing as the foreign key relationship
 
 Note 2 - In case custom foreign key column name instead of "order_id", use @JoinColumn(name = "<custom column name>"). 
 e.g. - 
 
-
-`@Entiry`
-`public class OrdeItem{`
-`@ManyToOne`
-`@JoinColumn(name = "fk_order")`
-`private Order order;//Note-1/2`
-`……………………………………………………………………………………`
-`……………………………………………………………………………………`
-`}`
+```
+@Entiry
+public class OrdeItem{
+@ManyToOne
+@JoinColumn(name = "fk_order")
+private Order order;
+……………………………………………………………………………………
+……………………………………………………………………………………
+}
+```
 
 * To save data, use following code-
-
-`Order o = em.find(Order.class, 1L);`
- 
-`OrderItem i = new OrderItem();`
-`i.setOrder(o);`
- 
-`em.persist(i);`
-
+```
+Order o = em.find(Order.class, 1L); 
+OrderItem i = new OrderItem();
+i.setOrder(o); 
+em.persist(i);
+```
 2. Unidirectional One to Many
 
 * Define entity like this-
 
-`@Entity`
-`public class Order {`
+```
+@Entity
+public class Order {
  
-    `@OneToMany`
-    `@JoinColumn(name = “fk_order_item”)`
-    `private List<OrderItem> items = new ArrayList<OrderItem>();`
-    `……………………………………………………………………………………`
-    `……………………………………………………………………………………`
-`}`
+    @OneToMany
+    @JoinColumn(name = “fk_order_item”)
+    private List<OrderItem> items = new ArrayList<OrderItem>();
+    ……………………………………………………………………………………
+    ……………………………………………………………………………………
+}
+```
 
 * Persist data like -
-
-`Order o = em.find(Order.class, 1L); `
-`OrderItem i = new OrderItem(); `
-`o.getItems().add(i); `
-`em.persist(i);`
+```
+Order o = em.find(Order.class, 1L); 
+OrderItem i = new OrderItem(); 
+o.getItems().add(i); 
+em.persist(i);
+```
 
 ### Many to many mapping
 
