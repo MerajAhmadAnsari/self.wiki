@@ -136,7 +136,6 @@ Use Join table to depict optional 1-1 relationship.
 
 * Can be classified as -
 1. Unidirectional Many to One
-
 * Lets assume OrderItem entity represent "many" side owns the foreign key of "one" side(here Order)
 ```
 @Entiry
@@ -173,7 +172,6 @@ i.setOrder(o);
 em.persist(i);
 ```
 2. Unidirectional One to Many
-
 * Define entity like this-
 
 ```
@@ -196,7 +194,96 @@ o.getItems().add(i);
 em.persist(i);
 ```
 
+3. Bi-directional One to Many
+* Used  to navigate data from both associations
+* Define Ownning entit as -
+```
+@Entity
+public class OrderItem {
+     @ManyToOne
+    @JoinColumn(name = “fk_order”)
+    private Order order;
+     …
+}
+```
+
+* Define non-owning entity as -
+```
+@Entity
+public class Order { 
+    @OneToMany(mappedBy = “order”)
+    private List<OrderItem> items = new ArrayList<OrderItem>(); 
+    …
+}
+```
+
+* Persist entity like -
+```
+Order o = em.find(Order.class, 1L); 
+OrderItem i = new OrderItem();
+i.setOrder(o); 
+o.getItems().add(i); 
+em.persist(i);
+```
+
 ### Many to many mapping
+* Lets consider the scenario of "products" and "stores".
+Product can be sold in multiple stores
+one store can sell multiple product
+
+* Can be demonstrate by using third table
+
+Classified in following categories-
+1. Uni-directional many to many associations
+* Define entity as -
+```
+@Entity
+public class Store{
+
+@ManyToMany
+@JoinTable(name = “store_product”,
+           joinColumns = { @JoinColumn(name = “fk_store”) },
+           inverseJoinColumns = { @JoinColumn(name = “fk_product”) })
+  private Set<Product> product;
+..................
+..................
+}
+```
+
+* Persist entity as-
+```
+Store s = em.find(Store.class, 1L); 
+Product p = new Product(); 
+s.getProducts().add(p); 
+em.persist(p);
+```
+2. Bi-directional many to many associations
+* Used to navigate association in both directions.
+* Define owning entity as -
+```
+@Entity
+public class Store { 
+    @ManyToMany
+    @JoinTable(name = “store_product”,
+           joinColumns = { @JoinColumn(name = “fk_store”) },
+           inverseJoinColumns = { @JoinColumn(name = “fk_product”) })
+    private Set<Product> products = new HashSet<Product>();
+     …
+}
+```
+
+* Define non-owning entity as -
+```
+@Entity
+public class Product{
+     @ManyToMany(mappedBy=”products”)
+    private Set<Store> stores = new HashSet<Store>();
+     …
+}
+```
+
+
+
 
 # Spring Actuator
 * Add following dependency-
