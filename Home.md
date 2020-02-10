@@ -103,6 +103,7 @@ This depicts non mandatory relationship. Think about user and workstation entity
 
 Use Join table to depict optional 1-1 relationship.
 * Owning entity can have following fields-
+
     `@OneToOne(cascade = CascadeType.ALL)`
     `@JoinTable(name = "emp_workstation", `
       `joinColumns = `
@@ -122,7 +123,7 @@ Use Join table to depict optional 1-1 relationship.
 * Can be classified as -
 1. Unidirectional Many to One
 
-Lets assume OrderItem entity represent "many" side owns the foreign key of "one" side(here Order)
+* Lets assume OrderItem entity represent "many" side owns the foreign key of "one" side(here Order)
 `@Entiry`
 `public class OrdeItem{`
 
@@ -136,17 +137,19 @@ Note 1 - By default Hibernate will create foreign key relation ship based on <En
 
 Note 2 - In case custom foreign key column name instead of "order_id", use @JoinColumn(name = "<custom column name>"). 
 e.g. - 
+
+
 `@Entiry`
 `public class OrdeItem{`
-
 `@ManyToOne`
 `@JoinColumn(name = "fk_order")`
 `private Order order;//Note-1/2`
-`--------------------`
-`--------------------`
+`……………………………………………………………………………………`
+`……………………………………………………………………………………`
 `}`
 
-To save data, use following code-
+* To save data, use following code-
+
 `Order o = em.find(Order.class, 1L);`
  
 `OrderItem i = new OrderItem();`
@@ -155,6 +158,25 @@ To save data, use following code-
 `em.persist(i);`
 
 2. Unidirectional One to Many
+
+* Define entity like this-
+
+`@Entity`
+`public class Order {`
+ 
+    `@OneToMany`
+    `@JoinColumn(name = “fk_order_item”)`
+    `private List<OrderItem> items = new ArrayList<OrderItem>();`
+    `……………………………………………………………………………………`
+    `……………………………………………………………………………………`
+`}`
+
+* Persist data like -
+
+`Order o = em.find(Order.class, 1L); `
+`OrderItem i = new OrderItem(); `
+`o.getItems().add(i); `
+`em.persist(i);`
 
 ### Many to many mapping
 
