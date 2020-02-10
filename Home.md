@@ -116,6 +116,46 @@ Use Join table to depict optional 1-1 relationship.
     `private Employee employee;`
 
 ### One to many mapping
+* Lets consider the example of "Order" and "OrderItem" table. User table rows can refer one role table entity
+ Order<1 ---- M> OrderItem
+
+* Can be classified as -
+1. Unidirectional Many to One
+
+Lets assume OrderItem entity represent "many" side owns the foreign key of "one" side(here Order)
+`@Entiry`
+`public class OrdeItem{`
+
+`@ManyToOne`
+`private Order order;//Note-1/2`
+`--------------------`
+`--------------------`
+`}`
+
+Note 1 - By default Hibernate will create foreign key relation ship based on <Entity name>_<pk name> So hibernate will create a new column "order_id" representing as the foreign key relationship
+
+Note 2 - In case custom foreign key column name instead of "order_id", use @JoinColumn(name = "<custom column name>"). 
+e.g. - 
+`@Entiry`
+`public class OrdeItem{`
+
+`@ManyToOne`
+`@JoinColumn(name = "fk_order")`
+`private Order order;//Note-1/2`
+`--------------------`
+`--------------------`
+`}`
+
+To save data, use following code-
+`Order o = em.find(Order.class, 1L);`
+ 
+`OrderItem i = new OrderItem();`
+`i.setOrder(o);`
+ 
+`em.persist(i);`
+
+2. Unidirectional One to Many
+
 ### Many to many mapping
 
 # Spring Actuator
