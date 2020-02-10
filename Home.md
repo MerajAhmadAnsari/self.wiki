@@ -117,7 +117,7 @@ Use Join table to depict optional 1-1 relationship.
 ```
     @OneToOne(cascade = CascadeType.ALL)`
     @JoinTable(name = "emp_workstation", `
-      joinColumns = `
+      joinColumns = 
         { @JoinColumn(name = "employee_id", referencedColumnName = "id") },
           inverseJoinColumns = 
         { @JoinColumn(name = "workstation_id", referencedColumnName = "id") })
