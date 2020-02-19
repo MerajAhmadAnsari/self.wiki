@@ -310,6 +310,17 @@ Used to annotate that a parameter will accept null values. It is needed for code
         </dependency>
 ```
 # Spring boot actuator
+1. Add dependency in pom.xml-
+```
+        <dependency>
+            <groupId>org.springframework.boot</groupId>
+            <artifactId>spring-boot-starter-actuator</artifactId>
+        </dependency>
+```
+2. Enable management properties-
+management.endpoints.web.exposure.include=*
+management.endpoint.health.show-details=always
+
 # Spring boot PostgreSQL DB integration
 1. Add dependency in pom.xml-
 ```
