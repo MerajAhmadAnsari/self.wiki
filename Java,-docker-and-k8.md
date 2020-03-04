@@ -5,7 +5,6 @@
 ## Sample Command
     docker images - check images on local system
     docker search <image>   - search image on docker hub
-
     docker build – Builds an image form a Docker file
     docker run – Runs a command in a new container.
     docker start – Starts one or more stopped containers
@@ -17,6 +16,7 @@
     docker search – Searches the Docker Hub for images
     docker attach – Attaches to a running container
     docker commit – Creates a new image from a container’s changes
+    docker port <container name>
 
 ## Sample docker file
 
