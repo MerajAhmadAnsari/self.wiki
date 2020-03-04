@@ -23,12 +23,13 @@
     FROM openjdk:8-jdk-alpine
     VOLUME /tmp
     ARG JAR_FILE
+    ENV PROFILE=dev
     ADD ${JAR_FILE} app.jar
-    ENTRYPOINT ["java", "-jar", "/app.jar"]
+    ENTRYPOINT ["java", "-Dspring.profiles.active=${PROFILE}", "-jar", "/app.jar"]
 
 ## Create docker image
 
-docker build -t <name>:<tag> .
+docker build -t <user name>:<tag> .
 e.g. - docker build -t nightowl/authservice .
 
 ## Run container
