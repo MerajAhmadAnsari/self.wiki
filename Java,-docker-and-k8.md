@@ -29,8 +29,8 @@
 
 ## Create docker image
 
-docker build -t <user name>:<tag> .
-e.g. - docker build -t nightowl/authservice .
+    docker build -t <user name>:<tag> .
+    e.g. - docker build -t nightowl/authservice .
 
 ## Run container
 
