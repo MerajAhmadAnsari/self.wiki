@@ -4,9 +4,11 @@
  ---------------|-------------|------------|------------|-------|-----------
  |  Use Case    | NA          | NA         | NA         | NA    |
  |  Focus On    | High Volume | NA         | NA         | NA    | Consistent delivery of messages to consumers that consume at roughly same speed as broke. Decoupling producers from queue via exchange
- |  Comm-Mode   | NA          | NA         | NA         |  NA   |Async and Sync
- |  Topics      | NA          | NA         | NA         |  NA   |
+ |  Comm-Mode   | NA          | NA         | NA         |  NA   | Async and Sync
+ |  Message ACK | NA          | NA         | NA         |  NA   |
+ |  Topics      | NA          | NA         | NA         |  NA   | Has Queues
  |    S&F       | NA          | NA         |  NA        | NA    |
+ |  HA support  | NA          | NA         | NA         |  NA   | Yes
  | Message Size | NA          |  NA        |  NA        | NA    |
  | Header Size  | NA          |  NA        |  NA        | NA    |
  | Payload Size | NA          |  NA        |  NA        | NA    |
