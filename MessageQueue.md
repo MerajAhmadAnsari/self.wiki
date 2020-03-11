@@ -2,7 +2,7 @@
 
  |    Param     |   Kafka      | Kinesis   | AMQP       |  MQTT | Rabbit MQ
  ---------------|-------------|------------|------------|-------|-----------
- |  Use Case    | NA          | NA         | NA         | NA    |
+ |  Use Case    | NA          | NA         | NA         | NA    |![](https://content.cdntwrk.com/files/aHViPTYzOTc1JmNtZD1pdGVtZWRpdG9yaW1hZ2UmZmlsZW5hbWU9aXRlbWVkaXRvcmltYWdlXzVkMGMxMDc2N2IxMmQucG5nJnZlcnNpb249MDAwMCZzaWc9MTliODkyOWEyMWZjMmU5MWI4Nzc5YTEwN2E4MjY4ODc%253D)
  |  Focus On    | High Volume | NA         | NA         | NA    | Consistent delivery of messages to consumers that consume at roughly same speed as broke. Decoupling producers from queue via exchange
  |  Comm-Mode   | NA          | NA         | NA         |  NA   | Async and Sync
  |  Message ACK | NA          | NA         | NA         |  NA   |
