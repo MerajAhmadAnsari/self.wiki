@@ -23,4 +23,4 @@
  |    Broker    |Yes(Dumb Broker)    |  NA        |  NA        | NA    |    Yes (Smart Broker)
  |     P2P      | NA                 |  NA        |  NA        | NA    |    Yes
  | Request-Reply| NA                 |  NA        |  NA        | NA    |    Yes
- |Lang Binding  | Java, community developed clients|  NA        |  NA        | NA    |JJava, Spring, .NET, PHP, Python, Ruby, JavaScript, Go, Elixir, Objective-C, Swift, community developed clients
+ |Lang Binding  | Java, community developed clients|  NA        |  NA        | NA    |Java, Spring, .NET, PHP, Python, Ruby, JavaScript, Go, Elixir, Objective-C, Swift, community developed clients
