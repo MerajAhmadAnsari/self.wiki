@@ -2,8 +2,9 @@
 
  |    Param     |   Kafka      | Kinesis   | AMQP       |  MQTT | Rabbit MQ
  ---------------|-------------|------------|------------|-------|-----------
- |  Use Case    | ![](https://content.cdntwrk.com/files/aHViPTYzOTc1JmNtZD1pdGVtZWRpdG9yaW1hZ2UmZmlsZW5hbWU9aXRlbWVkaXRvcmltYWdlXzVkMGMxMTc4ODNkYjgucG5nJnZlcnNpb249MDAwMCZzaWc9YTU1OGJlMWY4YzQwNGI4Zjg0MWJjOGM4Y2M3ZDRjODE%253D)          | NA         | NA         | NA    |![](https://content.cdntwrk.com/files/aHViPTYzOTc1JmNtZD1pdGVtZWRpdG9yaW1hZ2UmZmlsZW5hbWU9aXRlbWVkaXRvcmltYWdlXzVkMGMxMDc2N2IxMmQucG5nJnZlcnNpb249MDAwMCZzaWc9MTliODkyOWEyMWZjMmU5MWI4Nzc5YTEwN2E4MjY4ODc%253D)
- |  Focus On    | High Volume    | NA         | NA         | NA    | Consistent delivery of messages to consumers that consume at roughly same speed as broke. Decoupling producers from queue via exchange
+ | Architecture | ![](https://content.cdntwrk.com/files/aHViPTYzOTc1JmNtZD1pdGVtZWRpdG9yaW1hZ2UmZmlsZW5hbWU9aXRlbWVkaXRvcmltYWdlXzVkMGMxMTc4ODNkYjgucG5nJnZlcnNpb249MDAwMCZzaWc9YTU1OGJlMWY4YzQwNGI4Zjg0MWJjOGM4Y2M3ZDRjODE%253D)          | NA         | NA         | NA    |![](https://content.cdntwrk.com/files/aHViPTYzOTc1JmNtZD1pdGVtZWRpdG9yaW1hZ2UmZmlsZW5hbWU9aXRlbWVkaXRvcmltYWdlXzVkMGMxMDc2N2IxMmQucG5nJnZlcnNpb249MDAwMCZzaWc9MTliODkyOWEyMWZjMmU5MWI4Nzc5YTEwN2E4MjY4ODc%253D)
+ |  Focus On    | High Volume.Replay | NA         | NA         | NA    | Consistent delivery of messages to consumers that consume at roughly same speed as broke. Decoupling producers from queue via exchange
+ |  Use case    | Website Activity Tracking, Metrics, Log Aggregation, Stream Processing, Event Sourcing and Commit logs| NA         | NA         |  NA   | Async and Sync
  |  Comm-Mode   | NA                 | NA         | NA         |  NA   | Async and Sync
  |  Message ACK | NA                 | NA         | NA         |  NA   |
  |  Topics      |   Yes              | NA         | NA         |  NA   | Has Queues
