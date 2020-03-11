@@ -3,8 +3,7 @@
  |    Param     |   Kafka      | Kinesis   | AMQP       |  MQTT | Rabbit MQ
  ---------------|-------------|------------|------------|-------|-----------
  |  Use Case    | NA          | NA         | NA         | NA    |
- |  Focus On    | NA          | NA         | NA         | NA    | Consistent delivery of messages to consumers that 
- |              |             |            |            |       |consume at roughly same speed as broker
+ |  Focus On    | NA          | NA         | NA         | NA    | Consistent delivery of messages to consumers that consume at roughly same speed as broke
  |  Topics      | NA          | NA         | NA         |  NA   |
  |    S&F       | NA          | NA         |  NA        | NA    |
  |Message Size  | NA          |  NA        |  NA        | NA    |
