@@ -3,15 +3,16 @@
  |    Param     |   Kafka      | Kinesis   | AMQP       |  MQTT | Rabbit MQ
  ---------------|-------------|------------|------------|-------|-----------
  |  Use Case    | NA          | NA         | NA         | NA    |
- |  Focus On    | NA          | NA         | NA         | NA    | Consistent delivery of messages to consumers that consume at roughly same speed as broke
+ |  Focus On    | High Volume | NA         | NA         | NA    | Consistent delivery of messages to consumers that consume at roughly same speed as broke. Decoupling producers from queue via exchange
+ |  Comm-Mode   | NA          | NA         | NA         |  NA   |Async and Sync
  |  Topics      | NA          | NA         | NA         |  NA   |
  |    S&F       | NA          | NA         |  NA        | NA    |
- |Message Size  | NA          |  NA        |  NA        | NA    |
+ | Message Size | NA          |  NA        |  NA        | NA    |
  | Header Size  | NA          |  NA        |  NA        | NA    |
  | Payload Size | NA          |  NA        |  NA        | NA    |
- |Persistence   | NA          |  NA        |  NA        | NA    |
+ | Persistence  | NA          |  NA        |  NA        | NA    |
  |Data Retention| NA          |  NA        |  NA        | NA    |
- |Is Pub-Sub    | NA          |  NA        |  NA        | NA    |    Yes
+ |  Is Pub-Sub  | NA          |  NA        |  NA        | NA    |    Yes
  |  Producer    | NA          |  NA        |  NA        | NA    |    Yes
  |  Consumer    | NA          |  NA        |  NA        | NA    |    Yes (Dumb Consumer)
  |    Broker    | NA          |  NA        |  NA        | NA    |    Yes (Smart Broker)
