@@ -3,8 +3,9 @@
  |    Param     |   Kafka      | Kinesis   | AMQP       |  MQTT | Rabbit MQ
  ---------------|-------------|------------|------------|-------|-----------
  | Architecture | ![](https://content.cdntwrk.com/files/aHViPTYzOTc1JmNtZD1pdGVtZWRpdG9yaW1hZ2UmZmlsZW5hbWU9aXRlbWVkaXRvcmltYWdlXzVkMGMxMTc4ODNkYjgucG5nJnZlcnNpb249MDAwMCZzaWc9YTU1OGJlMWY4YzQwNGI4Zjg0MWJjOGM4Y2M3ZDRjODE%253D)          | NA         | NA         | NA    |![](https://content.cdntwrk.com/files/aHViPTYzOTc1JmNtZD1pdGVtZWRpdG9yaW1hZ2UmZmlsZW5hbWU9aXRlbWVkaXRvcmltYWdlXzVkMGMxMDc2N2IxMmQucG5nJnZlcnNpb249MDAwMCZzaWc9MTliODkyOWEyMWZjMmU5MWI4Nzc5YTEwN2E4MjY4ODc%253D)
- |  Focus On    | High Volume.Replay | NA         | NA         | NA    | Consistent delivery of messages to consumers that consume at roughly same speed as broke. Decoupling producers from queue via exchange
+ |  Focus On    | High Volume.Replay | NA         | NA         | NA    | Consistent delivery of messages to consumers that consume at roughly same speed as broke. Decoupling producers from queue via exchange. No message replay
  |  Use case    | Website Activity Tracking, Metrics, Log Aggregation, Stream Processing, Event Sourcing and Commit logs| NA         | NA         |  NA   | Async and Sync
+ | Through Put  | 100k/sec+          | NA         | NA         |  NA   | 20k+/sec
  |  Comm-Mode   | NA                 | NA         | NA         |  NA   | Async and Sync
  |  Message ACK | NA                 | NA         | NA         |  NA   |
  |  Topics      |   Yes              | NA         | NA         |  NA   | Has Queues
@@ -22,4 +23,4 @@
  |    Broker    |Yes(Dumb Broker)    |  NA        |  NA        | NA    |    Yes (Smart Broker)
  |     P2P      | NA                 |  NA        |  NA        | NA    |    Yes
  | Request-Reply| NA                 |  NA        |  NA        | NA    |    Yes
- |Lang Binding  | NA                 |  NA        |  NA        | NA    |Java, .NET, node.js, Ruby, PHP ...
+ |Lang Binding  | Java, community developed clients|  NA        |  NA        | NA    |JJava, Spring, .NET, PHP, Python, Ruby, JavaScript, Go, Elixir, Objective-C, Swift, community developed clients
