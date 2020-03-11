@@ -3,6 +3,8 @@
  |    Param     |   Kafka      | Kinesis   | AMQP       |  MQTT | Rabbit MQ
  ---------------|-------------|------------|------------|-------|-----------
  |  Use Case    | NA          | NA         | NA         | NA    |
+ |  Focus On    | NA          | NA         | NA         | NA    | Consistent delivery of messages to consumers that 
+ |              |             |            |            |       |consume at roughly same speed as broker
  |  Topics      | NA          | NA         | NA         |  NA   |
  |    S&F       | NA          | NA         |  NA        | NA    |
  |Message Size  | NA          |  NA        |  NA        | NA    |
@@ -10,5 +12,10 @@
  | Payload Size | NA          |  NA        |  NA        | NA    |
  |Persistence   | NA          |  NA        |  NA        | NA    |
  |Data Retention| NA          |  NA        |  NA        | NA    |
- |Is Pub-Sub    | NA          |  NA        |  NA        | NA    |
- |Lang Binding  | NA          |  NA        |  NA        | NA    |
+ |Is Pub-Sub    | NA          |  NA        |  NA        | NA    |    Yes
+ |  Producer    | NA          |  NA        |  NA        | NA    |    Yes
+ |  Consumer    | NA          |  NA        |  NA        | NA    |    Yes (Dumb Consumer)
+ |    Broker    | NA          |  NA        |  NA        | NA    |    Yes (Smart Broker)
+ |     P2P      | NA          |  NA        |  NA        | NA    |    Yes
+ | Request-Reply| NA          |  NA        |  NA        | NA    |    Yes
+ |Lang Binding  | NA          |  NA        |  NA        | NA    |Java, .NET, node.js, Ruby, PHP ...
