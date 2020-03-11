@@ -3,21 +3,22 @@
  |    Param     |   Kafka      | Kinesis   | AMQP       |  MQTT | Rabbit MQ
  ---------------|-------------|------------|------------|-------|-----------
  |  Use Case    | ![](https://content.cdntwrk.com/files/aHViPTYzOTc1JmNtZD1pdGVtZWRpdG9yaW1hZ2UmZmlsZW5hbWU9aXRlbWVkaXRvcmltYWdlXzVkMGMxMTc4ODNkYjgucG5nJnZlcnNpb249MDAwMCZzaWc9YTU1OGJlMWY4YzQwNGI4Zjg0MWJjOGM4Y2M3ZDRjODE%253D)          | NA         | NA         | NA    |![](https://content.cdntwrk.com/files/aHViPTYzOTc1JmNtZD1pdGVtZWRpdG9yaW1hZ2UmZmlsZW5hbWU9aXRlbWVkaXRvcmltYWdlXzVkMGMxMDc2N2IxMmQucG5nJnZlcnNpb249MDAwMCZzaWc9MTliODkyOWEyMWZjMmU5MWI4Nzc5YTEwN2E4MjY4ODc%253D)
- |  Focus On    | High Volume | NA         | NA         | NA    | Consistent delivery of messages to consumers that consume at roughly same speed as broke. Decoupling producers from queue via exchange
- |  Comm-Mode   | NA          | NA         | NA         |  NA   | Async and Sync
- |  Message ACK | NA          | NA         | NA         |  NA   |
- |  Topics      | NA          | NA         | NA         |  NA   | Has Queues
- |    S&F       | NA          | NA         |  NA        | NA    |
- |  HA support  | NA          | NA         | NA         |  NA   | Yes
- | Message Size | NA          |  NA        |  NA        | NA    |
- | Header Size  | NA          |  NA        |  NA        | NA    |
- | Payload Size | NA          |  NA        |  NA        | NA    |
- | Persistence  | NA          |  NA        |  NA        | NA    |
- |Data Retention| NA          |  NA        |  NA        | NA    |
- |  Is Pub-Sub  | NA          |  NA        |  NA        | NA    |    Yes
- |  Producer    | NA          |  NA        |  NA        | NA    |    Yes
- |  Consumer    | NA          |  NA        |  NA        | NA    |    Yes (Dumb Consumer)
- |    Broker    | NA          |  NA        |  NA        | NA    |    Yes (Smart Broker)
- |     P2P      | NA          |  NA        |  NA        | NA    |    Yes
- | Request-Reply| NA          |  NA        |  NA        | NA    |    Yes
- |Lang Binding  | NA          |  NA        |  NA        | NA    |Java, .NET, node.js, Ruby, PHP ...
+ |  Focus On    | High Volume    | NA         | NA         | NA    | Consistent delivery of messages to consumers that consume at roughly same speed as broke. Decoupling producers from queue via exchange
+ |  Comm-Mode   | NA                 | NA         | NA         |  NA   | Async and Sync
+ |  Message ACK | NA                 | NA         | NA         |  NA   |
+ |  Topics      |   Yes              | NA         | NA         |  NA   | Has Queues
+ |    S&F       | NA                 | NA         |  NA        | NA    |
+ |  HA support  | NA                 | NA         | NA         |  NA   | Yes
+ | Message Size | NA                 |  NA        |  NA        | NA    |
+ | Header Size  | NA                 |  NA        |  NA        | NA    |
+ | Payload Size | NA                 |  NA        |  NA        | NA    |
+ | Msg Content  | Key+value+timestamp|  NA        |  NA        | NA    |
+ | Persistence  | NA                 |  NA        |  NA        | NA    |
+ |Data Retention| NA                 |  NA        |  NA        | NA    |
+ |  Is Pub-Sub  |     YES            |  NA        |  NA        | NA    |    Yes
+ |  Producer    | NA                 |  NA        |  NA        | NA    |    Yes
+ |  Consumer    |Yes(SmartConsumer)  |  NA        |  NA        | NA    |    Yes (Dumb Consumer)
+ |    Broker    |Yes(Dumb Broker)    |  NA        |  NA        | NA    |    Yes (Smart Broker)
+ |     P2P      | NA                 |  NA        |  NA        | NA    |    Yes
+ | Request-Reply| NA                 |  NA        |  NA        | NA    |    Yes
+ |Lang Binding  | NA                 |  NA        |  NA        | NA    |Java, .NET, node.js, Ruby, PHP ...
