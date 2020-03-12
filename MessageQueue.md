@@ -8,7 +8,7 @@
  | **Through Put**  | 100k/sec+          | NA         | NA         |  NA   | 20k+/sec(1 Mil/sec with lots of resources)
  |  **Comm-Mode**   | NA                 | NA         | NA         |  NA   | Async and Sync
  |  **Message ACK** | NA                 | NA         | NA         |  NA   |
- |  **Topics**     |   Yes              | NA         | NA         |  NA   | Has Queues
+ |  **Topics**      |   Yes              | NA         | NA         |  Yes  | Has Queues
  |    **S&F**       | NA                 | NA         |  NA        | NA    |
  |  **HA support**  | NA                 | NA         | NA         |  NA   | Yes
  | **Message Size** | NA                 |  NA        |  NA        | NA    |
