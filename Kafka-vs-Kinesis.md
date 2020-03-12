@@ -10,3 +10,7 @@
 |     Replication           |Yes                                    | Built in cross replication by default         |
 |     Security              |NA                                     |Server side encryption/KMS masterkey on sensitive data|
 |     Data Retention        |7 days by default and configurable     |24 hours by default, can extend up-to 7 days    |
+
+
+# Good Readings
+Kafka Streams - https://www.slideshare.net/sbaltagi/building-streaming-data-applications-using-apache-kafka?next_slideshow=1
