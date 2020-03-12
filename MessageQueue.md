@@ -14,7 +14,7 @@
  | **Message Size** | NA                 |  NA        |  NA        | NA    |
  | **Header Size**  | NA                 |  NA        |  NA        |2 byte |
  | **Payload Size** | NA                 |  NA        |  NA        | NA    |
- | **Msg Content**  | Key+value+timestamp|  NA        |  NA        | NA    |
+ | **Msg Content**  | Key+value+timestamp|  NA        |  NA        | ![](http://www.steves-internet-guide.com/wp-content/uploads/MQTT-Standard-Packet.jpg)|
  | **Persistence**  | NA                 |  NA        |  NA        | NA    |
  |**Data Retention**| NA                 |  NA        |  NA        | NA    |
  |  **Is Pub-Sub** |     YES            |  NA        |  NA        | NA    |    Yes
