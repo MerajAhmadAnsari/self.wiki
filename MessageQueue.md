@@ -7,8 +7,8 @@
  |  **Use case**    | Website Activity Tracking, Metrics, Log Aggregation, Stream Processing, Event Sourcing and Commit logs| NA         | NA         |IOT, Embedded,Mobile devices   | NA
  | **Through Put**  | 100k/sec+          | NA         | NA         |  NA   | 20k+/sec(1 Mil/sec with lots of resources)
  |  **Comm-Mode**   | NA                 | NA         | NA         |  NA   | Async and Sync
- |  **Message ACK** | NA                 | NA         | NA         |  NA   |
- |  **Topics**      |   Yes              | NA         | NA         |  Yes  | Has Queues
+ |  **Message ACK** | NA                 | NA         | NA         |  Based on CMD andCMD-ACK|
+ |  **Topics**      | Yes                | NA         | NA         |  Yes  | Has Queues
  |    **S&F**       | NA                 | NA         |  NA        | NA    |
  |  **HA support**  | NA                 | NA         | NA         |  NA   | Yes
  | **Message Size** | NA                 |  NA        |  NA        | NA    |
