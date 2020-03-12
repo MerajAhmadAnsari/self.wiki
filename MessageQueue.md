@@ -24,3 +24,7 @@
  |     **P2P**     | NA                 |  NA        |  NA        | NA    |    Yes
  | **Request-Reply**| NA                 |  NA        |  NA        | NA    |    Yes
  |**Lang Binding**  | Java, community developed clients|  NA        |  NA        | NA    |Java, Spring, .NET, PHP, Python, Ruby, JavaScript, Go, Elixir, Objective-C, Swift, community developed clients
+
+
+# Informative URL
+https://hackernoon.com/rabbitmq-amqp-mqtt-rest-of-the-world-74433c5ff8c7
