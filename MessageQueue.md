@@ -28,3 +28,4 @@
 
 # Informative URL
 https://hackernoon.com/rabbitmq-amqp-mqtt-rest-of-the-world-74433c5ff8c7
+http://www.steves-internet-guide.com/mqtt-protocol-messages-overview/
