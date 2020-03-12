@@ -12,7 +12,7 @@
  |    S&F       | NA                 | NA         |  NA        | NA    |
  |  HA support  | NA                 | NA         | NA         |  NA   | Yes
  | Message Size | NA                 |  NA        |  NA        | NA    |
- | Header Size  | NA                 |  NA        |  NA        | NA    |
+ | Header Size  | NA                 |  NA        |  NA        |2 byte |
  | Payload Size | NA                 |  NA        |  NA        | NA    |
  | Msg Content  | Key+value+timestamp|  NA        |  NA        | NA    |
  | Persistence  | NA                 |  NA        |  NA        | NA    |
