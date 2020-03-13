@@ -24,6 +24,7 @@
  |     **P2P**     | NA                 |  NA        |  NA        | NA    |    Yes
  | **Request-Reply**| NA                 |  NA        |  NA        | NA    |    Yes
  |**Lang Binding**  | Java, community developed clients|  NA        |  NA        | NA    |Java, Spring, .NET, PHP, Python, Ruby, JavaScript, Go, Elixir, Objective-C, Swift, community developed clients
+ | **Security    **| NA                 |  NA        |  NA        | Credential based, TCP connection may use TLS/SSL for encryption|    NA
 
 
 # Informative URL
