@@ -9,18 +9,18 @@
  |  **Comm-Mode**   | NA                 | NA         | NA         |  NA   | Async and Sync
  |  **Message ACK** | NA                 | NA         | NA         |  Based on CMD andCMD-ACK|
  |  **Topics**      | Yes                | NA         | NA         |  Yes  | Has Queues
- |    **S&F**       | NA                 | NA         |  NA        | NA    |
- |  **HA support**  | NA                 | NA         | NA         |  NA   | Yes
+ |    **S&F**       | Yes                | NA         |  NA        | NA    |
+ |  **HA support**  | Need to enable     | NA         | NA         |  NA   | Yes
  | **Message Size** | NA                 |  NA        |  NA        | NA    |
  | **Header Size**  | NA                 |  NA        |  NA        |2 byte |
  | **Payload Size** | NA                 |  NA        |  NA        | NA    |
  | **Msg Content**  | Key+value+timestamp|  NA        |  NA        | ![](http://www.steves-internet-guide.com/wp-content/uploads/MQTT-Standard-Packet.jpg)|
- | **Persistence**  | NA                 |  NA        |  NA        | NA    |
- |**Data Retention**| NA                 |  NA        |  NA        | NA    |
- |  **Is Pub-Sub** |     YES            |  NA        |  NA        | NA    |    Yes
- |  **Producer**    | NA                 |  NA        |  NA        | NA    |    Yes
- |  **Consumer**    |Yes(SmartConsumer)  |  NA        |  NA        | NA    |    Yes (Dumb Consumer)
- |    **Broker**    |Yes(Dumb Broker)    |  NA        |  NA        | NA    |    Yes (Smart Broker)
+ | **Persistence**  | By default supported| NA        |  NA        | Need to enable explicitly|NA    
+ |**Data Retention**| By default supported|  NA        |  NA       | NA    |NA
+ |  **Is Pub-Sub** |     YES             |  NA        |  NA        | Yes   |    Yes
+ |  **Producer**    | NA                 |  NA        |  NA        | Yes   |    Yes
+ |  **Consumer**    |Yes(SmartConsumer)  |  NA        |  NA        | Yes   |    Yes (Dumb Consumer)
+ |    **Broker**    |Yes(Dumb Broker)    |  NA        |  NA        | Yes   |    Yes (Smart Broker)
  |     **P2P**     | NA                 |  NA        |  NA        | NA    |    Yes
  | **Request-Reply**| NA                 |  NA        |  NA        | NA    |    Yes
  |**Lang Binding**  | Java, community developed clients|  NA        |  NA        | NA    |Java, Spring, .NET, PHP, Python, Ruby, JavaScript, Go, Elixir, Objective-C, Swift, community developed clients
