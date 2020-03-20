@@ -284,12 +284,13 @@ public class Product{
 
 # Spring Actuator
 * Add following dependency-
-`<dependency>`
-  `<groupId>org.springframework.boot</groupId>`
-  `<artifactId>spring-boot-starter-actuator</artifactId>`
-  `<version>1.4.2.RELEASE</version>`
-`</dependency>`
-
+```
+<dependency>
+  <groupId>org.springframework.boot</groupId>
+  <artifactId>spring-boot-starter-actuator</artifactId>
+  <version>1.4.2.RELEASE</version>
+</dependency>
+```
 * Following are the important endpoints-
 1. /health – Shows application health information (a simple ‘status’ when accessed over an unauthenticated connection or full message details when authenticated). It is not sensitive by default.
 2. /info – Displays arbitrary application info. Not sensitive by default.
@@ -318,9 +319,10 @@ Used to annotate that a parameter will accept null values. It is needed for code
         </dependency>
 ```
 2. Enable management properties-
+```
     management.endpoints.web.exposure.include=*
     management.endpoint.health.show-details=always
-
+```
 # Spring boot PostgreSQL DB integration
 1. Add dependency in pom.xml-
 ```
@@ -330,16 +332,16 @@ Used to annotate that a parameter will accept null values. It is needed for code
         </dependency>
 ```
 2. Add DB connection properties-
-
+```
     spring.datasource.url=jdbc:postgresql://localhost:5432/authservice
     spring.datasource.username=postgres
     spring.datasource.password=initpw#00
-
+```
 3. Add Hibernate properties-
-
+```
     spring.jpa.hibernate.ddl-auto=update
     spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
-
+```
 # Spring Security
 ## Good Readings-
     1-https://kariera.future-processing.pl/blog/exploring-spring-boot-and-spring-security-custom-token-based-authentication-of-rest-services-with-spring-security-and-pinch-of-spring-java-configuration-and-spring-integration-testing/
