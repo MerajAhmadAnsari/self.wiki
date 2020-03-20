@@ -330,15 +330,17 @@ Used to annotate that a parameter will accept null values. It is needed for code
         </dependency>
 ```
 2. Add DB connection properties-
+
     spring.datasource.url=jdbc:postgresql://localhost:5432/authservice
     spring.datasource.username=postgres
     spring.datasource.password=initpw#00
 
 3. Add Hibernate properties-
+
     spring.jpa.hibernate.ddl-auto=update
     spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
 
 # Spring Security
 ## Good Readings-
-    1. https://kariera.future-processing.pl/blog/exploring-spring-boot-and-spring-security-custom-token-based-authentication-of-rest-services-with-spring-security-and-pinch-of-spring-java-configuration-and-spring-integration-testing/
+    1-https://kariera.future-processing.pl/blog/exploring-spring-boot-and-spring-security-custom-token-based-authentication-of-rest-services-with-spring-security-and-pinch-of-spring-java-configuration-and-spring-integration-testing/
     2-https://www.callicoder.com/spring-boot-spring-security-jwt-mysql-react-app-part-1/
