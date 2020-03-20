@@ -318,8 +318,8 @@ Used to annotate that a parameter will accept null values. It is needed for code
         </dependency>
 ```
 2. Enable management properties-
-management.endpoints.web.exposure.include=*
-management.endpoint.health.show-details=always
+    management.endpoints.web.exposure.include=*
+    management.endpoint.health.show-details=always
 
 # Spring boot PostgreSQL DB integration
 1. Add dependency in pom.xml-
@@ -330,13 +330,13 @@ management.endpoint.health.show-details=always
         </dependency>
 ```
 2. Add DB connection properties-
-spring.datasource.url=jdbc:postgresql://localhost:5432/authservice
-spring.datasource.username=postgres
-spring.datasource.password=initpw#00
+    spring.datasource.url=jdbc:postgresql://localhost:5432/authservice
+    spring.datasource.username=postgres
+    spring.datasource.password=initpw#00
 
 3. Add Hibernate properties-
-spring.jpa.hibernate.ddl-auto=update
-spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+    spring.jpa.hibernate.ddl-auto=update
+    spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
 
 # Spring Security
 ## Good Readings-
