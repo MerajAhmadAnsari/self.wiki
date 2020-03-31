@@ -43,7 +43,7 @@ Add following in application***.properties file-
 3. H2 DB setting
 There is no need to provide additional setting except dependency in pom.xml but there is option to customize DB setting-
 ```
-   spring.datasource.url=jdbc:h2:mem:mydb
+   spring.datasource.url=jdbc:h2:<mem/file>:<InMemory DB name/Persistence DB name>
    spring.datasource.driverClassName=org.h2.Driver
    spring.datasource.username=sa
    spring.datasource.password=
@@ -53,4 +53,5 @@ There is no need to provide additional setting except dependency in pom.xml but 
 If needed then add -
 ```
     spring.jpa.hibernate.ddl-auto=create
+    spring.jpa.database-platform=org.hibernate.dialect.H2Dialect
 ```
