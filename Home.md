@@ -310,39 +310,3 @@ Used to annotate that a parameter will accept null values. It is needed for code
             <optional>true</optional>
         </dependency>
 ```
-# Spring boot actuator
-1. Add dependency in pom.xml-
-```
-        <dependency>
-            <groupId>org.springframework.boot</groupId>
-            <artifactId>spring-boot-starter-actuator</artifactId>
-        </dependency>
-```
-2. Enable management properties-
-```
-    management.endpoints.web.exposure.include=*
-    management.endpoint.health.show-details=always
-```
-# Spring boot PostgreSQL DB integration
-1. Add dependency in pom.xml-
-```
-        <dependency>
-            <artifactId>postgresql</artifactId>
-            <groupId>org.postgresql</groupId>
-        </dependency>
-```
-2. Add DB connection properties-
-```
-    spring.datasource.url=jdbc:postgresql://localhost:5432/authservice
-    spring.datasource.username=postgres
-    spring.datasource.password=initpw#00
-```
-3. Add Hibernate properties-
-```
-    spring.jpa.hibernate.ddl-auto=update
-    spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
-```
-# Spring Security
-## Good Readings-
-    1-https://kariera.future-processing.pl/blog/exploring-spring-boot-and-spring-security-custom-token-based-authentication-of-rest-services-with-spring-security-and-pinch-of-spring-java-configuration-and-spring-integration-testing/
-    2-https://www.callicoder.com/spring-boot-spring-security-jwt-mysql-react-app-part-1/
