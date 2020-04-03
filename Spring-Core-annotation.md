@@ -79,6 +79,18 @@ code-
 ## @DependsOn
 * Used this to initialize other beans before the annotated one. Although in Spring, behavior is automatic but user can tweak it.
 * Use it when dependencies are implicit
+```
+   @DependsOn("multijetengine")
+   class Swift implements HatchBack{}
+
+or
+
+   @Bean
+   @DependsOn("multijetengine")
+   HatchBack hatchback(){
+      new Swift();
+   }
+```
 
 
 
