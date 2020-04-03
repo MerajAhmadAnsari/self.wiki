@@ -120,6 +120,7 @@ or
    @Component
    public class NotificationServices {
 
+      @Lookup
       public FirebaseNotificationManager getNotificationManager(){
       return null;
       }
