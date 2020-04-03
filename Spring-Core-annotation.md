@@ -21,6 +21,21 @@ Packages mainly responsible for DI-
 * Use @Qualifier with @Autowired.
 * if there are more than 1 bean of same super class then @Qualifier is used to instruct spring which concrete class to inject as a dependency.
 
+```
+    class Ford extends Vehicle{}
+    class Honda extends Vehicle{}
+    @Autowired
+    public TestVehicle(Vehicle v)// Ford or Honda??
+    
+    @Autowired
+    public TestVehicle(@Qualifier("honda") Vehicle v)// Explicitly mention Honda
+    or
+    @Autowired
+    @Qualifier("honda")
+    public setVehicle(Vehicle v)
+    
+```
+
 
 
 
