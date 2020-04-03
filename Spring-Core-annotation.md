@@ -22,8 +22,12 @@ Packages mainly responsible for DI-
 * if there are more than 1 bean of same super class then @Qualifier is used to instruct spring which concrete class to inject as a dependency.
 
 ```
+    @Component
     class Ford extends Vehicle{}
+
+    @Component
     class Honda extends Vehicle{}
+
     @Autowired
     public TestVehicle(Vehicle v)// Ford or Honda??
     
@@ -32,9 +36,27 @@ Packages mainly responsible for DI-
     or
     @Autowired
     @Qualifier("honda")
-    public setVehicle(Vehicle v)
-    
+    public setVehicle(Vehicle v) 
 ```
+
+## @Primary
+* If there are 2 type of Vehicle(like Honda and Ford) then we can use @Qualifier to avoid ambiguity and resolve bean creation at run time but also we can mark a Bean as @Primary and if at some places @Qualifier is not used then Spring will use @Primary annotated Bean
+```
+    @Component
+    @Primary
+    class Ford extends Vehicle{}
+
+    @Component
+    class Honda extends Vehicle{}
+
+    @Autowired
+    public TestVehicle(@Qualifier("honda") Vehicle v) // Here "Honda" bean will be used 
+    
+     @Autowired
+    public TestVehicle(Vehicle v) // Here "Ford" bean will be used 
+
+```
+
 ## @Required
 * Used with setter methods to mark dependencies that we want to populate by using XML, otherwise "BeanInitializationException" will be thrown
 ```
@@ -127,6 +149,11 @@ or
    }
 ```
 * Also used to inject dependencies programmatically.
+* @Lookup methods, must be concrete.
+* If surrounding class is @Bean managed then @Lookup will not work
+
+
+
 
 
 ## Good Readings-
