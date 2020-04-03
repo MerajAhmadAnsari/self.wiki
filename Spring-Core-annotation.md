@@ -35,6 +35,16 @@ Packages mainly responsible for DI-
     public setVehicle(Vehicle v)
     
 ```
+## @Required
+* Used with setter methods to mark dependencies that we want to populate by using XML
+```
+    @Required
+    void setColor(Stringc){...}
+
+    <bean class="com.test.Vehicle">
+        <property name="color" value="green">
+    </bean>
+```
 
 
 
