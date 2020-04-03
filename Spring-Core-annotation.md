@@ -109,6 +109,11 @@ or
    }
 ```
 
+## @Lookup
+* a method with @Lookup annotation tells Spring to return an instance of the method's return type when we invoke it.
+* Normally used to inject "prototype" scoped bean into "singleton" bean
+* Also used to inject dependencies procedurally.
+
 
 ## Good Readings-
     1-https://www.baeldung.com/spring-core-annotations
