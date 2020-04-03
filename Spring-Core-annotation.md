@@ -112,7 +112,20 @@ or
 ## @Lookup
 * a method with @Lookup annotation tells Spring to return an instance of the method's return type when we invoke it.
 * Normally used to inject "prototype" scoped bean into "singleton" bean
-* Also used to inject dependencies procedurally.
+```
+   @Component
+   @Scope("prototype")
+   public class FirebaseNotificationManager { }
+
+   @Component
+   public class NotificationServices {
+
+      public FirebaseNotificationManager getNotificationManager(){
+      return null;
+      }
+   }
+```
+* Also used to inject dependencies programmatically.
 
 
 ## Good Readings-
