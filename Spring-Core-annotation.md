@@ -153,6 +153,15 @@ or
 * If surrounding class is @Bean managed then @Lookup will not work
 
 
+## @Scope
+* Use @Scope to define the scope of @Component/@Bean
+```
+@Component
+@Scope('prototype")
+class Hatchback{}
+```
+
+
 
 
 
