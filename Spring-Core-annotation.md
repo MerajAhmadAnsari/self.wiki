@@ -36,7 +36,7 @@ Packages mainly responsible for DI-
     
 ```
 ## @Required
-* Used with setter methods to mark dependencies that we want to populate by using XML
+* Used with setter methods to mark dependencies that we want to populate by using XML, otherwise "BeanInitializationException" will be thrown
 ```
     @Required
     void setColor(Stringc){...}
@@ -46,6 +46,36 @@ Packages mainly responsible for DI-
     </bean>
 ```
 
+## @Value
+* Used to inject property values into beans.
+* It will work with c'tor, setter, field injection
+```
+Vehicle(@Value("4")int doorsCount){
+this.doorsCount = doorsCount;
+}
+
+@Autowired
+void setVehicleDoorCount(@Value("4")int doorsCount){
+this.doorsCount = doorsCount;
+}
+
+@Value("4")
+void setVehicleDoorCount(int doorsCount){
+this.doorsCount = doorsCount;
+}
+
+@Value("4")
+int doorsCount;
+```
+* Define "property" in *.properties file and inject value in properties-
+```
+application.properties-
+vehicle.doorsCount=4
+
+code-
+@Value("${vehicle.doorsCount}")
+
+```
 
 
 
