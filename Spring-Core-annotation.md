@@ -92,7 +92,22 @@ or
    }
 ```
 
+## @Lazy
+* By default spring create all the singleton beans eagerly during startup of application context
+* If user want to delay bean initialization then use @Lazy
 
+```
+   @Configuration
+   @Lazy   // Global lazy loading
+   class CarFactory{
+
+      @Bean
+      @Lazy(false) // Lazy bean loading
+      Hatchback hatchback(){
+         new HatchBack();
+      }
+   }
+```
 
 
 ## Good Readings-
