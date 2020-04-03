@@ -10,6 +10,17 @@ Packages mainly responsible for DI-
 * Used with c'tor, setter or field
 * @autowired(required=true) has required with default value "true", if no suitable dependency is found to wire then exception is thrown else nothing is wired.
 * By default Spring resolve entities by type. If 2 entities of same type are found then spring will throw a fatal exception
+* If we use @Autowired c'tor injection then all c'tor params are mandatory
+
+## @Bean
+* Mark a factory method which instantiate a Spring bean.
+* Newly created bean name will be same as method name
+* All methods annotated with @Bean must be in @Configuration classes.
+
+## @Qualifier
+* Use @Qualifier with @Autowired.
+* if there are more than 1 bean of same super class then @Qualifier is used to instruct spring which concrete class to inject as a dependency.
+
 
 
 
