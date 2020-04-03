@@ -51,10 +51,18 @@
         return new HatchBack();
     }
 ```
+* Shortcut annotation is @ApplicationScope
+* It is similar to "singleton" scope bean but their is difference that application scoped bean is shared accross multiple servlet-based application running in the same ServletContext, while singleton scoped beans are scoped to a single application context only.
 
 ## websocket(Only for Web app)
 * Create a bean instance for a particular "WebSocket" session.
-
+```
+    @Bean
+    @Scope(scopeName="websocket", proxyMode=ScoperProxyMode.TARGET_CLASS)
+    public Hatchback hatchback(){
+        return new Hatchback();
+    }
+```
 # Spring Core Annotations
 
 Packages mainly responsible for DI-
