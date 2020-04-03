@@ -63,6 +63,8 @@
         return new Hatchback();
     }
 ```
+* its behavior is like singleton but for a web socket session only.
+
 # Spring Core Annotations
 
 Packages mainly responsible for DI-
