@@ -74,8 +74,12 @@ vehicle.doorsCount=4
 
 code-
 @Value("${vehicle.doorsCount}")
-
 ```
+
+## @DependsOn
+* Used this to initialize other beans before the annotated one. Although in Spring, behavior is automatic but user can tweak it.
+* Use it when dependencies are implicit
+
 
 
 
