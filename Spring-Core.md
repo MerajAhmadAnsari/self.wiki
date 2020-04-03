@@ -230,9 +230,59 @@ or
    class Hatchback{}
 ```
 
+## Spring Context Configuration Annotations
 
+Used to configure application context.
 
+### @Profile
+* Activate any @Component class of @Bean method when a particular profile is active
+```
+   @Component
+   @Profile("dev")
+   class DevProfileConfig{   }
 
+   @Component
+   @Profile("!test")
+   class GenericProfileConfig{   }
+
+   <beans profile="test">
+      <bean id="testClassConfig", class="com.config.TestClassConfig"/>
+   </beans>
+```
+
+### @Import
+* Use specific @Configuration class without component scanning
+```
+   @Import(TestProfileConfig.class)
+   class ProfileConfigurationManager{   }
+
+### @ImportResource
+* Import XML configurations with this 
+* Use "locations" or "value" argument for XML file path configuration
+
+```
+@Configuration
+@ImportResource("classpath:/custom-configuration.xml")
+class CustomConfigurationManager{    }
+
+```
+### @PropertySource
+* Define property file for the application settings
+```
+@Configuration
+@PropertySource("classpath:/custom.proerties")
+class CustomProertiesManager{    }
+
+or
+
+@Configuration
+@PropertySource("classpath:/custom1.proerties")
+@PropertySource("classpath:/custom2.proerties")
+class CustomProertiesManager{    }
+```
+
+### PropertySources
+*
 
 ## Good Readings-
     1-https://www.baeldung.com/spring-core-annotations
