@@ -1,4 +1,4 @@
-# Spring bean types
+# Spring Bean Scopes
 ## singleton
 * Container will create the single instance of object and this single object can be used everywhere
 * For every bean "singleton" is the default scope
@@ -67,24 +67,26 @@
 
 # Spring Core Annotations
 
+## Spring Core DI Annotations
+
 Packages mainly responsible for DI-
 
     1.org.springframework.beans.factory.annotation
     2.org.springframework.context.annotation 
 
-## @Autowired - 
+### @Autowired - 
 * mark a dependency which Spring is going to resolve and inject. 
 * Used with c'tor, setter or field
 * @autowired(required=true) has required with default value "true", if no suitable dependency is found to wire then exception is thrown else nothing is wired.
 * By default Spring resolve entities by type. If 2 entities of same type are found then spring will throw a fatal exception
 * If we use @Autowired c'tor injection then all c'tor params are mandatory
 
-## @Bean
+### @Bean
 * Mark a factory method which instantiate a Spring bean.
 * Newly created bean name will be same as method name
 * All methods annotated with @Bean must be in @Configuration classes.
 
-## @Qualifier
+### @Qualifier
 * Use @Qualifier with @Autowired.
 * if there are more than 1 bean of same super class then @Qualifier is used to instruct spring which concrete class to inject as a dependency.
 
@@ -106,7 +108,7 @@ Packages mainly responsible for DI-
     public setVehicle(Vehicle v) 
 ```
 
-## @Primary
+### @Primary
 * If there are 2 type of Vehicle(like Honda and Ford) then we can use @Qualifier to avoid ambiguity and resolve bean creation at run time but also we can mark a Bean as @Primary and if at some places @Qualifier is not used then Spring will use @Primary annotated Bean
 ```
     @Component
@@ -124,7 +126,7 @@ Packages mainly responsible for DI-
 
 ```
 
-## @Required
+### @Required
 * Used with setter methods to mark dependencies that we want to populate by using XML, otherwise "BeanInitializationException" will be thrown
 ```
     @Required
@@ -135,37 +137,37 @@ Packages mainly responsible for DI-
     </bean>
 ```
 
-## @Value
+### @Value
 * Used to inject property values into beans.
 * It will work with c'tor, setter, field injection
 ```
-Vehicle(@Value("4")int doorsCount){
-this.doorsCount = doorsCount;
-}
+   Vehicle(@Value("4")int doorsCount){
+      this.doorsCount = doorsCount;
+   }
 
-@Autowired
-void setVehicleDoorCount(@Value("4")int doorsCount){
-this.doorsCount = doorsCount;
-}
+   @Autowired
+   void setVehicleDoorCount(@Value("4")int doorsCount){
+      this.doorsCount = doorsCount;
+   }
 
-@Value("4")
-void setVehicleDoorCount(int doorsCount){
-this.doorsCount = doorsCount;
-}
+   @Value("4")
+   void setVehicleDoorCount(int doorsCount){
+      this.doorsCount = doorsCount;
+   }
 
-@Value("4")
-int doorsCount;
+   @Value("4")
+   int doorsCount;
 ```
 * Define "property" in *.properties file and inject value in properties-
 ```
 application.properties-
-vehicle.doorsCount=4
+   vehicle.doorsCount=4
 
 code-
-@Value("${vehicle.doorsCount}")
+   @Value("${vehicle.doorsCount}")
 ```
 
-## @DependsOn
+### @DependsOn
 * Used this to initialize other beans before the annotated one. Although in Spring, behavior is automatic but user can tweak it.
 * Use it when dependencies are implicit
 ```
@@ -181,7 +183,7 @@ or
    }
 ```
 
-## @Lazy
+### @Lazy
 * By default spring create all the singleton beans eagerly during startup of application context
 * If user want to delay bean initialization then use @Lazy
 
@@ -198,7 +200,7 @@ or
    }
 ```
 
-## @Lookup
+### @Lookup
 * a method with @Lookup annotation tells Spring to return an instance of the method's return type when we invoke it.
 * Normally used to inject "prototype" scoped bean into "singleton" bean
 ```
@@ -220,12 +222,12 @@ or
 * If surrounding class is @Bean managed then @Lookup will not work
 
 
-## @Scope
+### @Scope
 * Use @Scope to define the scope of @Component/@Bean
 ```
-@Component
-@Scope('prototype")
-class Hatchback{}
+   @Component
+   @Scope('prototype")
+   class Hatchback{}
 ```
 
 
