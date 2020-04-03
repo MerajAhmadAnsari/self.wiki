@@ -1,9 +1,66 @@
+# Spring bean types
+## singleton
+* Container will create the single instance of object and this single object can be used everywhere
+* For every bean "singleton" is the default scope
+```
+    @Scope("singleton") 
+    or  
+    @Scope(value=ConfigurableBeanFactory.SCOPE_SINGLETON)
+```
+
+## prototype
+* prototype scoped bean will be newly created every time if it is requested by container
+```
+    @Bean
+    @Scope("prototype") / @Scope(value=ConfigurableBeanFactory.SCOPE_PROTOTYPE)
+    Person person(){ 
+        return new Person();
+    }
+```
+## request(Only for Web app)
+* Create a bean instance for a single HTTP request
+* To create the "request" scope bean, "proxyMode" attribute is necessary-
+```
+    @Bean
+    @Scope(value=WebApplicationContext.SCOPE_REQUEST, proxyMode=ScopeProxyMode.TARGET_CLASS)
+    public HatchBack hatchBack(){
+        return new HatchBack();
+    }
+```
+* proxyMode is necessary because during start up there will not be any web application request. so container will create proxy bean and during request-response.
+* Use @RequestScope annotation for shortcut of @Scope(value=WebApplicationContext.SCOPE_REQUEST, proxyMode=ScopeProxyMode=TARGET_CLASS)
+
+
+## session(Only for Web app)
+* Create a bean instance for a single  HTTP session
+```
+    @Bean
+    @Scope(value=WebApplicationContext.SCOPE_SESSION, proxyMode=ScopeProxyMode.TARGET_CLASS)
+    public HatchBack hatchBack(){
+        return new HatchBack();
+    }
+```
+* As a alternate use @SessionScope annotation
+
+## application(Only for Web app)
+* Create a bean instance for the full life cycle of "ServletContext"
+```
+    @Bean
+    @Scope(value=WebApplicationContext.SCOPE_APPLICATION, proxyMode=ScoperProxyMode.TARGET_CLASS)
+    public HatchBack hatchBack(){
+        return new HatchBack();
+    }
+```
+
+## websocket(Only for Web app)
+* Create a bean instance for a particular "WebSocket" session.
+
+# Spring Core Annotations
+
 Packages mainly responsible for DI-
 
     1.org.springframework.beans.factory.annotation
     2.org.springframework.context.annotation 
-
-# Spring Core Annotations
 
 ## @Autowired - 
 * mark a dependency which Spring is going to resolve and inject. 
