@@ -1,4 +1,10 @@
 # What is Web Socket
+Technique for -
+* bidirectional
+* fully duplex
+* lightweight communication
+
+Used in Micro-services, M2M communication, telemetry data exchange, push notification
 
 # Why we need Web Socket
 * Other technique(like AJAX, polling etc.) use HTTP protocol and for simple communication extra HTTP headers will be added.
