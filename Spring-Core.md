@@ -255,12 +255,12 @@ Used to configure application context.
 ```
    @Import(TestProfileConfig.class)
    class ProfileConfigurationManager{   }
+```
 
 ### @ImportResource
 * Import XML configurations with this 
 * Use "locations" or "value" argument for XML file path configuration
 
-```
 @Configuration
 @ImportResource("classpath:/custom-configuration.xml")
 class CustomConfigurationManager{    }
