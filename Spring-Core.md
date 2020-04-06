@@ -261,11 +261,12 @@ Used to configure application context.
 * Import XML configurations with this 
 * Use "locations" or "value" argument for XML file path configuration
 
-@Configuration
-@ImportResource("classpath:/custom-configuration.xml")
-class CustomConfigurationManager{    }
-
 ```
+ @Configuration
+ @ImportResource("classpath:/custom-configuration.xml")
+ class CustomConfigurationManager{    }
+```
+
 ### @PropertySource
 * Define property file for the application settings
 ```
