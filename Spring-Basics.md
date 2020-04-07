@@ -309,7 +309,7 @@ class VehicleConfig { }
 @PostMapping("/work")
 public void handle(@RequestBody Work work){ }
 ```
-* Deserilization is automatic and based on the consumer content type
+* De-serialization is automatic and based on the consumer content type
 
 ### @PathVariable
 * mark the method argument to URI template(defined by @RequestMapping) variable
@@ -349,6 +349,7 @@ public void handleWork(@RequestParam("name") String name){
 
 * Request Param can be optional(required=false)
 * If no request param is received in request then we can specify default value of  request param
+
 ```
 @RequestMapping("\gameInit")
 public void init(@RequestParam(name="playerCount", defaultValue=5) Integer count){
@@ -357,6 +358,7 @@ public void init(@RequestParam(name="playerCount", defaultValue=5) Integer count
 
 ### @RequestHeader
 * Used to access speciifc or all request HTTP header
+
 ```
 @GetMapping("\getData")
 public ResponseEntity<String> getWorkData(@RequestHeader("accept-language") String language){
@@ -386,6 +388,7 @@ public ResponseEntity<String> printAllHeaders(
 ### @ResponseBody
 * Used to annotate @Controller class or request handler method
 * request handler method's result will be treated as response.
+
 ```
 @RequestMapping("\")
 @ResponseBody
@@ -397,6 +400,7 @@ public String get(){
 ### @ExceptionHandler
 * Used to define a custom error handler method
 * Spring call this when a request handler method throws any of the specified exception
+
 ```
 @ExceptionHandler(NullPointerException.class)
 void onNPE(NullPointerException npe){
@@ -407,8 +411,10 @@ void onNPE(NullPointerException npe){
 * In Spring, user can send custom status code from controller by using-
 1. @ResponseEntity
 2. @ResponseStatus
+
 * In @ResponseEntity user can send HTTP status code(value) and optionally "reason"
 * Use @ResponseStatus with exception
+
 ```
 @GetMapping("\posts")
 @ResponseBody
@@ -429,7 +435,81 @@ public class NotPossibleException extends RuntimeException(){}
 public ResponseEntity sendException(){
    return new ResponseEntity(HttpStatus.FORBIDDEN);
 }
+
+or 
+
+@GetMapping("\version")
+@ResponseBody
+public ResponseEntity<String> getVersion(){
+   return new ResponseEntity<>("v 1.0, HttpStatus.OK);
+}
+
+or 
+
+@GetMapping("\version")
+@ResponseBody
+public ResponseEntity<String> getVersion(){
+   return ResponseEntity.ok("v 1.0);
+}
+
+or 
+
+@GetMapping("\version")
+@ResponseBody
+public ResponseEntity<String> getVersion(){
+   return ResponseEntity.status(HttpSttaus.OK).body("v 1.0);
+}
+
+or 
+
+@GetMapping("\version")
+@ResponseBody
+public ResponseEntity<String> getVersion(){
+   return ResponseEntity.badRequest().body("Wrong request");
+}
+
 ```
+
+* We can also set HttpHeaders in @ResponseEntity
+
+```
+@GetMapping("\version")
+@ResponseBody
+public ResponseEntity<String> getVersion(){
+   HttpHeaders headers = new HttpHeaders();
+   headers.add("Custome-header", "foo");  
+
+   return new ResponseEntity<>("v 1.0, headers, HttpStatus.OK);
+}
+```
+
+### @Controller
+* Used to define spring mvc controller
+* Class level annotation
+
+### @RestController
+* Combines @controller + @ResponseBody
+* Class level annotation
+
+### @CrossOrigin
+* @CrossOrigin enables cross domain communication for the annotated request handler method or @Controller
+
+```
+@CrossOrigin
+@GetMapping("\data")
+public ResponseEntity<String> data(){
+}
+``` 
+
+* We can specify different configuration in @CrossOrigin also
+
+```
+@CrossOrigin(origins="http://example.com", maxAge=3600)
+@RestController
+public class DataController{
+}
+```
+
 ### Good Readings-
     1-https://www.baeldung.com/spring-core-annotations
     2-https://www.baeldung.com/spring-mvc-annotations
