@@ -354,6 +354,35 @@ public void handleWork(@RequestParam("name") String name){
 public void init(@RequestParam(name="playerCount", defaultValue=5) Integer count){
 }
 ```
+
+### @RequestHeader
+* Used to access speciifc or all request HTTP header
+```
+@GetMapping("\getData")
+public ResponseEntity<String> getWorkData(@RequestHeader("accept-language") String language){
+}
+```
+
+* if request http header is not available then 400 Bad request will be returned by Spring
+* If you want to access all incoming HTTP header then use-
+1. @RequestHeader Map<String, String> 
+2. @RequestHeader MultiValueMap<String, String>
+3. @RequestHeader HttpHeaders 
+
+```
+@GetMapping("/printHeaders")
+public ResponseEntity<String> printAllHeaders(
+  @RequestHeader Map<String, String> httpHeaders) {
+}
+
+or 
+
+@GetMapping("/printHeaders")
+public ResponseEntity<String> printAllHeaders(
+  @RequestHeader HttpHeaders httpHeaders) {
+}
+```
+
 ### @ResponseBody
 
 
