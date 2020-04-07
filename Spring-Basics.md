@@ -636,6 +636,60 @@ public PersistenceExceptionTranslationPostProcessor exceptionTranslation() {
 ```
 
 
+## Spring Boot Annotations
+
+### @SpringBootApplication
+* mark the main class of Spring boot application
+* @SpringBootAppplication = @Configuration + @EnableAutoConfiguration + ComponentScan
+
+
+### @EnableAutoConfiguration
+* Use it to instruct spring to auto configure beans
+* Always  use it with @Configuration
+
+```
+@Configuration
+@EnableAutoConfiguration
+public class AppConfig{ }
+```
+
+
+### @ConditionalOnClass/ConditionalOnMissingClass
+* Spring will only use @Configuration class based on the presence/absence on mentioned class
+
+```
+@Configuration
+@ConditionalOnClass(DataSource.class)
+class MyCustomDataSource{ }
+```
+
+### @ConditionalOnBean/ConditionalOnMissingBean 
+```
+@Bean
+@ConditionalOnBean(name="dataSource")
+CustomDataSource MyCustomDataSource() { }
+```
+
+### @ConditionalOnProperty
+* Make conditions on the value of property.
+
+```
+@Bean
+@ConditionalOnProperty(name="dataSource", havingValue="local")
+CustomDataSource MyCustomDataSource() { }
+```
+
+### @ConditionalOnWebApplication /ConditionalOnNotWebApplication 
+
+```
+@ConditionalOnWebApplication
+MetricsController metricsController () {
+    // ...
+}
+```
+
+
+
 ### Good Readings-
     1-https://www.baeldung.com/spring-core-annotations
     2-https://www.baeldung.com/spring-mvc-annotations
