@@ -508,6 +508,20 @@ public class DataController{
 
 ## Spring Bean Annotations
 
+### @Configuration
+* @Configuration class can contain bean definition methods annotated with @Bean
+
+```
+   @Configuration
+   public class AppConfig{
+
+      @Bean
+      Vehicle vehicle(){
+         return new Vehicle();
+      }
+   }
+```
+
 ### @ComponentScanning
 * @ComponentScan configures which package to scan for class with configuration(@Component, @Service, @Repository etc) annotation.
 
