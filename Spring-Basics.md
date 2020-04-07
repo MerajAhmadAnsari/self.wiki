@@ -573,6 +573,7 @@ public class MediaPerson{}
 
 ```
 * @Component is the base of @Repository, @Service @Controller
+
                        @Component
                             |
            -------------------------------------
