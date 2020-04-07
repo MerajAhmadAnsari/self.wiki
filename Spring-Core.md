@@ -283,7 +283,15 @@ class CustomProertiesManager{    }
 ```
 
 ### PropertySources
-*
+* Specify multiple property source configuration in single place
+```
+@Configuration
+@ProertySources({
+@PropertySource(classpath:/property-1.xml),
+@PropertySource(classpath:/property-2.xml)
+})
+class VehicleConfig { }
+```
 
 ## Good Readings-
     1-https://www.baeldung.com/spring-core-annotations
