@@ -65,7 +65,7 @@
 ```
 * its behavior is like singleton but for a web socket session only.
 
-# Spring Core Annotations
+# Spring +Annotations
 
 ## Spring Core DI Annotations
 
@@ -483,12 +483,8 @@ public ResponseEntity<String> getVersion(){
 }
 ```
 
-### @Controller
-* Used to define spring mvc controller
-* Class level annotation
-
 ### @RestController
-* Combines @controller + @ResponseBody
+* Combines @Controller + @ResponseBody
 * Class level annotation
 
 ### @CrossOrigin
@@ -509,6 +505,121 @@ public ResponseEntity<String> data(){
 public class DataController{
 }
 ```
+
+## Spring Bean Annotations
+
+### @ComponentScanning
+* @ComponentScan configures which package to scan for class with configuration(@Component, @Service, @Repository etc) annotation.
+
+* If no package is specified then it will treat current packages as base package
+
+```
+@Configuration
+@ComponentScan
+class AppConfig{
+}
+```
+
+* We can specify the base packages
+
+```
+@Configuration
+@ComponentScan(basePackages="com.learning")
+class AppConfig{
+}
+```
+
+* We can also specify base package classes
+
+```
+@Configuration
+@ComponentScan(basePackageClasses=GlobalConfig.class)
+class AppConfig{
+}
+```
+
+* Can combine base package and base package class
+
+```
+@Configuration
+@ComponentScan(basePackages="com.learning")
+@ComponentScan(basePackageClasses=GlobalConfig.class)
+class AppConfig{
+}
+
+or 
+
+@Configuration
+@ComponentScans({
+@ComponentScan(basePackages="com.learning"),
+@ComponentScan(basePackageClasses=GlobalConfig.class)
+})
+class AppConfig{
+}
+```
+
+### @Component
+* class level annotation to mark a class as bean
+* By default bean name will be "className"
+
+```
+@Component
+public class MediaPerson{} //bean name will be "mediaPerson"
+
+or 
+
+@Component(value = "bestMediaPerson")//bean name will be "bestMediaPerson"
+public class MediaPerson{}
+
+```
+* @Component is the base of @Repository, @Service @Controller
+                       @Component
+                            |
+           -------------------------------------
+           |                |                  |
+         @Service       @Repository      @Controller
+
+### @Service
+* Used to mark a component as business layer bean
+
+```
+@Service
+public class MediaService{ 
+
+}
+```
+
+### @Controller
+* Used to mark a component as spring mvc controller
+* Used to mark a component as business layer bean
+
+```
+@Controller
+public class MediaController{ 
+
+}
+```
+
+### @Repository
+* Used to mark a component as DAO layer bean
+```
+@Repository
+public class MediaRepository{ 
+
+}
+```
+
+* @Repository has automatic persistence exception translation enabled so ORM/persistence framework/native exceptions will be automatically translated to **@DataAccessException**
+
+* To enable exception translation we need t declare our own **PersistenceExceptionTranslationPostProcessor** bean
+
+```
+@Bean
+public PersistenceExceptionTranslationPostProcessor exceptionTranslation() {
+    return new PersistenceExceptionTranslationPostProcessor();
+}
+```
+
 
 ### Good Readings-
     1-https://www.baeldung.com/spring-core-annotations
