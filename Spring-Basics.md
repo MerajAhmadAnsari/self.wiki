@@ -293,7 +293,71 @@ class CustomProertiesManager{    }
 class VehicleConfig { }
 ```
 
-## Good Readings-
+## Spring Web Annotations
+
+### @RequestMapping
+* Mark request handler method inside @Controller
+* Can specify URL path to which method is mapped to at class level and at method level
+* Can specify HTTP Method type
+* Filter based on the params presence and absence
+* Filter request based on the HTTP Header's presence/absence
+* Specify producer/consumer content type
+
+### @RequestBody
+* Map the body of the HTTP request to an object
+```
+@PostMapping("/work")
+public void handle(@RequestBody Work work){ }
+```
+* Deserilization is automatic and based on the consumer content type
+
+### @PathVariable
+* mark the method argument to URI template(defined by @RequestMapping) variable
+
+```
+@RequestMapping("\player\{playerId}")
+public Player getPlayer(@PathVariable("playerId") Integer id){
+}
+
+or
+
+@RequestMapping("\player\{playerId}")
+public Player getPlayer(@PathVariable("playerId") Integer playerId){
+}
+
+or 
+
+@RequestMapping("\player\{playerId}")
+public Player getPlayer(Integer playerId){
+}
+```
+
+* Can mark PathVariable as optional by setting require=false
+```
+@RequestMapping("\player\{playerId}")
+public Player getPlayer(@PathVariable(required=false) Integer playerId){
+}
+```
+
+### @RequestParam
+* Used to access HTTP request params
+```
+@RequestMapping("\")
+public void handleWork(@RequestParam("name") String name){
+}
+```
+
+* Request Param can be optional(required=false)
+* If no request param is received in request then we can specify default value of  request param
+```
+@RequestMapping("\gameInit")
+public void init(@RequestParam(name="playerCount", defaultValue=5) Integer count){
+}
+```
+### @ResponseBody
+
+
+### Good Readings-
     1-https://www.baeldung.com/spring-core-annotations
     2-https://www.baeldung.com/spring-mvc-annotations
     3-https://www.baeldung.com/spring-boot-annotations
