@@ -25,17 +25,3 @@
 
     select * from customers Right Outer Join Using "customer_id) where orders.amount > 15
     select * from customers Right Outer Join Using "customer_id) where orders.order_id is NULL;
-
-# Annotations
-* @Nullable
-Used to annotate that a parameter will accept null values. It is needed for code analyzer tools.
-
-# Spring boot dev tools
-* Add dependency in pom.xml-
-```
-        <dependency>
-            <artifactId>spring-boot-devtools</artifactId>
-            <groupId>org.springframework.boot</groupId>
-            <optional>true</optional>
-        </dependency>
-```
