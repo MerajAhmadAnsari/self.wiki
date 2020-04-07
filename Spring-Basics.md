@@ -384,8 +384,52 @@ public ResponseEntity<String> printAllHeaders(
 ```
 
 ### @ResponseBody
+* Used to annotate @Controller class or request handler method
+* request handler method's result will be treated as response.
+```
+@RequestMapping("\")
+@ResponseBody
+public String get(){
+   return "dummy data";
+}
+```
 
+### @ExceptionHandler
+* Used to define a custom error handler method
+* Spring call this when a request handler method throws any of the specified exception
+```
+@ExceptionHandler(NullPointerException.class)
+void onNPE(NullPointerException npe){
+}
+```
 
+### @ResponseStatus
+* In Spring, user can send custom status code from controller by using-
+1. @ResponseEntity
+2. @ResponseStatus
+* In @ResponseEntity user can send HTTP status code(value) and optionally "reason"
+* Use @ResponseStatus with exception
+```
+@GetMapping("\posts")
+@ResponseBody
+public ResponseEntity sendException(){
+   throw new NotPossibleException();
+}
+
+@ResponseStatus(value = HttpStatus.FORBIDDEN, reason =" Do not call this method as get method")
+public class NotPossibleException extends RuntimeException(){}
+```
+
+### @ResponseEntity
+* Use @ResponseEntity to send HTTP status code to caller
+
+```
+@GetMapping("\posts")
+@ResponseBody
+public ResponseEntity sendException(){
+   return new ResponseEntity(HttpStatus.FORBIDDEN);
+}
+```
 ### Good Readings-
     1-https://www.baeldung.com/spring-core-annotations
     2-https://www.baeldung.com/spring-mvc-annotations
