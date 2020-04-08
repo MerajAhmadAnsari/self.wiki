@@ -30,8 +30,16 @@
 * self contained container based process to serve a specific purpose to consumer over HTTP mainly. It is easy to create with less effort and deploy
 
 ## Nano Service
+* Very small service with unrealistic small functionality
+*  This is Anti Pattern
 
-## Terra Services
+## Challanges in microservice implementation
+* Flow  - Not easy to visualize API flow among various microservices
+* Configuration - Not easy to  configure various microservice properly
+* Monitoring
+* Logging
+* Transaction
+* Automation - without CI/CD deployment will be problem
 
 # NetFlix OSS 
 
