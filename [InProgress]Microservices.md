@@ -42,4 +42,44 @@
 * Automation - without CI/CD deployment will be problem
 
 # NetFlix OSS 
+There are mainly following components-
+1. Zuul API Gateway
+2. Eureka Server
+3. Eureka Client
+4. Ribbon
+5. Feign Client
+
+## Zuul API Gateway
+
+## Eureka Server
+* maintain a service registry of all the client micro services
+* Add following dependency in pom.xml
+
+```
+    </properties>
+        <spring-cloud.version>Greenwich.SR5</spring-cloud.version>
+    </properties>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-dependencies</artifactId>
+                <version>${spring-cloud.version}</version>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
+
+     <dependencies>
+        <dependency>
+            <groupId>org.springframework.cloud</groupId>
+            <artifactId>spring-cloud-starter-netflix-eureka-server-</artifactId>
+        </dependency>
+    </dependencies>
+```
+
+
+## Eureka Client
+## Ribbon
+## Feign Client
 
