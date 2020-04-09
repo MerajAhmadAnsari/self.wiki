@@ -60,24 +60,35 @@ There are mainly following components-
         <spring-cloud.version>Greenwich.SR5</spring-cloud.version>
     </properties>
 
-    <dependencyManagement>
-        <dependencies>
-            <dependency>
-                <groupId>org.springframework.cloud</groupId>
-                <artifactId>spring-cloud-dependencies</artifactId>
-                <version>${spring-cloud.version}</version>
-            </dependency>
-        </dependencies>
-    </dependencyManagement>
-
      <dependencies>
         <dependency>
             <groupId>org.springframework.cloud</groupId>
             <artifactId>spring-cloud-starter-netflix-eureka-server</artifactId>
         </dependency>
     </dependencies>
+
+    <dependencyManagement>
+        <dependencies>
+            <dependency>
+                <groupId>org.springframework.cloud</groupId>
+                <artifactId>spring-cloud-dependencies</artifactId>
+                <version>${spring-cloud.version}</version>
+                <type>pom</type>
+                <scope>import</scope>
+            </dependency>
+        </dependencies>
+    </dependencyManagement>
 ```
-* Create an main class and annotate it with @EnableEurekaServer
+* Create an @SpringbootApplication main class and annotate it with @EnableEurekaServer
+* Add following in application.properties-
+
+```
+    server.port=8761
+    spring.application.name=eureka-service
+
+    eureka.client.register-with-eureka=false
+    eureka.client.fetch-registry=false
+```
 
 
 ## Eureka Client
