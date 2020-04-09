@@ -73,10 +73,11 @@ There are mainly following components-
      <dependencies>
         <dependency>
             <groupId>org.springframework.cloud</groupId>
-            <artifactId>spring-cloud-starter-netflix-eureka-server-</artifactId>
+            <artifactId>spring-cloud-starter-netflix-eureka-server</artifactId>
         </dependency>
     </dependencies>
 ```
+* Create an main class and annotate it with @EnableEurekaServer
 
 
 ## Eureka Client
