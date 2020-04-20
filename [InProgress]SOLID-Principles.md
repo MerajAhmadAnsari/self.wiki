@@ -35,3 +35,11 @@ class Subclass2 extends BaseClass {
     ----
 }
 ```
+
+# Interface Segregation Principle
+* Do not add unwanted methods in interface which client is not going to use.
+
+# Dependency Inversion 
+* Entities should depends on abstraction and not concretions.
+* High level modules must not be depend on low level modules but they should depend on abstractions
+
