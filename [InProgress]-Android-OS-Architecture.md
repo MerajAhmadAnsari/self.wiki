@@ -127,6 +127,19 @@
 * If you declare android:required="false" for the feature, then Google Play allows your app to be installed on devices that don't have the feature. You then must check if the current device has the feature at runtime by calling **PackageManager.hasSystemFeature()**, and gracefully disable that feature if it's not available.
 * If you don't provide the <uses-feature> tag, then when Google Play sees that your app requests the corresponding permission, it assumes your app requires this feature. So it filters your app from devices without the feature, as if you declared android:required="true" in the <uses-feature> tag.
 
+## Custom permission
+* The system does not allow multiple packages to declare a permission with the same name, unless all the packages are signed with the same certificate. 
+* e.g.
+```
+<permission
+      android:name="com.example.myapp.permission.DEADLY_ACTIVITY"
+      android:label="@string/permlab_deadlyActivity"
+      android:description="@string/permdesc_deadlyActivity"
+      android:permissionGroup="android.permission-group.COST_MONEY"
+      android:protectionLevel="dangerous" />
+
+```
+
 ## Helper command
 * Use the "adb -g" option to grant all permissions automatically when installing an app on an emulator or test device
 ```
@@ -138,6 +151,62 @@ $ adb shell install -g MyApp.apk
 $ adb shell pm list permissions -s
 ```
 ## How to obtain permission via code
+* To check if you have a permission
+```
+if (ContextCompat.checkSelfPermission(thisActivity, Manifest.permission.WRITE_CALENDAR)
+        != PackageManager.PERMISSION_GRANTED) {
+    // Permission is not granted
+}
+```
+* Show explanation to user why do you want permission
+```
+    // Should we show an explanation?
+    if (ActivityCompat.shouldShowRequestPermissionRationale(thisActivity,
+            Manifest.permission.READ_CONTACTS)) {
+        // Show an explanation to the user *asynchronously* -- don't block
+        // this thread waiting for the user's response! After the user
+        // sees the explanation, try again to request the permission.
+    } 
+```
+*  Request permission
+```
+       // No explanation needed, we can request the permission.
+        ActivityCompat.requestPermissions(thisActivity,
+                arrayOf(Manifest.permission.READ_CONTACTS),
+                MY_PERMISSIONS_REQUEST_READ_CONTACTS)
+
+        // MY_PERMISSIONS_REQUEST_READ_CONTACTS is an
+        // app-defined int constant. The callback method gets the
+        // result of the request.
+```
+* Full code 
+```
+// Here, thisActivity is the current activity
+if (ContextCompat.checkSelfPermission(thisActivity,
+        Manifest.permission.READ_CONTACTS)
+        != PackageManager.PERMISSION_GRANTED) {
+
+    // Permission is not granted
+    // Should we show an explanation?
+    if (ActivityCompat.shouldShowRequestPermissionRationale(thisActivity,
+            Manifest.permission.READ_CONTACTS)) {
+        // Show an explanation to the user *asynchronously* -- don't block
+        // this thread waiting for the user's response! After the user
+        // sees the explanation, try again to request the permission.
+    } else {
+        // No explanation needed, we can request the permission.
+        ActivityCompat.requestPermissions(thisActivity,
+                arrayOf(Manifest.permission.READ_CONTACTS),
+                MY_PERMISSIONS_REQUEST_READ_CONTACTS)
+
+        // MY_PERMISSIONS_REQUEST_READ_CONTACTS is an
+        // app-defined int constant. The callback method gets the
+        // result of the request.
+    }
+} else {
+    // Permission has already been granted
+}
+```
 
 # Android CTS
 
