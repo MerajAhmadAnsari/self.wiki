@@ -40,6 +40,24 @@
 * It's possible to arrange for two apps to share the same Linux user ID, in which case they are able to access each other's files. To conserve system resources, apps with the same user ID can also arrange to run in the same Linux process and share the same VM. The apps must also be signed with the same certificate.
 * An app can request permission to access device data such as the device's location, camera, and Bluetooth connection. The user has to explicitly grant these permissions.
 
+# App components:
+## Activities 
+* An activity is the entry point for interacting with the user. It represents a single screen with a user interface.
+
+## Services 
+* A service is a general-purpose entry point for keeping an app running in the background for all kinds of reasons. 
+* It is a component that runs in the background to perform long-running operations or to perform work for remote processes. 
+* A service does not provide a user interface. 
+
+## Broadcast receivers
+* A broadcast receiver is a component that enables the system to deliver events to the app outside of a regular user flow
+* allowing the app to respond to system-wide broadcast announcements.
+* Because broadcast receivers are another well-defined entry into the app, the system can deliver broadcasts even to apps that aren't currently running
+
+## Content providers
+* A content provider manages a shared set of app data that you can store in the file system, in a SQLite database, on the web, or on any other persistent storage location that your app can access.
+* Through the content provider, other apps can query or modify the data if the content provider allows it.
+
 # Android OS initialization sequence
 
 # ART Run-time vs Dalvik Run-time
