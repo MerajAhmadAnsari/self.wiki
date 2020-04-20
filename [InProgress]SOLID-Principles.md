@@ -15,3 +15,22 @@
 * But it can be open also because we can also be used as parent and client can enhance the functionality by keeping original class functionality intact.
 
 # Liskov Substitution Principle
+* Object of super class should be replace-able by object of sub class.
+* Override method of sub class should accept same type of parameters like super class.
+* In following example Subclass2 is not overriding "show()" method of base class so it can not replace base class object everywhere. This is violation of Liskov substitution principle.
+
+```
+class BaseClass {
+    public void show(String type){ }
+}
+
+class Subclass1 extends BaseClass {
+    @Override
+    public void show(String type){ }
+}
+
+class Subclass2 extends BaseClass {
+    ----
+    ----
+}
+```
