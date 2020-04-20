@@ -17,6 +17,7 @@
 # Liskov Substitution Principle
 * Object of super class should be replace-able by object of sub class.
 * Override method of sub class should accept same type of parameters like super class.
+* This is applicable on method return type also.
 * In following example Subclass2 is not overriding "show()" method of base class so it can not replace base class object everywhere. This is violation of Liskov substitution principle.
 
 ```
