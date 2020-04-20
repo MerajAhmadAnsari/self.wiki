@@ -96,7 +96,47 @@
 # Adding system app in Android OS
 
 # Android system permission
-## Permission category
+* The purpose of a permission is to protect the privacy of an Android user. 
+* Android apps must request permission to access sensitive user data (such as contacts and SMS), as well as certain system features (such as camera and internet). 
+* Depending on the feature, the system might grant the permission automatically or might prompt the user to approve the request.
+
+## Permission Protection level
+### Normal permissions
+* Permissions that don't pose much risk to the user's privacy or the device's operation
+* If your app lists normal permissions in its manifest the system automatically grants those permissions to your app
+* e.g. permission to set the time zone is a normal permission. 
+
+### Signature permissions
+* The system grants these app permissions at install time, but only when the app that attempts to use a permission is signed by the same certificate as the app that defines the permission.
+* Some signature permissions aren't for use by third-party apps.
+
+### Dangerous permissions
+*  Permissions that could potentially affect the user's privacy or the device's normal operation
+* If your app lists dangerous permissions in its manifest such as the SEND_SMS permission, the user must explicitly agree to grant those permissions.
+* Dangerous permissions require user agreement.
+
+### Special permissions
+*  SYSTEM_ALERT_WINDOW and WRITE_SETTINGS are particularly sensitive, so most apps should not use them.  
+*  If an app needs one of these permissions, it must declare the permission in the manifest, and send an intent requesting the user's authorization.
+
+### Hardware use feature permissions
+* Access to some hardware features (such as Bluetooth or the camera) require an app permission. However, not all Android devices actually have these hardware features. So if your app requests the CAMERA permission, it's important that you also include the <uses-feature> tag in your manifest to declare whether or not this feature is actually required
+```
+<uses-feature android:name="android.hardware.camera" android:required="false" />
+```
+* If you declare android:required="false" for the feature, then Google Play allows your app to be installed on devices that don't have the feature. You then must check if the current device has the feature at runtime by calling **PackageManager.hasSystemFeature()**, and gracefully disable that feature if it's not available.
+* If you don't provide the <uses-feature> tag, then when Google Play sees that your app requests the corresponding permission, it assumes your app requires this feature. So it filters your app from devices without the feature, as if you declared android:required="true" in the <uses-feature> tag.
+
+## Helper command
+* Use the "adb -g" option to grant all permissions automatically when installing an app on an emulator or test device
+```
+$ adb shell install -g MyApp.apk
+```
+* You can view all the permissions currently defined in the system using the Settings app
+*  Check all apps permission by adb shell
+```
+$ adb shell pm list permissions -s
+```
 ## How to obtain permission via code
 
 # Android CTS
