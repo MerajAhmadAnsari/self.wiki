@@ -96,6 +96,17 @@
 * If the activity is no longer visible to user then onStop callback is invoked by system. This can be happen if new activity is completely visible to user.
 *  Best time to release all the resource which is not needed for UI update.
 * If resource release is happening in onStop instead of onPause then benefit is that in multi window system UI update will happen even if application is without focus.
+* Use all CPU intensive operations in onStop
+* Activity object is kept in memory but no window manager is associated with it
+* From stopped state activity will come back in the running state(onRestart) or in destroy state(onDestroy)
+ 
+## onDestroy
+* System call this callback to destroy the activity beacuse-
+1.  user is dismissing the activity
+2. finish() call
+3. Configuration(rotation, multi window) change
+* Used to release all resources not release in previous call back methods
+
 
 ## Android Activity launch mode
 
