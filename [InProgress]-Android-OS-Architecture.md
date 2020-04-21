@@ -64,8 +64,38 @@
  ![](https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/ART_view.png/658px-ART_view.png)
 
 # Android activity life cycle
+* To navigate transitions between activity lifecycle stages, Activity class provide 7 callbacks.
 * Following is the activity life cycle 
 ![](https://developer.android.com/guide/components/images/activity_lifecycle.png)
+
+## onCreate
+* onCreate callback is called by system when it first creates the activity.
+* User should initialize UI, UI component reference, initialize viewmodel etc.
+* onCreate receives the bundle of previous application state if system is restoring the activity state or null if activity is fresh launch.
+
+## onStart
+* onStart makes activity visible to user and activity will comes in the foreground state and will be ready for user interaction.
+* Initialize all UI specific code
+
+## onResume
+* In resume state, activity will be ready to handle user interaction.
+* This will be the state until something happens to take away the focus from the application(like incoming call, screen off, user is navigating to other activity etc)
+* Use OnResume to initialize component that will be released in onPause(like camera preview).
+
+## onPause
+* onPause is the first indication that user is leaving the activity.
+* It also means activity is no longer in the foreground for active interaction
+* Activity will comes in pause state because of-
+** Incoming call, screen power off, another activity launching
+** In Android-7 multi window is introduced and only one application will have focus so system pause other application
+** A new semi transparent activity(dialog) opens and underlying activity is still partially visible but not in focus.
+* Release all resources that is not useful in pause state and unnecessary cause battery drain(like GPS sensor)
+* Do not use onPause for saving application state, making network calls or DB opeations
+
+## onStop
+* If the activity is no longer visible to user then onStop callback is invoked by system. This can be happen if new activity is completely visible to user.
+*  Best time to release all the resource which is not needed for UI update.
+* If resource release is happening in onStop instead of onPause then benefit is that in multi window system UI update will happen even if application is without focus.
 
 ## Android Activity launch mode
 
