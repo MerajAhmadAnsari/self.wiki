@@ -64,8 +64,6 @@
  ![](https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/ART_view.png/658px-ART_view.png)
 
 # Android activity life cycle
-
-# Android Service life cycle
 ## Android Activity launch mode
 
 # Android services
@@ -74,6 +72,7 @@
 ### Binder based services
 ### Messenger based services
 ### AIDL based services (with oneway keyword)
+## Android Service life cycle
 
 # MVVM architecture with Room and repository 
 
