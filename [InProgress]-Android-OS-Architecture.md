@@ -129,17 +129,85 @@ Launch D again with standard : A-->B-->C-->E-->D
 * If activity is on top then launch intent will be delivered to it in **onNewIntent()** otherwise it will launch new intent
 ```
 Initial stack : A-->B-->C-->D
-Launch D again with standard : A-->B-->C-->D-(onNewIntent)
+Launch D again with singleTop: A-->B-->C-->D-(onNewIntent)
 
 Initial stack : A-->B-->C-->D-->E
-Launch D again with standard : A-->B-->C-->D-->E-->D
+Launch D again with singleTop: A-->B-->C-->D-->E-->D
 
 Initial stack : A-->B-->C-->E
-Launch D again with standard : A-->B-->C-->E-->D
+Launch D again with singleTop: A-->B-->C-->E-->D
 ```
 
-### single task
+### singleTask
+* System will instantiate a new task and launch single task activity as a root activityit but if activity is present in any task then launch intent will be delivered to it as "onNewIntent()"
+```
+No taskAffinity set-
+
+Initial stack : task-1: A-->B-->C-->D
+Launch D again with singleTask:  task-1: A-->B-->C-->D-(onNewIntent)
+
+Initial stack : task-1: A-->B-->C-->D-->E
+Launch D again with singleTask:  task-1: A-->B-->C-->D-(onNewIntent), E will be destroyed
+
+taskAffinity set = ""
+
+Initial stack : task-1: A-->B-->C-->D
+Launch D again with singleTask:  task-1: A-->B-->C-->D-(onNewIntent)
+
+Initial stack : task-1: A-->B-->C
+Launch D again with singleTask:  task-1: A-->B-->C
+                                 task 2: D
+```
 ### singleInstance
+* Same as singleTask but system will not host any other activity in the task.
+
+
+# Binder
+* The Binder transaction buffer has a limited fixed size, currently 1MB per process level
+
+# Intent
+* To launch a activity, intent is being used by the user with appropriate startActivity() API.
+* Intent will express the desire of user to launch different activity.
+
+## Explicit Intents 
+* Mention the  component (via setComponent(ComponentName) or setClass(Context, Class)), which provides the exact class to be run.
+* Often used to launch various internal activities
+
+```
+ Intent intent = new Intent(this, DisplayMessageActivity.class); 
+ intent.putExtra(EXTRA_MESSAGE, "test message");
+ startActivity(intent);
+```
+
+## Implicit Intents 
+* Have not specified a component; instead, they must include enough information for the system to determine which of the available components is best to run for that intent. 
+
+```
+//Dial a number
+Uri number = Uri.parse("tel:5551234");
+Intent callIntent = new Intent(Intent.ACTION_DIAL, number);
+
+// Map point based on address
+Uri location = Uri.parse("geo:37.422219,-122.08364?z=14"); 
+Intent mapIntent = new Intent(Intent.ACTION_VIEW, location);
+
+//View the web page
+Uri webpage = Uri.parse("http://www.android.com");
+Intent webIntent = new Intent(Intent.ACTION_VIEW, webpage);
+```
+
+## Fetch data from another activity
+* use startActivityforResult() API 
+``` 
+public void startActivityForResult (Intent intent, 
+                int requestCode)
+```
+* use  onActivityResult() API and check resultCode - RESULT_OK or RESULT_CANCELLED
+```
+protected void onActivityResult (int requestCode, 
+                int resultCode, 
+                Intent data)
+```
 
 # Android services
 ## Start services
