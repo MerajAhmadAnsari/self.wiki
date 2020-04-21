@@ -63,6 +63,18 @@
 # ART Run-time vs Dalvik Run-time
  ![](https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/ART_view.png/658px-ART_view.png)
 
+# Android activity life cycle
+
+# Android Service life cycle
+## Android Activity launch mode
+
+# Android services
+## Start services
+## Bounded services
+### Binder based services
+### Messenger based services
+### AIDL based services (with oneway keyword)
+
 # MVVM architecture with Room and repository 
 
 # Crash analytics
@@ -78,17 +90,6 @@
 # Native module compilation by NDK
 
 # Android native code sample
-
-#Android activity life cycle
-
-# Android Service life cycle
-
-# Android services
-## Start services
-## Bounded services
-### Binder based services
-### Messenger based services
-### AIDL based services (with oneway keyword)
 
 # Android source code compilation
 # Adding native daemon in Android OS
