@@ -64,6 +64,9 @@
  ![](https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/ART_view.png/658px-ART_view.png)
 
 # Android activity life cycle
+* Following is the activity life cycle 
+![](https://developer.android.com/guide/components/images/activity_lifecycle.png)
+
 ## Android Activity launch mode
 
 # Android services
