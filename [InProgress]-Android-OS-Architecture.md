@@ -209,13 +209,108 @@ protected void onActivityResult (int requestCode,
                 Intent data)
 ```
 
+* Any activity can return result
+```
+// Create intent to deliver some kind of result data
+Intent result = new Intent("com.example.RESULT_ACTION", Uri.parse("content://result_uri"));
+setResult(Activity.RESULT_OK, result);
+finish();
+```
+
+## Intent Filters
+* specify ACTION, CATEGORY and DATA
+
+# App shortcut
+* static, dynamic and pinned type of shortcut can be created by app
+* To add shortcut, add <meta-data> tag in Android.Manifest file
+```
+<meta-data android:name="android.app.shortcuts"
+                 android:resource="@xml/shortcuts" /> 
+```
+* Add res/xml/shortcuts.xml resource
+```
+<shortcuts xmlns:android="http://schemas.android.com/apk/res/android">
+  <shortcut
+    android:shortcutId="compose"
+    android:enabled="true"
+    android:icon="@drawable/compose_icon"
+    android:shortcutShortLabel="@string/compose_shortcut_short_label1"
+    android:shortcutLongLabel="@string/compose_shortcut_long_label1"
+    android:shortcutDisabledMessage="@string/compose_disabled_message1">
+    <intent
+      android:action="android.intent.action.VIEW"
+      android:targetPackage="com.example.myapplication"            
+      android:targetClass="com.example.myapplication.ComposeActivity" />
+    <categories android:name="android.shortcut.conversation" />
+  </shortcut>
+  <!-- Specify more shortcuts here. -->
+</shortcuts>
+
+```
+
 # Android services
-## Start services
-## Bounded services
+* A service is component that will run in the background without UI and used for background processing
+```
+<manifest ... >
+  <application ... >
+      <service android:name=".ExampleService" android:exported=false/>
+  </application>
+</manifest>
+```
+* Application can start services in the background
+* Application can also bind with the background service and submit task for background processing
+* Service can be spawned to run jobs in background only without sending response back to application or they can send back the response to associated application
+* Service runs in the main thread of host application and service does not create its own thread nor it will run in a different process unless user specifies it.
+
+## Service Types
+### Foreground services
+* Perform operation which is noticeable to user(audio service)
+* Should display notification
+* Sometimes it is better to use WorkManager API instead of foreground services
+* A service can run in the background indefinitely even if the host app is destroyed
+* use startForground() and stopForeground() API
+
+### Background services
+* Normally perform a task that is not noticeable to user(space fragmentation service)
+* For idle(not foreground) apps,background services can not be run and system will stop it.
+* WorkManager API is recommended way to perform background task
+
+### Bound Services
+* If application is associated with service by calling "bindService()" API then it is bounded service
+* Used for client-server like architecture and allow sending request and receiving results and also allow IPC
+* Bound service will run as long as client is bound to it.
+
+## Create a Started services
+* call startService() API to start service
+```
+Intent intent = new Intent(this, HelloService.class);
+startService(intent);
+```
+* onStartCommand() callback will be get called in service
+* Use **Service** and **IntentService** to create started service
+* If you are extending "Service" class then ensue a new thread is created inside it for work
+* IntentService internally create a worker thread in "onStartCommand()" to handle all of start request. Implement **onHandleIntent()** which receive the each start request, manage a queue of incoming intents and stop the service after work.
+* WorkManager or JobIntentService is new recommendation
+* IntentService provide default implementation of "onBind()" tha returns null.
+* In IntentService  no need to override "onStartCommand()"
+* In IntentService ctor with super c'tor calling is mandatory
+* An operation running on an IntentService can't be interrupted. 
+* To stop a service use **stopSelf()** or another component can call **stopService**
+
+## Create a Bounded services
+* Use bindService() to bind to service and unbindService() to unbind.
+* Override onBind() callback  to return a IBinder that define service's interface useful for host app.
+
 ### Binder based services
+* Create an instance of **Binder ** 
 ### Messenger based services
 ### AIDL based services (with oneway keyword)
+
 ## Android Service life cycle
+![](https://developer.android.com/images/service_lifecycle.png)
+
+## Why service and not Thread
+* If scope of operation is applicable until unless user is interacting with application - use thread else service
 
 # MVVM architecture with Room and repository 
 
