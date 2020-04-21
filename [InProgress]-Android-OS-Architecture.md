@@ -300,9 +300,14 @@ startService(intent);
 ## Create a Bounded services
 * Use bindService() to bind to service and unbindService() to unbind.
 * Override onBind() callback  to return a IBinder that define service's interface useful for host app.
+* Return instance of Binder in onBind() callback
+* Client app can use **onServiceConnected()** to receive the binder
 
 ### Binder based services
-* Create an instance of **Binder ** 
+* Create an instance of **Binder**  that contain public API for host app which will return **Service** instant
+* Service will expose public helper API for host app
+* Host app will implement **ServiceConnection** for connection callback.
+
 ### Messenger based services
 ### AIDL based services (with oneway keyword)
 
