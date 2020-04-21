@@ -109,6 +109,37 @@
 
 
 ## Android Activity launch mode
+```
+<activity android:launchMode = ["standard" | "singleTop" | "singleTask" | "singleInstance"] ../>
+```
+### standard
+* default launch mode. by default launch a new instance of activity without checking any pre existing  activity instance in task
+```
+Initial stack : A-->B-->C-->D
+Launch D again with standard : A-->B-->C-->D-->D
+
+Initial stack : A-->B-->C-->D-->E
+Launch D again with standard : A-->B-->C-->D-->E-->D
+
+Initial stack : A-->B-->C-->E
+Launch D again with standard : A-->B-->C-->E-->D
+```
+
+### singleTop
+* If activity is on top then launch intent will be delivered to it in **onNewIntent()** otherwise it will launch new intent
+```
+Initial stack : A-->B-->C-->D
+Launch D again with standard : A-->B-->C-->D-(onNewIntent)
+
+Initial stack : A-->B-->C-->D-->E
+Launch D again with standard : A-->B-->C-->D-->E-->D
+
+Initial stack : A-->B-->C-->E
+Launch D again with standard : A-->B-->C-->E-->D
+```
+
+### single task
+### singleInstance
 
 # Android services
 ## Start services
