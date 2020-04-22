@@ -163,6 +163,10 @@ Launch D again with singleTask:  task-1: A-->B-->C
 
 
 # Binder
+* Binder is an Android-specific interprocess communication mechanism, and remote method invocation system.
+* That is, one Android process can call a routine in another Android process, using binder to indentify the method to invoke and pass the arguments between processes.
+* Note that Android does NOT use SysV IPC for interprocess communication
+* The binder implementation is in the kernel source at: drivers/android/binder.c, with include file: include/uapi/linux/android/binder.h
 * The Binder transaction buffer has a limited fixed size, currently 1MB per process level
 
 # Intent
