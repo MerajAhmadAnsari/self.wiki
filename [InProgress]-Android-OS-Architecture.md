@@ -588,6 +588,52 @@ try {
 ## Why service and not Thread
 * If scope of operation is applicable until unless user is interacting with application - use thread else service
 
+# API access By Retrofit
+* Add gradle dependency
+```
+implementation 'com.squareup.retrofit2:retrofit:(insert latest version)'
+
+compile 'com.squareup.retrofit2:converter-gson:(insert latest version)'
+
+compile 'com.squareup.retrofit2:converter-jaxb(insert latest version)''
+```
+
+* Expose HTTP API as interface
+```
+public interface GitHubService {
+  @GET("users/{user}/repos")
+  Call<List<Repo>> listRepos(@Path("user") String user);
+}
+```
+
+* Create builder
+```
+Retrofit retrofit = new Retrofit.Builder()
+    .baseUrl("https://api.github.com/").addConverterFactory(GsonConverterFactory.create   ())
+    .build();
+
+GitHubService service = retrofit.create(GitHubService.class);
+```
+
+* Call API
+```
+Call<List<Repo>> repos = service.listRepos("octocat");
+call.enqueue(new Callback<List<Repo>>() {
+            @Override
+            public void onResponse(Call<List<Repo>> call, Response<List<Repo>> response) {
+                // process response.body();
+            }
+
+            @Override
+            public void onFailure(Call<List<RetroPhoto>> call, Throwable t) {
+               // Hnadle error
+             }
+```
+
+# Unit Testing
+
+# JNI
+
 # MVVM architecture with Room and repository 
 
 # Crash analytics
@@ -595,10 +641,6 @@ try {
 # Dagger
 
 # Rx Java
-
-# Unt Testing
-
-# JNI
 
 # Native module compilation by NDK
 
