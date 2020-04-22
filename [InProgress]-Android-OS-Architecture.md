@@ -298,10 +298,11 @@ startService(intent);
 * To stop a service use **stopSelf()** or another component can call **stopService**
 
 ## Create a Bounded services
-* Use bindService() to bind to service and unbindService() to unbind.
-* Override onBind() callback  to return a IBinder that define service's interface useful for host app.
-* Return instance of Binder in onBind() callback
-* Client app can use **onServiceConnected()** to receive the binder
+* Steps -
+1. Use bindService() to bind to service and unbindService() to unbind.
+2. Override onBind() callback  to return a IBinder that define service's interface useful for host app.
+3. Return instance of Binder in onBind() callback
+4. Client app can use **onServiceConnected()** to receive the binder
 
 ### Binder based services
 * Create an instance of **Binder**  that contain public API for host app which will return **Service** instance.
@@ -312,11 +313,13 @@ startService(intent);
 ### Messenger based services
 * If you want to expose service interface for external application then its better to create a interface of service by using Messanger.
 * Less complexity then AIDL for IPC as Messenger queues all calls to service( AIDL based service can receive simultaneously request and service need to make mult threaded environment for incoming request)
-* Service implements Handler that receives a callback for each call.
-* Service creates Messenger object by using Handler. Messenger is nothing but reference of Handler
-* Messenger creates an IBinder which service will return from onBind to client apps
-* Clients use IBinder to instantiate Messenger(nothing but Handler reference) and use it for sending  Message object  to service.
-* Service receives the Message object in handleMessage()
+* Steps-
+1. Service implements Handler that receives a callback for each call.
+2. Service creates Messenger object by using Handler. Messenger is nothing but reference of Handler
+3. Messenger creates an IBinder which service will return from onBind to client apps
+4. Clients use IBinder to instantiate Messenger(nothing but Handler reference) and use it for sending  Message object  to service.
+5. Service receives the Message object in handleMessage()
+6. If you want the service to respond, you need to also create a Messenger in the client. When the client receives the onServiceConnected() callback, it sends a Message to the service that includes the client's Messenger in the replyTo parameter of the send() method.
 
 ```
 public class MessengerService extends Service {
@@ -399,10 +402,77 @@ bindService(new Intent(this, MessengerService.class), mConnection,
 
 ```
 
-* If you want the service to respond, you need to also create a Messenger in the client. When the client receives the onServiceConnected() callback, it sends a Message to the service that includes the client's Messenger in the replyTo parameter of the send() method.
+### AIDL based services (with in/out/oneway keyword)
+* AIDL based services can expose interfaces for different clients and you need to explicitly handle multi threading in your service.
+* Marshaling and un-marshaling is necessary to send-receive data objects if service and clients re running in different process.
+* Steps-
+1. Create the .aidl file. Generate Stub and proxy. by default .aidl support primitive data type, array, map, list, string, CharSequence. For custom class, convert it into Parcellable.
+```
+//Create ISimp.aidl -
 
-### AIDL based services (with oneway keyword)
+package app.mabel.com.mylib; 
+interface ISimp {
+    int add(int a,int b);
+    int sub(int a,int b);
+}
+```
+ 
+2. Implement the Stub(server) interface
+```
+package app.mabel.com.testservice;
+ 
+import android.os.RemoteException;
+import app.mabel.com.mylib.ISimp;
+  
+public class SimpServiceImp extends ISimp.Stub {
+    @Override
+    public int add(int a, int b) throws RemoteException {
+        return a+b;
+    }
+ 
+    @Override
+    public int sub(int a, int b) throws RemoteException {
+        return a-b;
+    }
+}
+```
 
+3. Implement a Service  and override onBind() and return Stub class implementation
+```
+package app.mabel.com.testservice;
+ 
+import android.app.Service;
+import android.content.Intent;
+import android.os.IBinder;
+import android.support.annotation.Nullable;
+ 
+public class MySimpService extends Service {
+    @Nullable
+    @Override
+    public IBinder onBind(Intent intent) {
+        return new SimpServiceImp();
+    }
+}
+```
+
+4. Bind service from client
+```
+protected void onStart() {
+        super.onStart();
+        bindService(new Intent("app.mabel.com.testservice.MySimpService").setPackage("app.mabel.com.testservice")
+                ,this,BIND_AUTO_CREATE);
+       
+    }
+```
+5. Get proxy connection in client and call service API-
+```	
+private ISimp service;
+    @Override
+    public void onServiceConnected(ComponentName componentName, IBinder iBinder) {
+        service = ISimp.Stub.asInterface(iBinder);
+ 
+    }
+```
 ## Android Service life cycle
 ![](https://developer.android.com/images/service_lifecycle.png)
 
