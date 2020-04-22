@@ -1,3 +1,17 @@
+# Java multiple inheritence
+* Not supported like C++. Reason is Diamond problem. 
+* But we can use interfaces and implements multiple interfaces simulatenously
+
+# Java 8 Interfaces
+* Can include default method implementaion. Implement method and add "default" keyword. Can create diamond proble if 2 interfaces have same default method and a class in implemting both, so in this case class need to override default method explicitly
+* Can also have static method, only visible to interfaces method only. If we implement same type of method in  class(without adding @Override) then it willl class specific method
+* We can call interface static method by using classname.static method()
+
+# Abstract classes vs Interface
+* abstract class can have abstract and non abstract method but interface can have only abstract method
+* abstract classes can have final, nonfinal, static, non static variable but interfaces only contain static  and final variables
+* Abstract classes can have public, private, protected member but interface can have only public member
+
 # Android architecture
 ![](https://developer.android.com/guide/platform/images/android-stack_2x.png)
 
@@ -168,6 +182,74 @@ Launch D again with singleTask:  task-1: A-->B-->C
 * Note that Android does NOT use SysV IPC for interprocess communication
 * The binder implementation is in the kernel source at: drivers/android/binder.c, with include file: include/uapi/linux/android/binder.h
 * The Binder transaction buffer has a limited fixed size, currently 1MB per process level
+
+# WakeLock
+![](https://i-cdn.phonearena.com/images/articles/131311-image/wakelock.jpg)
+
+* WakeLock is PowerManager feature by using which a component(specially backgrond service) can keep CPU awake
+* Use it carefully otherwise it will impact battery life
+* Need t use permission 
+```
+<uses-permission android:name="android.permission.WAKE_LOCK" />
+```
+* Use PowerManager service to acquire wake lock
+```
+PowerManager powerManager = (PowerManager) getSystemService(POWER_SERVICE);
+WakeLock wakeLock = powerManager.newWakeLock(PowerManager.PARTIAL_WAKE_LOCK,
+        "MyApp::MyWakelockTag");
+wakeLock.acquire();
+```
+* when done then relase the wake lock
+```
+wakelock.release()
+```
+* We can also use **WakefullBroadcastReceiver** to manage partial wakelock. Use it with IntentService and **startWakefulService** to launch the service and release the wakelock by calling CustomWakefullBroadcastReceiver.completeWakeLock(<Original Service Intent>)
+```
+//Register receiver
+<receiver android:name=".MyWakefulReceiver"></receiver>
+
+// create receiver
+public class MyWakefulReceiver extends WakefulBroadcastReceiver {
+
+    @Override
+    public void onReceive(Context context, Intent intent) {
+
+        // Start the service, keeping the device awake while the service is
+        // launching. This is the Intent to deliver to the service.
+        Intent service = new Intent(context, MyIntentService.class);
+        startWakefulService(context, service);
+    }
+}
+
+// process background operation
+public class MyIntentService extends IntentService {
+    public static final int NOTIFICATION_ID = 1;
+    private NotificationManager notificationManager;
+    NotificationCompat.Builder builder;
+    public MyIntentService() {
+        super("MyIntentService");
+    }
+    @Override
+    protected void onHandleIntent(Intent intent) {
+        Bundle extras = intent.getExtras();
+        // Do the work that requires your app to keep the CPU running.
+        // ...
+        // Release the wake lock provided by the WakefulBroadcastReceiver.
+        MyWakefulReceiver.completeWakefulIntent(intent);
+    }
+}
+
+
+```
+
+#Doze
+* If device is unplugged + stationaly + screen off then device will enter in Doze mode.
+* In Doze mode system will attempt to save resources by restricting CPU+NW access of applications. System also ignore wake locks
+
+![](https://developer.android.com/images/training/doze.png)
+
+* During small maintenance window app can do their pending sync, alarms, nw access etc
+* In certain cases apps can be in whitelist(By using GUI Settings > Battery > Battery Optimization) and ignore Doze mode and access nw by using Partial wake lock also
 
 # Intent
 * To launch a activity, intent is being used by the user with appropriate startActivity() API.
