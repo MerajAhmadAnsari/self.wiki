@@ -473,6 +473,115 @@ private ISimp service;
  
     }
 ```
+* Custom parcellable type creation -
+1. By default all primitive params are "in"
+```
+interface ISimp {
+    int add(int a,int b);
+    int sub(int a,int b);
+    int addrr(in int[] arr);
+    int fillArray(out int[] arr)
+    int convertToGray(inout int[] rgb)
+}
+```
+* To create custom type, implement "Parcelable" interface-
+```
+package app.mabel.com.mylib;
+ 
+import android.os.Parcel;
+import android.os.Parcelable;
+  
+public class CustomType implements Parcelable {
+    int num1;
+    String s1;
+ 
+    public int getNum1() {  return num1; }
+ 
+    public void setNum1(int num1) {this.num1 = num1;}
+ 
+    public String getS1() { return s1;}
+ 
+    public void setS1(String s1) { this.s1 = s1; }
+ 
+    @Override
+    public int describeContents() { return 0; }
+ 
+    @Override
+    public void writeToParcel(Parcel parcel, int i) {
+        parcel.writeInt(num1);
+        parcel.writeString(s1);
+    }
+ 
+    public static final Parcelable.Creator<CustomType> CREATOR = new Parcelable.Creator<CustomType>(){
+ 
+        @Override
+        public CustomType createFromParcel(Parcel parcel) {
+            CustomType res=new CustomType();
+            res.num1 = parcel.readInt();
+            res.s1 = parcel.readString();
+            return res;
+        }
+ 
+        @Override
+        public CustomType[] newArray(int size) {
+            return new CustomType[size];
+        }
+    };
+}
+``
+2. Create an aidl file name "customType.aidl"
+```
+package app.mabel.com.mylib;
+parcelable CustomType;
+```
+
+* Asynchronous services - 
+1. Define aidl interface with "oneway" keyword
+2. Add async listener in the method signature of aidl service interface
+```
+package app.mabel.com.mylib;
+import app.mabel.com.mylib.IAsyncListener;
+
+oneway interface IAsync {
+    void calcSum(in int []arr, in IAsyncListener lis);
+}
+```
+3. Add async listener interface in aidl file
+```
+package app.mabel.com.mylib;
+  
+oneway interface IAsyncListener {
+    void OnResponse(int res);
+}
+```
+4. Implement async interface's stub and use async listener for sending back the response
+```
+public class IAsyncImp extends IAsync.Stub {
+ 
+    @Override
+    public void calcSum(int[] arr, IAsyncListener lis) throws RemoteException {
+        int res=0;
+        for(int i=0;i<arr.length;i++)
+            res+=arr[i];
+        lis.OnResponse(res);
+    }
+}
+```
+5. Add the async listener stub implementation in client app. It will receive the response
+```
+try {
+         asyncService.calcSum(new int[]{2, 3, 4, 5}, new IAsyncListener.Stub() {
+         @Override
+         public void OnResponse(int res) throws RemoteException {
+                   Log.d("tag","resp:"+res);
+              }
+         });
+         } catch (RemoteException e) {
+              e.printStackTrace();
+         }
+      }
+```
+
 ## Android Service life cycle
 ![](https://developer.android.com/images/service_lifecycle.png)
 
