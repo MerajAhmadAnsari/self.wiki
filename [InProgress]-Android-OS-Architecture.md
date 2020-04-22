@@ -12,6 +12,23 @@
 * abstract classes can have final, nonfinal, static, non static variable but interfaces only contain static  and final variables
 * Abstract classes can have public, private, protected member but interface can have only public member
 
+# Java static block
+* Used to initialize static variable
+* called when class load and before c'tor an donly once
+* Can have more than 1 static block
+
+# Java initializer block
+* Use to execute some code always before c'tor
+
+# C program memory layout
+```
+Stack
+Heap
+uninitialized data(bss)
+initialized data
+text
+```
+
 # Android architecture
 ![](https://developer.android.com/guide/platform/images/android-stack_2x.png)
 
