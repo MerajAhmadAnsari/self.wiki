@@ -289,7 +289,7 @@ startService(intent);
 * onStartCommand() callback will be get called in service
 * Use **Service** and **IntentService** to create started service
 * If you are extending "Service" class then ensue a new thread is created inside it for work
-* IntentService internally create a worker thread in "onStartCommand()" to handle all of start request. Implement **onHandleIntent()** which receive the each start request, manage a queue of incoming intents and stop the service after work.
+* **IntentService** internally create a worker thread in "onStartCommand()" to handle all of start request. Implement **onHandleIntent()** which receive the each start request, manage a queue of incoming intents and stop the service after work.
 * WorkManager or JobIntentService is new recommendation
 * IntentService provide default implementation of "onBind()" tha returns null.
 * In IntentService  no need to override "onStartCommand()"
@@ -304,11 +304,101 @@ startService(intent);
 * Client app can use **onServiceConnected()** to receive the binder
 
 ### Binder based services
-* Create an instance of **Binder**  that contain public API for host app which will return **Service** instant
+* Create an instance of **Binder**  that contain public API for host app which will return **Service** instance.
 * Service will expose public helper API for host app
 * Host app will implement **ServiceConnection** for connection callback.
+* Best if host app do not want to expose its service functionality to other apps.
 
 ### Messenger based services
+* If you want to expose service interface for external application then its better to create a interface of service by using Messanger.
+* Less complexity then AIDL for IPC as Messenger queues all calls to service( AIDL based service can receive simultaneously request and service need to make mult threaded environment for incoming request)
+* Service implements Handler that receives a callback for each call.
+* Service creates Messenger object by using Handler. Messenger is nothing but reference of Handler
+* Messenger creates an IBinder which service will return from onBind to client apps
+* Clients use IBinder to instantiate Messenger(nothing but Handler reference) and use it for sending  Message object  to service.
+* Service receives the Message object in handleMessage()
+
+```
+public class MessengerService extends Service {
+    /**
+     * Command to the service to display a message
+     */
+    static final int MSG_SAY_HELLO = 1;
+
+    /**
+     * Handler of incoming messages from clients.
+     */
+    static class IncomingHandler extends Handler {
+        private Context applicationContext;
+
+        IncomingHandler(Context context) {
+            applicationContext = context.getApplicationContext();
+        }
+
+        @Override
+        public void handleMessage(Message msg) {
+            switch (msg.what) {
+                case MSG_SAY_HELLO:
+                    Toast.makeText(applicationContext, "hello!", Toast.LENGTH_SHORT).show();
+                    break;
+                default:
+                    super.handleMessage(msg);
+            }
+        }
+    }
+
+    /**
+     * Target we publish for clients to send messages to IncomingHandler.
+     */
+    Messenger mMessenger;
+
+    /**
+     * When binding to the service, we return an interface to our messenger
+     * for sending messages to the service.
+     */
+    @Override
+    public IBinder onBind(Intent intent) {
+        Toast.makeText(getApplicationContext(), "binding", Toast.LENGTH_SHORT).show();
+        mMessenger = new Messenger(new IncomingHandler(this));
+        return mMessenger.getBinder();
+    }
+}
+```
+
+```
+Messenger mService;
+
+// Create a service connection-
+private ServiceConnection mConnection = new ServiceConnection() {
+        public void onServiceConnected(ComponentName className, IBinder service) {           
+            mService = new Messenger(service);
+            bound = true;
+        }
+
+        public void onServiceDisconnected(ComponentName className) {
+            mService = null;
+            bound = false;
+        }
+    };
+
+//Client App should use following code to bind service-
+bindService(new Intent(this, MessengerService.class), mConnection,
+            Context.BIND_AUTO_CREATE);
+
+//Client App should use following code to send Message to service-
+  public void sayHello(View v) {
+        if (!bound) return;
+        // Create and send a message to the service, using a supported 'what' value
+        Message msg = Message.obtain(null, MessengerService.MSG_SAY_HELLO, 0, 0);
+        try {
+            mService.send(msg);
+        } catch (RemoteException e) {
+            e.printStackTrace();
+        }
+    }
+
+```
+
 ### AIDL based services (with oneway keyword)
 
 ## Android Service life cycle
