@@ -399,6 +399,8 @@ bindService(new Intent(this, MessengerService.class), mConnection,
 
 ```
 
+* If you want the service to respond, you need to also create a Messenger in the client. When the client receives the onServiceConnected() callback, it sends a Message to the service that includes the client's Messenger in the replyTo parameter of the send() method.
+
 ### AIDL based services (with oneway keyword)
 
 ## Android Service life cycle
