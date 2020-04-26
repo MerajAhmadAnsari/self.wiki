@@ -90,6 +90,9 @@ text
 * Through the content provider, other apps can query or modify the data if the content provider allows it.
 
 # Android OS initialization sequence
+![https://javigon.com/2012/08/24/from-poweron-to-android-the-boot-sequence/](https://javigongon.files.wordpress.com/2012/08/bootsequence.png)
+
+* Image original author - https://javigon.com/2012/08/24/from-poweron-to-android-the-boot-sequence/
 
 # ART Run-time vs Dalvik Run-time
  ![](https://upload.wikimedia.org/wikipedia/commons/thumb/2/25/ART_view.png/658px-ART_view.png)
