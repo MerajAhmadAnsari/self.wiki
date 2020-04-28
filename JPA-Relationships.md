@@ -18,7 +18,7 @@
       `START WITH 1`
 4. GenerationType.TABLE
 * Slow and rarely used nowdays.
-* * PerProvider must assign primary key by using DB table
+* PerProvider must assign primary key by using DB table
 
 |   DB name        |AUTO       |        IDENTITY           |              SEQUENCE       |     Table       |
 -------------------|-----------|---------------------------|-----------------------------|------------------
