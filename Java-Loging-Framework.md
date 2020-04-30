@@ -41,10 +41,23 @@ OFF - Turn off all logs
 <dependency>
   <groupId>ch.qos.logback</groupId>
   <artifactId>logback-classic</artifactId>
-  <version>1.1.7</version>
+  <version>1.2.3</version>
 </dependency>
 ```
+* Create file "logback.xml" in resource folder
+```
+<configuration>
+    <appender name="STDOUT" class="ch.qos.logback.core.ConsoleAppender">
+        <encoder>
+            <pattern>%d{HH:mm:ss.SSS} [%thread] %-5level %logger{36} - %msg%n</pattern>
+        </encoder>
+    </appender>
 
+    <root level="debug">
+        <appender-ref ref="STDOUT" />
+    </root>
+</configuration>
+```
 * For logging do following steps
 ```
 // Import following packages
