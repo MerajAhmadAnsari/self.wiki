@@ -5,5 +5,5 @@ Used to annotate that a parameter will accept null values. It is needed for code
 ### @Inject
 * generic Java specific annotation.
 * Work like @Autowired.  
-* @Autowired isspring specific but @Inject is generic
-* Useful if you want to change IOC container*from Spring to Google Guice)
+* @Autowired is spring specific but @Inject is generic
+* Useful if you want to change IOC container (from Spring to Google Guice)
