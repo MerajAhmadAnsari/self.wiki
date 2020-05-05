@@ -1,11 +1,25 @@
 # Object Mapper
-*
+* Use to serialize Java objects into JSON and de-serialize JSON string into Java objects
+
 * Dependency
 ```
+    <dependency>
+        <groupId>com.fasterxml.jackson.core</groupId>
+        <artifactId>jackson-databind</artifactId>
+        <version>2.10.4</version>
+    </dependency>
 ```
+ 
+* com.fasterxml.jackson.core.jackson-databind dependency will also transitively add the following libraries to the classpath:
+** jackson-annotations-2.9.8.jar
+** jackson-core-2.9.8.jar
+** jackson-databind-2.9.8.jar
 
 * Use
 ```
+ObjectMapper objectMapper = new ObjectMapper();
+Car car = new Car("Suzuki", "Ignis");
+String carAsString = objectMapper.writeValueAsString(car);
 ```
 
 # Model Mapper
