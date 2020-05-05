@@ -390,7 +390,7 @@ public ResponseEntity<String> printAllHeaders(
 * request handler method's result will be treated as response.
 
 ```
-@RequestMapping("\")
+@RequestMapping("/")
 @ResponseBody
 public String get(){
    return "dummy data";
@@ -416,7 +416,7 @@ void onNPE(NullPointerException npe){
 * Use @ResponseStatus with exception
 
 ```
-@GetMapping("\posts")
+@GetMapping("/posts")
 @ResponseBody
 public ResponseEntity sendException(){
    throw new NotPossibleException();
@@ -430,7 +430,7 @@ public class NotPossibleException extends RuntimeException(){}
 * Use @ResponseEntity to send HTTP status code to caller
 
 ```
-@GetMapping("\posts")
+@GetMapping("/posts")
 @ResponseBody
 public ResponseEntity sendException(){
    return new ResponseEntity(HttpStatus.FORBIDDEN);
@@ -438,31 +438,31 @@ public ResponseEntity sendException(){
 
 or 
 
-@GetMapping("\version")
+@GetMapping("/version")
 @ResponseBody
 public ResponseEntity<String> getVersion(){
-   return new ResponseEntity<>("v 1.0, HttpStatus.OK);
+   return new ResponseEntity<>("v 1.0", HttpStatus.OK);
 }
 
 or 
 
-@GetMapping("\version")
+@GetMapping("/version")
 @ResponseBody
 public ResponseEntity<String> getVersion(){
-   return ResponseEntity.ok("v 1.0);
+   return ResponseEntity.ok("v 1.0");
 }
 
 or 
 
-@GetMapping("\version")
+@GetMapping("/version")
 @ResponseBody
 public ResponseEntity<String> getVersion(){
-   return ResponseEntity.status(HttpSttaus.OK).body("v 1.0);
+   return ResponseEntity.status(HttpSttaus.OK).body("v 1.0");
 }
 
 or 
 
-@GetMapping("\version")
+@GetMapping("/version")
 @ResponseBody
 public ResponseEntity<String> getVersion(){
    return ResponseEntity.badRequest().body("Wrong request");
@@ -473,13 +473,13 @@ public ResponseEntity<String> getVersion(){
 * We can also set HttpHeaders in @ResponseEntity
 
 ```
-@GetMapping("\version")
+@GetMapping("/version")
 @ResponseBody
 public ResponseEntity<String> getVersion(){
    HttpHeaders headers = new HttpHeaders();
    headers.add("Custome-header", "foo");  
 
-   return new ResponseEntity<>("v 1.0, headers, HttpStatus.OK);
+   return new ResponseEntity<>("v 1.0", headers, HttpStatus.OK);
 }
 ```
 
@@ -492,7 +492,7 @@ public ResponseEntity<String> getVersion(){
 
 ```
 @CrossOrigin
-@GetMapping("\data")
+@GetMapping("/data")
 public ResponseEntity<String> data(){
 }
 ``` 
