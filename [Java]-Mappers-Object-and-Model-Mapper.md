@@ -17,9 +17,28 @@
 
 * Use
 ```
+// import
+import com.fasterxml.jackson.databind.ObjectMapper;
+
+// Object to JSON
 ObjectMapper objectMapper = new ObjectMapper();
 Car car = new Car("Suzuki", "Ignis");
 String carAsString = objectMapper.writeValueAsString(car);
+
+// JSON to JSON Object
+String json = "{ \"company\" : \"Suzuki\", \"model\" : \"Ignis\" }";
+JsonNode jsonNodeObj = objectMapper.readTree(json);
+
+//Converting Json in Java map
+String json = "{ \"company\" : \"Suzuki\", \"model\" : \"Ignis\" }";
+Map<String, Object> map 
+  = objectMapper.readValue(json, new TypeReference<Map<String,Object>>(){});
+
+
+//Converting Json in Java list
+String jsonCarArray = 
+  "[{ \"company\" : \"Suzuki\", \"model\" : \"Ignis\" }, { \"company\" : \"Suzuki\", \"model\" : \"Vitara\" }]";
+List<Car> listCar = objectMapper.readValue(jsonCarArray, new TypeReference<List<Car>>(){});
 ```
 
 # Model Mapper
@@ -42,3 +61,6 @@ import org.modelmapper.ModelMapper;
 // convert DTO to model
 Proposal proposal = modelMapper.map(proposalDto, Proposal.class);
 ```
+
+# References
+https://www.baeldung.com/jackson-object-mapper-tutorial
