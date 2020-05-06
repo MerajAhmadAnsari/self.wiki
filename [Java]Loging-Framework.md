@@ -67,3 +67,7 @@ import org.slf4j.LoggerFactory;
 //create logger
 private final Logger logger = LoggerFactory.getLogger(this.getClass());
 ```
+
+# References
+https://stackify.com/logging-logback/
+https://lankydan.dev/2019/01/09/configuring-logback-with-spring-boot
