@@ -56,6 +56,5 @@ If needed then add -
     spring.jpa.database-platform=org.hibernate.dialect.H2Dialect
 ```
 
-
 # References
 http://dolszewski.com/java/save-enum-database-jpa/
