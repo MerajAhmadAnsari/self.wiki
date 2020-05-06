@@ -505,6 +505,64 @@ public ResponseEntity<String> data(){
 public class DataController{
 }
 ```
+* Filter based cors handling
+```
+@Configuration
+public class MyConfiguration {
+
+	@Bean
+	public FilterRegistrationBean corsFilter() {		
+		CorsConfiguration config = new CorsConfiguration();
+		config.setAllowCredentials(true);
+		config.addAllowedOrigin("http://domain1.com");
+		config.addAllowedHeader("*");
+		config.addAllowedMethod("*");
+
+		UrlBasedCorsConfigurationSource source = new UrlBasedCorsConfigurationSource();
+		source.registerCorsConfiguration("/**", config);
+
+		FilterRegistrationBean bean = new FilterRegistrationBean(new CorsFilter(source));
+		bean.setOrder(0);
+		return bean;
+	}
+}
+```
+
+* Global CORS configuration
+```
+@Configuration
+public class MyConfiguration {
+
+    @Bean
+    public WebMvcConfigurer corsConfigurer() {
+        return new WebMvcConfigurerAdapter() {
+            @Override
+            public void addCorsMappings(CorsRegistry registry) {
+                /*   registry.addMapping("/**") will allow everything  */
+
+                registry.addMapping("/api/**")
+		.allowedOrigins("http://domain2.com")
+                .allowedMethods("PUT", "DELETE")
+		.allowedHeaders("header1", "header2", "header3")
+		.exposedHeaders("header1", "header2")
+		.allowCredentials(false).maxAge(3600);
+            }
+        };
+    }
+}
+```
+* Enable CORS at spring security level
+```
+@EnableWebSecurity
+public class WebSecurityConfig extends WebSecurityConfigurerAdapter {
+
+	@Override
+	protected void configure(HttpSecurity http) throws Exception {
+		http.**cors()**.and()...
+	}
+}
+```
+
 
 ## Spring Bean Annotations
 
