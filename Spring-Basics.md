@@ -688,7 +688,27 @@ MetricsController metricsController () {
 }
 ```
 
-
+# Common Problems
+## How to save enums as string in DB
+* receive enums as String from DTO
+* annotate model class entry
+```
+@Enumerated(EnumType.STRING)
+private Difficulty difficulty;
+```
+## Upload file and send DTO data to backend
+* use "form-data" and send DTO data as Json string ( text type) and attach file (file type)
+* convert DTO string data in to Java DTO object by using "ObjectMapper"
+```
+public void createNewObjectWithImage(@RequestParam("model") String model, @RequestParam(value = "file", required = false) MultipartFile file){
+...
+...
+ObjectMapper mapper = new ObjectMapper();
+ModelDTO modelDTO = mapper.readValue(model, ModelDTO.class);
+....
+....
+}
+```
 
 ### Good Readings-
     1-https://www.baeldung.com/spring-core-annotations
