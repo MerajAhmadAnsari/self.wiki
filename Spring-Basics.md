@@ -714,3 +714,4 @@ ModelDTO modelDTO = mapper.readValue(model, ModelDTO.class);
     1-https://www.baeldung.com/spring-core-annotations
     2-https://www.baeldung.com/spring-mvc-annotations
     3-https://www.baeldung.com/spring-boot-annotations
+    4-https://stackoverflow.com/questions/51938056/spring-boot-upload-form-data-and-file
