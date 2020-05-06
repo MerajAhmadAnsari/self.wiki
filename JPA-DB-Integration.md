@@ -55,3 +55,14 @@ If needed then add -
     spring.jpa.hibernate.ddl-auto=create
     spring.jpa.database-platform=org.hibernate.dialect.H2Dialect
 ```
+# Common Problems
+## How to save enums as string in DB
+* receive enums as String from DTO
+* annotate model class entry
+```
+@Enumerated(EnumType.STRING)
+private Difficulty difficulty;
+```
+
+# References
+http://dolszewski.com/java/save-enum-database-jpa/
