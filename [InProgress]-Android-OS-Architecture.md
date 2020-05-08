@@ -14,7 +14,7 @@
 
 # Java static block
 * Used to initialize static variable
-* called when class load and before c'tor an donly once
+* called when class load and before c'tor and only once
 * Can have more than 1 static block
 
 # Java initializer block
