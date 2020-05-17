@@ -49,6 +49,11 @@ There is no need to provide additional setting except dependency in pom.xml but 
    spring.datasource.password=
 ```
 
+4. Enable remote H2 Console access if deployed in Tomcat
+```
+spring.h2.console.settings.web-allow-others=true
+```
+
 4. Add Hibernate property
 If needed then add -
 ```
