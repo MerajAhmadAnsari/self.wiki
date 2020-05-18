@@ -5,7 +5,13 @@
 HEAD~n
 ```
 
-## Reset branch to specific number of commits
+## Reset branch to specific number of commits(do not remove local changes )
+```
+// reset branch to q number of commit backwards
+git reset --soft HEAD~1
+```
+
+## Reset branch to specific number of commits(remove local changes also)
 ```
 // reset branch to q number of commit backwards
 git reset --hard HEAD~1
