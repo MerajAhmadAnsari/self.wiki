@@ -54,7 +54,7 @@ There is no need to provide additional setting except dependency in pom.xml but 
 spring.h2.console.settings.web-allow-others=true
 ```
 
-4. Add Hibernate property
+5. Add Hibernate property
 If needed then add -
 ```
     spring.jpa.hibernate.ddl-auto=create
