@@ -60,6 +60,10 @@ If needed then add -
     spring.jpa.hibernate.ddl-auto=create
     spring.jpa.database-platform=org.hibernate.dialect.H2Dialect
 ```
-
+#Generic DB tricks
+* Change table column size
+```
+ALTER TABLE <Table_name> ALTER COLUMN <column name> VARCHAR (255);
+```
 # References
 http://dolszewski.com/java/save-enum-database-jpa/
