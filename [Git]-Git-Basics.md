@@ -27,3 +27,18 @@ git reset --hard <sha1-commit-id>
 // forcefully push your current head after resetting branch
 git push origin HEAD --force
 ```
+
+## Rename local branch( if local branch is already pushed to remote)
+1.  checkout and rename by using following commands-
+```
+    git checkout <old branch name>
+    git branch -m <new branch name>
+```
+2. Push the <new branch name> local branch and reset the upstream branch:
+```
+    git push origin -u <new branch name>
+```
+3. Delete the <old branch name> remote branch:
+```
+    git push origin --delete <old branch name>
+```
