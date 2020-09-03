@@ -42,3 +42,8 @@ git push origin HEAD --force
 ```
     git push origin --delete <old branch name>
 ```
+
+### Show git commit log with code change
+```
+git show --pretty=raw
+```
