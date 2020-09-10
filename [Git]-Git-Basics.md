@@ -47,3 +47,13 @@ git push origin HEAD --force
 ```
 git show --pretty=raw
 ```
+
+### Show git commit log with decoration
+```
+git log --graph --decorate
+```
+
+### Delete local branch
+```
+git branch -D <branch name> 
+```
