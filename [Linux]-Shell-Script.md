@@ -6,3 +6,11 @@ $# - total number r of argument
 $* - all argument
 $$ - PID of scripts
 ```
+
+# For loop
+```
+for  <variable> in {<range start>...<range end>}
+do
+  # Do something
+done
+```
