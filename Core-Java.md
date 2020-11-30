@@ -23,5 +23,3 @@
 ## wait-notify
 ## mutex
 ## Semaphore
-
-# pthread
