@@ -1,5 +1,3 @@
-# Enable HTTPS server logging if SSL is enabled
-
 ## Enable logging options
 ```
 all            turn on all debugging
@@ -31,4 +29,17 @@ The following can be used with ssl:
 ## Enable logging flag
 ```
 -Djavax.net.debug=ssl
+```
+
+
+## Intercept soap message in code by setting following properties
+```
+	static{
+		System.setProperty("com.sun.xml.ws.transport.http.client.HttpTransportPipe.dump", "true");
+		System.setProperty("com.sun.xml.ws.transport.http.HttpAdapter.dump", "true");
+		System.setProperty("com.sun.xml.internal.ws.transport.http.client.HttpTransportPipe.dump", "true");
+		System.setProperty("com.sun.xml.ws.transport.http.HttpAdapter.dumpTreshold", "999999");
+		System.setProperty("com.sun.xml.internal.ws.transport.http.HttpAdapter.dump", "true");
+		System.setProperty("com.sun.xml.internal.ws.transport.http.HttpAdapter.dumpTreshold", "999999");
+	}
 ```
