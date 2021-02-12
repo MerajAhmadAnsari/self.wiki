@@ -32,5 +32,5 @@ export PATH=$PATH:/home/mansari/programs/flutter/bin
 
 * configure dart data sharing policy
 ```
- $ dart config --no-analytics
+ $ dart config --disable-analytics
 ```
