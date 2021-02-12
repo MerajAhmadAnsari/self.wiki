@@ -4,7 +4,33 @@
 From https://flutter.dev/docs/get-started/install
 
 ## Configuration
-* export flutter path - 
+* export flutter path in ~/.bashrc- 
 ```
-export PATH="$PATH:<flutter root dir path>/bin"
+#Flutter
+export PATH=$PATH:/home/mansari/programs/flutter/bin
+```
+
+* Flutter dependency download 
+```
+ $ flutter doctor
+```
+
+* check flutter configuration
+```
+ $ flutter config
+```
+
+* configure flutter data sharing policy
+```
+ $ flutter config --no-analytics
+```
+
+* check dart configuration
+```
+ $ dart config
+```
+
+* configure dart data sharing policy
+```
+ $ dart config --no-analytics
 ```
