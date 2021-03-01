@@ -1,6 +1,7 @@
 # Retrofit dependency
 
-* Add following in app/build.gradle file-
+* Configuration dependency
+** Add following in app/build.gradle file-
 ```
     // retrofit dependency
     def retrofit_version = "2.9.0"
@@ -18,3 +19,34 @@
         suspend fun getUser(@Path("user") userId : String) : User
     }
 ```
+
+# Hilt dependency
+
+* Add following in projects build.gradle file
+```
+    buildscript {
+        ...
+        ext.hilt_version = '2.32-alpha'
+        dependencies {
+            ...
+            classpath "com.google.dagger:hilt-android-gradle-plugin:$hilt_version"
+        }
+    }
+```
+
+* Add following in apps build.gradle file
+```    ...
+    apply plugin: 'kotlin-kapt'
+    apply plugin: 'dagger.hilt.android.plugin'
+
+    android {
+        ...
+    }
+
+    dependencies {
+        implementation "com.google.dagger:hilt-android:$hilt_version"
+        kapt "com.google.dagger:hilt-compiler:$hilt_version"
+    }
+```
+
+*
