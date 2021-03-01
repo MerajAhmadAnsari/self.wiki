@@ -1,7 +1,7 @@
-# Retrofit dependency
+# Retrofit
 
 * Configuration dependency
-** Add following in app/build.gradle file-
+> Add following in app/build.gradle file-
 ```
     // retrofit dependency
     def retrofit_version = "2.9.0"
@@ -20,7 +20,7 @@
     }
 ```
 
-# Hilt dependency
+# Hilt
 
 * Add following in projects build.gradle file
 ```
