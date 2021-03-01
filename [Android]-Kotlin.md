@@ -1,16 +1,16 @@
 # Retrofit
 
-* Configuration dependency
-
-** Add following in app/build.gradle file-
+## Configuration dependency
+* Add following in app/build.gradle file-
 ```
+
     // retrofit dependency
     def retrofit_version = "2.9.0"
     implementation "com.squareup.retrofit2:retrofit:$retrofit_version"
     implementation "com.squareup.retrofit2:converter-gson:$retrofit_version"
 ```
 
-* Sample web service 
+## Sample web service
 ```
     import retrofit2.http.GET
     import retrofit2.http.Path
@@ -23,6 +23,7 @@
 
 # Hilt
 
+## Configuration dependency
 * Add following in projects build.gradle file
 ```
     buildscript {
@@ -36,7 +37,8 @@
 ```
 
 * Add following in apps build.gradle file
-```    ...
+```
+    ...
     apply plugin: 'kotlin-kapt'
     apply plugin: 'dagger.hilt.android.plugin'
 
