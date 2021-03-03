@@ -84,3 +84,38 @@ dependencies {
 
 ```
 
+# Fragments
+
+## Configuration dependency
+* Add following in projects build.gradle file
+```
+    dependencies {
+        def fragment_version = "1.2.5"
+        implementation "androidx.fragment:fragment-ktx:$fragment_version"
+    }
+```
+
+
+## Adding fragment in Activity
+* Via XML
+```
+    <androidx.fragment.app.FragmentContainerView
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        android:id="@+id/fragment_container_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+```
+
+* Programmatically
+```
+    Add container in activity xml-
+   
+   <androidx.fragment.app.FragmentContainerView
+        xmlns:android="http://schemas.android.com/apk/res/android"
+        android:id="@+id/fragment_container_view"
+        android:layout_width="match_parent"
+        android:layout_height="match_parent" />
+
+
+``
+
