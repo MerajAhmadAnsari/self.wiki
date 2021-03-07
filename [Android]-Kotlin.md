@@ -1,3 +1,21 @@
+# Adding Vector drawable support for ImageView
+* Add "app" namespace in layout file
+```
+   Add "xmlns:app=http://schemas.android.com/apk/res-auto"
+```
+
+* Add vector drawable support in app/gradle.build file
+```
+   In "android->defaultConfig", add following
+   vectorDrawables.useSupportLibrary = true
+```
+
+* Change "src" to "srcCompat"
+```
+  Change android.src=...
+  to app.srcCompat=...
+```
+
 # Retrofit
 
 ## Configuration dependency
