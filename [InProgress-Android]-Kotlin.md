@@ -26,7 +26,7 @@ android {
 }
 
 ```
-## Wrap layout in **<layout>** tag
+## Wrap layout in < layout > tag
 ```
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
@@ -73,7 +73,7 @@ android {
     }
 ```
 
-## Use xml components in code
+## Directly update xml ui components by using data binding class
 ```
     private void updateMessage() {
        activityMainBinding.textView.setText("This is test");
@@ -82,11 +82,23 @@ android {
 
 ## Use data class's data to update ui component data
 ```
+<!-- If data class contains string data then update directly-->
 <TextView
             android:id="@+id/textView"
             android:layout_width="wrap_content"
             android:layout_height="wrap_content"
             android:text="@={msgCtrlData.message}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
+
+<!-- If data class contains integer data then convert it and then update -->
+ <TextView
+            android:id="@+id/textView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@{String.valueOf(ledCtrlData.greenLedValue)}"
             app:layout_constraintBottom_toBottomOf="parent"
             app:layout_constraintLeft_toLeftOf="parent"
             app:layout_constraintRight_toRightOf="parent"
