@@ -52,6 +52,34 @@ android {
 </layout>
 ```
 
+## Instantiate layout by using DataBindingUtil
+```
+ private ActivityMainBinding activityMainBinding = null;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        //setContentView(R.layout.activity_main); /*Remove it*/
+        activityMainBinding = DataBindingUtil.setContentView(this, R.layout.activity_main);
+    }
+```
+
+## Set data class in activity binding
+```
+ @Override
+    protected void onResume() {
+        super.onResume();
+        activityMainBinding.setMsgCtrlData(new com.example.Msgcontrollerapp.MsgCtrlData());
+    }
+```
+
+## Use xml components in code
+```
+    private void updateMessage() {
+       activityMainBinding.textView.setText("This is test");
+    }
+```
+
 ## Use data class's data to update ui component data
 ```
 <TextView
@@ -64,23 +92,6 @@ android {
             app:layout_constraintRight_toRightOf="parent"
             app:layout_constraintTop_toTopOf="parent" />
 ```
-
-## Instantiate layout by using DataBindingUtil
-```
- private ActivityMainBinding activityMainBinding = null;
-
-    @Override
-    protected void onCreate(Bundle savedInstanceState) {
-        super.onCreate(savedInstanceState);
-        //setContentView(R.layout.activity_main); /*Remove it*/
-        activityMainBinding = DataBindingUtil.setContentView(this, R.layout.activity_main);
-    }
-```
-## Use xml components in code
-
-    private void updateMessage() {
-       activityMainBinding.textView.setText("This is test");
-    }
 
 # Retrofit
 
