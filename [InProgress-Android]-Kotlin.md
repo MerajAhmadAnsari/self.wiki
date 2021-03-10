@@ -26,7 +26,7 @@ android {
 }
 
 ```
-## Wrap layout in "<layout>" tag
+## Wrap layout in **<layout>** tag
 ```
 <layout xmlns:android="http://schemas.android.com/apk/res/android"
     xmlns:app="http://schemas.android.com/apk/res-auto"
