@@ -871,4 +871,3 @@ public void onRequestPermissionsResult(int requestCode,
 
 # Important links
 * https://www.programmersought.com/tag/Android/
-* https://www.programmersought.com/tag/Android/
