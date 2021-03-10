@@ -10,9 +10,9 @@
 * Make sure it is working fine
 
 ## Update AndroidManifest.xml to set system application UID
-* Add **coreApp="true"** and `**android:shareUserId="android.uid.system"**` in manifest
-```
+* Add **coreApp="true"** and **android:shareUserId="android.uid.system"** in manifest
 
+```
 <?xml version="1.0" encoding="utf-8"?>
 <manifest xmlns:android="http://schemas.android.com/apk/res/android"
     package="com.dl.mtputils"
