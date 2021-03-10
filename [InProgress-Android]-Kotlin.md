@@ -16,6 +16,52 @@
   to app.srcCompat=...
 ```
 
+# Data Binding
+## Enable data binding in app/build.gradle file
+```
+android {
+    buildFeatures {
+         dataBinding true
+    }
+}
+
+```
+## Wrap layout in "<layout>" tag
+```
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+<!------------ Existing layouts -------------->
+</layout>
+```
+
+## Add <data> tag as reference to your actual data class
+```
+<layout xmlns:android="http://schemas.android.com/apk/res/android"
+    xmlns:app="http://schemas.android.com/apk/res-auto"
+    xmlns:tools="http://schemas.android.com/tools">
+
+    <data>
+
+    </data>
+    <!------------ Existing layouts -------------->
+</layout>
+```
+
+## Instantiate layout by using DataBindingUtil
+```
+ private ActivityMainBinding activityMainBinding = null;
+
+    @Override
+    protected void onCreate(Bundle savedInstanceState) {
+        super.onCreate(savedInstanceState);
+        //setContentView(R.layout.activity_main); /*Remove it*/
+        activityMainBinding = DataBindingUtil.setContentView(this, R.layout.activity_main);
+    }
+```
+
+
 # Retrofit
 
 ## Configuration dependency
