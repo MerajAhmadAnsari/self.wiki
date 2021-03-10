@@ -35,6 +35,7 @@ android {
 <!------------ Existing layouts -------------->
 </layout>
 ```
+## Make sure xml layout components have "id"
 
 ## Add <data> tag as reference to your actual data class
 ```
@@ -43,10 +44,25 @@ android {
     xmlns:tools="http://schemas.android.com/tools">
 
     <data>
-
+        <variable
+            name="msgCtrlData"
+            type="com.example.Msgcontrollerapp.MsgCtrlData" />
     </data>
     <!------------ Existing layouts -------------->
 </layout>
+```
+
+## Use data class's data to update ui component data
+```
+<TextView
+            android:id="@+id/textView"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:text="@={msgCtrlData.message}"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintLeft_toLeftOf="parent"
+            app:layout_constraintRight_toRightOf="parent"
+            app:layout_constraintTop_toTopOf="parent" />
 ```
 
 ## Instantiate layout by using DataBindingUtil
@@ -60,7 +76,11 @@ android {
         activityMainBinding = DataBindingUtil.setContentView(this, R.layout.activity_main);
     }
 ```
+## Use xml components in code
 
+    private void updateMessage() {
+       activityMainBinding.textView.setText("This is test");
+    }
 
 # Retrofit
 
