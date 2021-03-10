@@ -4,10 +4,20 @@
 * Credit of Image goes to Original author/article - https://javigon.com/2012/08/24/from-poweron-to-android-the-boot-sequence/
 
 # Android System Application Development
+
 ## Create sample application by using Android Studio
+* Create Application project in Android studio
+* Make sure it is working fine
 
 ## Update AndroidManifest.xml to set system application UID
+* Add **coreApp="true"** and `**android:shareUserId="android.uid.system"**` in manifest
 ```
+
+<?xml version="1.0" encoding="utf-8"?>
+<manifest xmlns:android="http://schemas.android.com/apk/res/android"
+    package="com.dl.mtputils"
+    coreApp="true"
+    android:sharedUserId="android.uid.system">
 ```
 
 ## Add "Android.mk" file with below contents
