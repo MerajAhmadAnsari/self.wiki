@@ -105,6 +105,33 @@ android {
             app:layout_constraintTop_toTopOf="parent" />
 ```
 
+# Timber
+## Configuration dependency
+```
+implementation 'com.jakewharton.timber:timber:4.7.1'
+```
+## Create application class/update AndroidManifest.xml
+```
+class SampleApplication : Application() {
+
+   override fun onCreate() {
+       super.onCreate()
+       Timber.plant(Timber.DebugTree())
+   }
+}
+```
+
+## Use timber for logging
+```
+Timber.i("message here")
+```
+
+# Android lifecycle extensions
+## Configuration dependency
+```
+implementation 'androidx.lifecycle:lifecycle-extensions:2.0.0' 
+```
+
 # Retrofit
 
 ## Configuration dependency
