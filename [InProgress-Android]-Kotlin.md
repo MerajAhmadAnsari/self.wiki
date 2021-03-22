@@ -107,6 +107,7 @@ android {
 
 # Timber
 ## Configuration dependency
+* Add following in app/build.gradle file-
 ```
 implementation 'com.jakewharton.timber:timber:4.7.1'
 ```
@@ -128,8 +129,9 @@ Timber.i("message here")
 
 # Android lifecycle extensions
 ## Configuration dependency
-```
-implementation 'androidx.lifecycle:lifecycle-extensions:2.0.0' 
+* Add following in app/build.gradle file-
+``` 
+implementation 'androidx.lifecycle:lifecycle-extensions:2.2.0'
 ```
 
 # Retrofit
