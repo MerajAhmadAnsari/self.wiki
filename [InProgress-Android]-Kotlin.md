@@ -1,3 +1,13 @@
+# Kotlin basics
+* ? marks a type as nullable
+* .. creates a range
+* ?: takes the right-hand value if the left-hand value is null (the elvis operator)
+* ?. performs a safe call (calls a method or accesses a property if the receiver is non-null)
+* !! asserts that an expression is non-null. Throws NPE if receiver is null
+```
+!! asserts that an expression is non-null
+```
+
 # Adding Vector drawable support for ImageView
 * Add "app" namespace in layout file
 ```
@@ -111,6 +121,7 @@ android {
 ```
 implementation 'com.jakewharton.timber:timber:4.7.1'
 ```
+
 ## Create application class/update AndroidManifest.xml
 ```
 class SampleApplication : Application() {
@@ -134,6 +145,8 @@ Timber.i("message here")
 implementation 'androidx.lifecycle:lifecycle-extensions:2.2.0'
 ```
 
+# LiveData
+* Observable data holder that is life cycle aware
 # Retrofit
 
 ## Configuration dependency
