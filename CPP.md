@@ -29,6 +29,11 @@ class Person
 
 * Always use initialiser list for member data initialization instead of init in ctor
 
+## Constant-ness
+* A way to commit to the compiler that you won't change something.
+* To specify "nowhere" pointer, use "0", "NULL" or "nullptr". "nullptr" is more modern way
+* assigning const variable to non const variable is error
+
 # Pre-Processor
 * "pragma once" is technically non standard pre-processor for one time header file inclusion. Better solution is sto use "include guard"
 
