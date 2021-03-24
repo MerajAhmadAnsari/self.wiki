@@ -11,6 +11,9 @@ class Person
 ```
 * Always use initialiser list for member data initialization instead of init in ctor
 
+# Pre-Processor
+* "pragma once" is technically non standard pre-processor for one time header file inclusion
+
 # Inheritence
 * C++ support multiple inheritence
 * Base class ctor will be called first and then derived class ctor
