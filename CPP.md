@@ -2,6 +2,15 @@
 * compiler will generate no args c'tor if no c'tor is defined by user
 * use"default" key word to ask compiler to generate default ctor if you have multiple arg ctor
 ```
+
+## Operator Overloading
+```
+<return type> <class name>::operator <operator symbol>(<input class name>)
+{
+  // Implementation
+}
+```
+
 class Person
 {
  public : 
@@ -12,7 +21,7 @@ class Person
 * Always use initialiser list for member data initialization instead of init in ctor
 
 # Pre-Processor
-* "pragma once" is technically non standard pre-processor for one time header file inclusion
+* "pragma once" is technically non standard pre-processor for one time header file inclusion. Better solution is sto use "include guard"
 
 # Inheritence
 * C++ support multiple inheritence
