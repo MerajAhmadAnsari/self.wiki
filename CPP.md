@@ -13,7 +13,7 @@ class Person
 ## Operator Overloading
 * As a class member
 ```
-< return type > < class name >::operator < operator symbol >(< input class name of same or different type >)
+< return type > < class name >::operator < operator symbol >(< input class name of same or different type or primitive data type >)
 {
   // Implementation
 }
