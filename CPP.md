@@ -13,7 +13,7 @@ class Person
 ## Operator Overloading
 * As a class member
 ```
-< return type > < class name >::operator < operator symbol >(< input class name >)
+< return type > < class name >::operator < operator symbol >(< input class name of same or different type >)
 {
   // Implementation
 }
@@ -21,7 +21,7 @@ class Person
 
 * As a free function
 ```
-< return type > operator < operator symbol >(< input class name >)
+< return type > operator < operator symbol >(<first primitive or class name>< second class name >)
 {
   // Implementation
 }
