@@ -1,5 +1,13 @@
 # Class
 * compiler will generate no args c'tor if no c'tor is defined by user
+```
+class Person
+{
+ public : 
+         Person() = default;
+         Person(int i);
+};
+```
 * use"default" key word to ask compiler to generate default ctor if you have multiple arg ctor
 
 ## Operator Overloading
@@ -19,13 +27,6 @@
 }
 ```
 
-class Person
-{
- public : 
-         Person() = default;
-         Person(int i);
-};
-```
 * Always use initialiser list for member data initialization instead of init in ctor
 
 # Pre-Processor
