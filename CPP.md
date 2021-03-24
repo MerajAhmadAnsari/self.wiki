@@ -1,7 +1,6 @@
 # Class
 * compiler will generate no args c'tor if no c'tor is defined by user
 * use"default" key word to ask compiler to generate default ctor if you have multiple arg ctor
-```
 
 ## Operator Overloading
 * As a class member
@@ -11,8 +10,8 @@
   // Implementation
 }
 ```
-* As a free function
 
+* As a free function
 ```
 < return type > operator < operator symbol >(< input class name >)
 {
