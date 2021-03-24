@@ -4,8 +4,17 @@
 ```
 
 ## Operator Overloading
+* As a class member
 ```
 < return type > < class name >::operator < operator symbol >(< input class name >)
+{
+  // Implementation
+}
+```
+* As a free function
+
+```
+< return type > operator < operator symbol >(< input class name >)
 {
   // Implementation
 }
