@@ -5,7 +5,7 @@
 
 ## Operator Overloading
 ```
-<return type> <class name>::operator <operator symbol>(<input class name>)
+< return type > < class name >::operator < operator symbol >(< input class name >)
 {
   // Implementation
 }
