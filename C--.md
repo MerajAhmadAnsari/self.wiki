@@ -1,0 +1,36 @@
+# Class
+* compiler will generate no args c'tor if no c'tor is defined by user
+* use"default" key word to ask compiler to generate default ctor if you have multiple arg ctor
+```
+class Person
+{
+ public : 
+         Person() = default;
+         Person(int i);
+};
+```
+* Always use initialiser list for member data initialization instead of init in ctor
+
+# Inheritence
+* C++ support multiple inheritence
+* Base class ctor will be called first and then derived class ctor
+* Derived class dtor will be called first and then base class dtor
+
+# enum
+* "enum class" addition in C++ 17. Use them with fully qualified scope. Benefit is to have enum of same name.
+```
+enum class NetworkError
+{
+  OK,
+  NOT_OK
+};
+
+enum class FileError
+{
+  OK,
+  NOT_OK
+};
+
+// use
+ FileError fe = FileError::OK
+```
