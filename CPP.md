@@ -9,6 +9,9 @@ class Person
 };
 ```
 * use"default" key word to ask compiler to generate default ctor if you have multiple arg ctor
+## Copy c'tor
+## Assignment operator
+## Diamond problem
 
 ## Operator Overloading
 * As a class member
@@ -93,16 +96,16 @@ enum class FileError
 * Compiler generates a class with anonymous function object. Captures clause  specify const member variables
 * Define it like below
 ```
- auto < lambda name > = [] (< comma separated input params >) {< function body >};
+ auto < lambda name > = [] (< comma separated input params >) < mutable > {< function body >};
+ auto < lambda name > = [] (< comma separated input params >) < mutable >-> < return type > {< function body >};
 eg. auto isOdd = [] (int number) { return number % 2  == 0;};
 ```
 * Capture clause can copy variables of outside scope in lambda body. 
 ```
 Use [ = ] to copy all variables by value, if you need all outside scope variable. Compiler will check lambda body and generate optimize code
 Use [ & ] to copy all variables by reference, if you need all outside scope variable. Compiler will check lambda body and generate optimize code
+BY default all variable are const values so use mutable to make sure that they are modifiable
 ```
-
-
 
 # smart pointers
 ## shared pointers
