@@ -39,8 +39,9 @@ include $(BUILD_PACKAGE)
 
 # Adding native service in Android OS
 
-
 # Adding native daemon in Android OS
+
+# JNI
 
 # Native module compilation by NDK
 
