@@ -79,6 +79,7 @@ class Person
 * Derived class dtor will be called first and then base class dtor
 * base class can get the assignment of derived class variable because of object slicing but not vice versa.
 * pointers and references support polymorphism.
+* if base pointer is pointing to derived object then d'tor will be called properly after making base class d'tor virtual. It guarantees that first derived class d'tor are and then base class d'tor will be called by runtime
 
 ## Diamond problem
 * **[TODO]**
