@@ -83,18 +83,25 @@ enum class FileError
 # Delegated functions
 
 # Lambda expression
-* an expression that does something
-* It is defined as [](){}
+* An expression that does something.
+* It is defined as [ ] ( ) { }
 ```
                    []              ()           {}
                     |               |            |
               Capture clause    Parameters      Body
 ```
+* Compiler generates a class with anonymous function object. Captures clause  specify const member variables
 * Define it like below
 ```
  auto < lambda name > = [] (< comma separated input params >) {< function body >};
 eg. auto isOdd = [] (int number) { return number % 2  == 0;};
 ```
+* Capture clause can copy variables of outside scope in lambda body. 
+```
+Use [ = ] to copy all variables by value, if you need all outside scope variable. Compiler will check lambda body and generate optimize code
+Use [ & ] to copy all variables by reference, if you need all outside scope variable. Compiler will check lambda body and generate optimize code
+```
+
 
 
 # smart pointers
