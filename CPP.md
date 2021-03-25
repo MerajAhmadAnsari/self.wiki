@@ -81,9 +81,11 @@ class Person
 * pointers and references support polymorphism.
 
 ## Diamond problem
+* [TODO]
 
 # Templates
 * Templates resolved at compile time
+
 ## Template function
 * Use following to define templated function
 ```
@@ -182,8 +184,10 @@ Person& operator = (Person&& other);// use std::move if needed
 * most of the time for rvalues references, move is faster than copy
 
 # Tuple
+* [TODO]
 
 # Delegated functions
+* [TODO]
 
 # Lambda expression
 * An expression that does something.
@@ -208,7 +212,11 @@ BY default all variable are const values so use mutable to make sure that they a
 ```
 
 # smart pointers
+* [TODO]
 ## shared pointers
+* [TODO]
 ## weak pointers
+* [TODO]
 ## unique pointers
+* [TODO]
 
