@@ -36,6 +36,9 @@ class Person
 
 ## Rule of 5
 * Rule of 3 with move assignment operator and move copy c'tor
+
+## Rule of 0
+* if class data is of type movable then do not follow rule of 3 or 5. Compiler will automatically take care of it.
  
 ## Operator Overloading
 * As a class member
@@ -54,7 +57,7 @@ class Person
 }
 ```
 
-* Always use initialiser list for member data initialization instead of init in ctor
+* Always use initializer list for member data initialization instead of init in ctor
 
 ## Constant-ness
 * A way to commit to the compiler that you won't change something.
@@ -67,8 +70,6 @@ class Person
     const X* const p means “p is a const pointer to an X that is const”: you can’t change the pointer p itself, nor can you change the X object via p.
 ```
 
-## Diamond problem
-
 # Pre-Processor
 * "pragma once" is technically non standard pre-processor for one time header file inclusion. Better solution is sto use "include guard"
 
@@ -79,6 +80,64 @@ class Person
 * base class can get the assignment of derived class variable because of object slicing but not vice versa.
 * pointers and references support polymorphism.
 
+## Diamond problem
+
+# Templates
+* Templates resolved at compile time
+## Template function
+* Use following to define templated function
+```
+template<class T>
+T max_value(T const& t1, T const& t2)
+{
+  return t1 < t2 ? t2 : t1;
+}
+```
+
+* Use following to use templated function
+```
+ max_value(x, 5);
+ max_value(string_1, string_2);
+ max_value(personObj_1, personObj_2);
+ max_value<double>(22, 30.1); // forcefully use double as T
+```
+## Template class
+* Class member data can be of type Generic
+```
+template<class T>
+class Adder
+{
+    private:
+            T data;
+     public:
+            Adder(T t1) 
+            {
+                data = t1;
+            }
+            T& operator+= (T const& otherValue) {...}
+};
+```
+* Use of templated class
+```
+int main()
+{
+Adder<int> integers(0);
+integers += 3;
+
+Adder<string> strings("");
+strings += "Hello";
+strings += "World";
+
+Adder strings(""); // few compiler will deduce type of T
+strings += "Hello";
+strings += "World";
+
+Adder strings(string(""));// few compiler requires additional info  about "" type
+strings += "Hello";
+strings += "World";
+
+}
+```
 # enum
 * "enum class" addition in C++ 17. Use them with fully qualified scope. Benefit is to have enum of same name.
 ```
