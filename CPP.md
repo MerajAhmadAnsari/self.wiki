@@ -84,9 +84,12 @@ enum class FileError
 
 # Lambda expression
 * an expression that does something
-* It is defined as []              ()            {}
+* It is defined as [](){}
+```
+                   []              ()           {}
                     |               |            |
-                    Capture clause  Parameters   Body
+              Capture clause    Parameters      Body
+```
 * Define it like below
 ```
  auto < lambda name > = [] (< comma separated input params >) {< function body >};
