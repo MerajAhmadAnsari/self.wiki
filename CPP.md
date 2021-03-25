@@ -33,6 +33,7 @@ class Person
 * A way to commit to the compiler that you won't change something.
 * To specify "nowhere" pointer, use "0", "NULL" or "nullptr". "nullptr" is more modern way
 * assigning const variable to non const variable is error
+* for all the "const int * const i" type of problem is to read form "right to left"
 
 # Pre-Processor
 * "pragma once" is technically non standard pre-processor for one time header file inclusion. Better solution is sto use "include guard"
@@ -41,6 +42,8 @@ class Person
 * C++ support multiple inheritence
 * Base class ctor will be called first and then derived class ctor
 * Derived class dtor will be called first and then base class dtor
+* base class can get the assignment of derived class variable because of object slicing but not vice versa.
+* pointers and references support polymorphism.
 
 # enum
 * "enum class" addition in C++ 17. Use them with fully qualified scope. Benefit is to have enum of same name.
