@@ -8,11 +8,35 @@ class Person
          Person(int i);
 };
 ```
-* use"default" key word to ask compiler to generate default ctor if you have multiple arg ctor
-## Copy c'tor
-## Assignment operator
-## Diamond problem
 
+* use"default" key word to ask compiler to generate default ctor if you have multiple arg ctor
+
+## Copy c'tor
+```
+class Person
+{
+ public : 
+         Person() = default;
+         Person(const Person& otherPerson);
+};
+```
+
+## Assignment operator
+```
+class Person
+{
+ public : 
+         Person() = default;
+         Person& operator=(const Person& otherPerson);
+};
+```
+
+## Rule of 3
+* if class has any one of d'tor/copy c'tor/ assignment operator then class must have all 3 of them
+
+## Rule of 5
+* Rule of 3 with move assignment operator and move copy c'tor
+ 
 ## Operator Overloading
 * As a class member
 ```
@@ -42,6 +66,8 @@ class Person
     X* const p means “p is a const pointer to an X that is non-const”: you can’t change the pointer p itself, but you can change the X object via p.
     const X* const p means “p is a const pointer to an X that is const”: you can’t change the pointer p itself, nor can you change the X object via p.
 ```
+
+## Diamond problem
 
 # Pre-Processor
 * "pragma once" is technically non standard pre-processor for one time header file inclusion. Better solution is sto use "include guard"
@@ -82,6 +108,19 @@ enum class FileError
 # Move semantics and rvalues
 * For temp object, instead of copying, just move to the target object so that we can avoid extra copy.
 * std::move will do the magic for rvalues
+* User defined move ctor or move assignment operator will not stop compiler to generate copy ctor/assignment operator
+* Example of move ctor/move assignment operator is 
+```
+class Person 
+{
+.....
+......
+Person(Person&& other);// use std::move if needed
+Person& operator = (Person&& other);// use std::move if needed
+};
+```
+* std::move is just a cast
+* most of the time for rvalues references, move is faster than copy
 
 # Tuple
 
