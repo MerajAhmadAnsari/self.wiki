@@ -80,6 +80,8 @@ enum class FileError
 * unordered_map and unordered_multimap have quicker adds
 
 # Move semantics and rvalues
+* For temp object, instead of copying, just move to the target object so that we can avoid extra copy.
+* std::move will do the magic for rvalues
 
 # Tuple
 
