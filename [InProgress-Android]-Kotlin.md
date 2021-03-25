@@ -265,6 +265,14 @@ dependencies {
         android:layout_width="match_parent"
         android:layout_height="match_parent" />
 
+```
 
-``
+# Unit Testing
+
+# Crash analytics
+
+# Dagger
+
+# Rx Java
+
 
