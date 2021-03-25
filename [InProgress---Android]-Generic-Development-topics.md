@@ -707,27 +707,6 @@ call.enqueue(new Callback<List<Repo>>() {
              }
 ```
 
-# Unit Testing
-
-# JNI
-
-# MVVM architecture with Room and repository 
-
-# Crash analytics
-
-# Dagger
-
-# Rx Java
-
-# Native module compilation by NDK
-
-# Android native code sample
-
-# Android source code compilation
-# Adding native daemon in Android OS
-# Adding native service in Android OS
-# Adding system app in Android OS
-
 # Android system permission
 * The purpose of a permission is to protect the privacy of an Android user. 
 * Android apps must request permission to access sensitive user data (such as contacts and SMS), as well as certain system features (such as camera and internet). 
