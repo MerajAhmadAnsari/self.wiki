@@ -557,7 +557,9 @@ interface ISimp {
     int convertToGray(inout int[] rgb)
 }
 ```
+
 * To create custom type, implement "Parcelable" interface-
+
 ```
 package app.mabel.com.mylib;
  
@@ -601,8 +603,10 @@ public class CustomType implements Parcelable {
         }
     };
 }
-``
+```
+
 2. Create an aidl file name "customType.aidl"
+
 ```
 package app.mabel.com.mylib;
 parcelable CustomType;
