@@ -82,7 +82,55 @@ class Person
 * if base pointer is pointing to derived object then d'tor will be called properly after making base class d'tor virtual. It guarantees that first derived class d'tor are and then base class d'tor will be called by runtime
 
 ## Diamond problem
-* **[TODO]**
+* if a class has 2 parent classes which are derived from common base class then at the time of derived creation 2 times grand parent class's c'tor will be invoked.
+* To solve it, make sure both the parent class are using "virtual public" at the time of deriving from grand parent.
+```
+#include<iostream>
+using namespace std;
+  
+class Base
+{
+protected:
+  string* name;
+    
+public:
+  Base()  { name = new string("base"); cout << "Base's c'tor called" << endl; }
+  ~Base()  { delete name; name = NULL; cout << "Base's d'tor called" << endl; }
+  
+  virtual void print(){ cout<<"Base Name : "<< *name<<endl; };
+};
+
+class A : virtual public Base
+{
+public:
+  A():Base()  { cout << "A's c'tor called" << endl; }
+  ~A()  { cout << "A's d'tor called" << endl; }
+   void print(){ cout<<"A Name : "<< *name<<endl; };
+};
+  
+class B : virtual public Base
+{
+public:
+  B():Base()  { cout << "B's c'tor called" << endl; }
+  ~B()  { cout << "B's d'tor called" << endl; }
+  void print(){ cout<<"B Name : "<< *name<<endl; };
+};
+  
+class C: public B, public A  // Note the order
+{
+public:
+  C()  { cout << "C's c'tor called" << endl; }
+  ~C()  { cout << "C's d'tor called" << endl; }
+  void print(){ cout<<"C Name : "<<endl; A::print(); };
+};
+  
+int main()
+{
+    C c;
+    c.print();
+    return 0;
+}
+```
 
 # Templates
 * Templates resolved at compile time
