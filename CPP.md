@@ -34,6 +34,11 @@ class Person
 * To specify "nowhere" pointer, use "0", "NULL" or "nullptr". "nullptr" is more modern way
 * assigning const variable to non const variable is error
 * for all the "const int * const i" type of problem is to read form "right to left"
+```
+    const X* p means “p points to an X that is const”: the X object can’t be changed via p.
+    X* const p means “p is a const pointer to an X that is non-const”: you can’t change the pointer p itself, but you can change the X object via p.
+    const X* const p means “p is a const pointer to an X that is const”: you can’t change the pointer p itself, nor can you change the X object via p.
+```
 
 # Pre-Processor
 * "pragma once" is technically non standard pre-processor for one time header file inclusion. Better solution is sto use "include guard"
@@ -63,3 +68,34 @@ enum class FileError
 // use
  FileError fe = FileError::OK
 ```
+
+# Collections
+* use std::array if size is fixed
+* use stack, queue, deque, priority_queue, list, vector and map if size is dynamic
+* map is ordered and keys must be unique
+* multimap allows collisions
+* unordered_map and unordered_multimap have quicker adds
+
+# Move semantics and rvalues
+
+# Tuple
+
+# Delegated functions
+
+# Lambda expression
+* an expression that does something
+* It is defined as []              ()            {}
+                    |               |            |
+                    Capture clause  Parameters   Body
+* Define it like below
+```
+ auto < lambda name > = [] (< comma separated input params >) {< function body >};
+eg. auto isOdd = [] (int number) { return number % 2  == 0;};
+```
+
+
+# smart pointers
+## shared pointers
+## weak pointers
+## unique pointers
+
