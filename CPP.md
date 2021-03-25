@@ -81,7 +81,7 @@ class Person
 * pointers and references support polymorphism.
 
 ## Diamond problem
-* [TODO]
+* **[TODO]**
 
 # Templates
 * Templates resolved at compile time
@@ -184,10 +184,10 @@ Person& operator = (Person&& other);// use std::move if needed
 * most of the time for rvalues references, move is faster than copy
 
 # Tuple
-* [TODO]
+* **[TODO]**
 
 # Delegated functions
-* [TODO]
+* **[TODO]**
 
 # Lambda expression
 * An expression that does something.
@@ -212,11 +212,11 @@ BY default all variable are const values so use mutable to make sure that they a
 ```
 
 # smart pointers
-* [TODO]
+* **[TODO]**
 ## shared pointers
-* [TODO]
+* **[TODO]**
 ## weak pointers
-* [TODO]
+* **[TODO]**
 ## unique pointers
-* [TODO]
+* **[TODO]**
 
