@@ -35,3 +35,15 @@ LOCAL_PROGUARD_ENABLED := disabled
 include $(BUILD_PACKAGE)
 
 ```
+
+
+# Adding native service in Android OS
+
+
+# Adding native daemon in Android OS
+
+# Native module compilation by NDK
+
+# Android native code sample
+
+
