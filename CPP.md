@@ -223,10 +223,22 @@ enum class FileError
 ```
 class Person 
 {
-.....
-......
-Person(Person&& other);// use std::move if needed
-Person& operator = (Person&& other);// use std::move if needed
+    private :
+        std::string name;
+        .....
+    public:
+        ......
+        Person(Person&& other):name(std::move(other.name)) 
+        {  
+        }
+        Person& operator = (Person&& other)
+        {
+            if (this != &other)
+            {
+                name = std::move(other.name)l
+                other.name.clear(); // needed to avoid double memory free
+             }
+        }
 };
 ```
 * std::move is just a cast
