@@ -326,7 +326,8 @@ catch(out_of_range &e)
 ```
 
 * use "e.what()" to get error message
-* Possible exceptions are "exception", "out_of_range"
+* Exceptions come with their own trade-off. Best for rare situations like - network outage, file io etc
+* "noexcept" means that function will not throw exception or it will not throw a exception worth handling. "Move c'tor", "move= operator" or "swap" API's must be noexcept function other wise instead of moving you will get copy functionality
 
 
 
