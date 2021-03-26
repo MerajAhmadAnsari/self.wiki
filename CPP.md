@@ -282,7 +282,7 @@ BY default all variable are const values so use mutable to make sure that they a
 * **[TODO]**
 
 # Exceptions
-* std:exception is the base class
+* std:exception is the base class. User can throw anything like int, string or instance of class
 ```
 
 Hierarchy-
@@ -292,16 +292,25 @@ Hierarchy-
     _______________________________|_______________________________
    |                                                               |
 logic_error                                                   runtime_error
-   |   
-   |---domain_error
-   |   
-   |---invalid_argument
-   |   
-   |---length_error
-   |   
-   |---out_of_range
-   |   
-   |---future_error
+   |                                                               |
+   |---domain_error                                                |---range_error
+   |                                                               |
+   |---invalid_argument                                            |---overflow_error
+   |                                                               |
+   |---length_error                                                |---underflow_error
+   |                                                               |
+   |---out_of_range                                                |---regex_error(C++11)
+   |                                                               |
+   |---future_error                                                |---system_error(C++11) 
+   |                                                               |         |
+   |                                                               |         |---ios_base::failure(C++11)
+   |                                                               |         |---ios_base::failure(C++11)
+   |                                                               |
+   |                                                               |----tx_exception(TM TS)
+   |                                                                        |
+   |                                                                        |---nonexistent_local_time(C++20)
+   |                                                                        |---ambiguous_local_time(C++20)
+   |                                                                        |---format_error(C++20)
 
 
 Usage-
