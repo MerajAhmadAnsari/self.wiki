@@ -281,3 +281,43 @@ BY default all variable are const values so use mutable to make sure that they a
 ## unique pointers
 * **[TODO]**
 
+# Exceptions
+* std:exception is the base class
+```
+
+Hierarchy-
+----------
+                               exception
+                                   |
+    _______________________________|_______________________________
+   |                                                               |
+logic_error                                                   runtime_error
+   |   
+   |---domain_error
+   |   
+   |---invalid_argument
+   |   
+   |---length_error
+   |   
+   |---out_of_range
+   |   
+   |---future_error
+
+
+Usage-
+------
+try
+{
+....
+....
+}
+catch(out_of_range &e)
+{
+}
+```
+
+* use "e.what()" to get error message
+* Possible exceptions are "exception", "out_of_range"
+
+
+
