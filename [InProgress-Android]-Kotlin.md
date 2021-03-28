@@ -138,17 +138,100 @@ class SampleApplication : Application() {
 Timber.i("message here")
 ```
 
-# Android lifecycle extensions
+# Android lifecycle Library : ViewModel
+* Contains data with life cycle awareness
+
+## LiveData
+* Observable data holder that is life cycle aware
+* Wrap data in MutableLiveData/LiveData and use live data inside ViewModel
+
 ## Configuration dependency
 * Add following in app/build.gradle file-
 ``` 
 implementation 'androidx.lifecycle:lifecycle-extensions:2.2.0'
 ```
 
-# LiveData
-* Observable data holder that is life cycle aware
-# Retrofit
+## Create view model class
+* Derive class from androidx.lifecycle.ViewModel
+```
+class GameViewModel : ViewModel(){
+    private val _word = MutableLiveData<String>()
+    val word : LiveData<String>
+        get() = _word
 
+}
+```
+
+## Attach view model with fragments
+```
+class GameFragment : Fragment() {
+    private lateinit var viewModel: GameViewModel
+   
+    override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
+                              savedInstanceState: Bundle?): View? {
+
+        // Inflate view and obtain an instance of the binding class
+        binding = DataBindingUtil.inflate(inflater, R.layout.game_fragment, container, false)
+
+        // Fetch ViewModel
+        viewModel = ViewModelProviders.of(this).get(GameViewModel::class.java)
+
+        // Observe live data changes
+        viewModel.word.observe(viewLifecycleOwner, Observer {  newWord ->
+            //Timber.d("Word callback called by ViewModel's live data")
+            binding.wordText.text = newWord })
+   }
+
+}
+```
+
+## ViewModelFactory
+* Modify ViewModel and accept data in c'tor
+```
+class ScoreViewModel(finalScore : Int) : ViewModel(){
+    init{
+    }
+}
+```
+### Create ViewModelFactory for specfic  view model
+```
+class ScoreViewModelFactory(private val finalScore: Int) : ViewModelProvider.Factory {
+    override fun <T : ViewModel?> create(modelClass: Class<T>): T {
+        if (modelClass.isAssignableFrom(ScoreViewModel::class.java)) {
+            return ScoreViewModel(finalScore) as T
+        }
+        throw IllegalArgumentException("Unknown ViewModel class")
+    }
+}
+```
+### Change the method to access viewmodel in fragment
+* Create view model factory
+```
+viewModelFactory = ScoreViewModelFactory(<final score here>)
+```
+* fetch viewmodel from factory
+```
+class ScoreFragment : Fragment() {
+    private lateinit var viewModelFactory: ScoreViewModelFactory
+    private lateinit var viewModel: ScoreViewModel
+
+   override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
+                              savedInstanceState: Bundle?): View? {
+
+        // Inflate view and obtain an instance of the binding class
+        binding = DataBindingUtil.inflate(inflater, R.layout.score_fragment, container, false)
+
+        // Create ViewModel factory
+        viewModelFactory = ScoreViewModelFactory(10)
+
+        // Create ViewModel from factory
+        ViewModelProviders.of(this, viewModelFactory).get(ScoreViewModel::class.java)
+   }
+}
+```
+
+
+# Retrofit
 ## Configuration dependency
 * Add following in app/build.gradle file-
 ```
