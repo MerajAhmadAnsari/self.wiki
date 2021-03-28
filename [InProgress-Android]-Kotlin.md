@@ -143,7 +143,7 @@ Timber.i("message here")
 
 ## LiveData
 * Observable data holder that is life cycle aware
-* Wrap data in MutableLiveData/LiveData and use live data inside ViewModel
+* Wrap data in MutableLiveData<T>/LiveData<T> and use live data inside ViewModel
 
 ## Configuration dependency
 * Add following in app/build.gradle file-
@@ -230,6 +230,72 @@ class ScoreFragment : Fragment() {
 }
 ```
 
+## ViewModel and UI(XML) binding
+
+* set view model class in UI(XML) as <data><variable></variable></data>
+* Refer View model data API in UI(XML) as-
+```
+        <Button
+            android:id="@+id/correct_button"
+            android:layout_width="wrap_content"
+            android:layout_height="wrap_content"
+            android:layout_marginEnd="16dp"
+            android:text="@string/got_it"
+            android:onClick="@{ () -> gameViewModel.onCorrect()}"
+            android:theme="@style/GoButton"
+            app:layout_constraintBottom_toBottomOf="parent"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintHorizontal_bias="0.5"
+            app:layout_constraintStart_toEndOf="@+id/skip_button"
+            app:layout_constraintTop_toTopOf="@+id/guideline" />
+```
+
+## LiveData and UI(XML) binding
+* Benefit of live data and UI binding is to remove "viewModel.Observe(....)" call. Live data modification will directly update UI without observe call
+* Set the life cycle owner to get this functionality
+```
+class ScoreFragment : Fragment() {
+    private lateinit var viewModelFactory: ScoreViewModelFactory
+    private lateinit var viewModel: ScoreViewModel
+
+   override fun onCreateView(inflater: LayoutInflater, container: ViewGroup?,
+                              savedInstanceState: Bundle?): View? {
+        ..................................
+        ..................................
+        ..................................
+       viewModel = ViewModelProviders.of(this).get(GameViewModel::class.java)
+
+       binding.gameViewModel = viewModel
+
+       // set life cycle owner to avoid observe call
+       viewModel.setLifeCycleOwner(this)
+   }
+}
+```
+
+### Use live data(only for text data) change in UI(XML) automatically -
+```
+        <TextView
+            android:id="@+id/word_text"
+            ..................
+            ..................
+            android:text="@{gameViewModel.word}" />
+```
+
+### Use live data(integer or any time of live data) change in UI(XML) automatically -
+* Create a formatter resource string
+```
+    <string name="score_format">Current Score: %d</string>
+```
+
+* Set live data in UI(XML) by using resource string formatting
+```
+        <TextView
+            android:id="@+id/word_text"
+            ..................
+            ..................
+            android:text="@{@string/score_format(gameViewModel.score)}"/>
+```
 
 # Retrofit
 ## Configuration dependency
