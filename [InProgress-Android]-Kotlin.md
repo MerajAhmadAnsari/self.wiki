@@ -339,6 +339,29 @@ class ScoreFragment : Fragment() {
             android:text="@{gameViewModel.currentTimeString}"/>
 ```
 
+# Persistence
+## Entity
+## Repository
+## DAO
+## Room 
+### Configuration dependency
+* Add following in projects build.gradle file
+```
+dependencies {
+  def room_version = "2.2.6"
+
+  implementation "androidx.room:room-runtime:$room_version"
+  kapt "androidx.room:room-compiler:$room_version"
+
+  // optional - Kotlin Extensions and Coroutines support for Room
+  implementation "androidx.room:room-ktx:$room_version"
+
+  // optional - Test helpers
+  testImplementation "androidx.room:room-testing:$room_version"
+}
+
+```
+
 # Retrofit
 ## Configuration dependency
 * Add following in app/build.gradle file-
@@ -401,26 +424,6 @@ class ScoreFragment : Fragment() {
         targetCompatibility JavaVersion.VERSION_1_8
       }
     }
-
-```
-
-# Room 
-
-## Configuration dependency
-* Add following in projects build.gradle file
-```
-dependencies {
-  def room_version = "2.2.6"
-
-  implementation "androidx.room:room-runtime:$room_version"
-  kapt "androidx.room:room-compiler:$room_version"
-
-  // optional - Kotlin Extensions and Coroutines support for Room
-  implementation "androidx.room:room-ktx:$room_version"
-
-  // optional - Test helpers
-  testImplementation "androidx.room:room-testing:$room_version"
-}
 
 ```
 
