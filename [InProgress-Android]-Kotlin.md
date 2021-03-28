@@ -273,7 +273,7 @@ class ScoreFragment : Fragment() {
 }
 ```
 
-### Use live data(only for text data) change in UI(XML) automatically -
+1. No live data formatting case : Use live data(only for text data) change in UI(XML) automatically -
 ```
         <TextView
             android:id="@+id/word_text"
@@ -282,12 +282,11 @@ class ScoreFragment : Fragment() {
             android:text="@{gameViewModel.word}" />
 ```
 
-### Use live data(integer or any time of live data) change in UI(XML) automatically -
+2. Simple Live data formatting case :  Use live data(integer or any time of live data) change in UI(XML) automatically -
 * Create a formatter resource string
 ```
     <string name="score_format">Current Score: %d</string>
 ```
-
 * Set live data in UI(XML) by using resource string formatting
 ```
         <TextView
@@ -295,6 +294,49 @@ class ScoreFragment : Fragment() {
             ..................
             ..................
             android:text="@{@string/score_format(gameViewModel.score)}"/>
+```
+3. Complex live data formatting case :  Use live data "map" function
+*  Convert one type of live data to another type and let UI use converted live data
+```
+                       ______________________
+                      |   UI Controller      |
+                      |______________________|
+                            ^
+                            |   
+                       _____|________________
+                      |  Live Data B         |
+                      |______________________|
+                             ^
+                             |
+                       ______|_______________
+                      |  Map Function A-->B  |
+                      |______________________|
+                             ^
+                             |
+                       ______|_______________
+                      |    Live Data A       |
+                      |______________________|
+                             ^
+                             |
+                     Live Data A changes
+```
+* Use "Transformations.map()" API in view model to convert live data of one type in another type of live data
+```
+    // Orignal live data
+    val currentTime : LiveData<Long>
+          get() = _currentTime
+
+    // Converted live data
+    val currentTimeString = Transformations.map(currentTime, { time -> DateUtils.formatElapsedTime(time)})
+```
+
+* Use converted live data in UI(XML)
+```
+<TextView
+            android:id="@+id/timer_text"  
+            ............................
+            ............................
+            android:text="@{gameViewModel.currentTimeString}"/>
 ```
 
 # Retrofit
