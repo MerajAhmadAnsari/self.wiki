@@ -367,8 +367,8 @@ file:///home/mansari/Pictures/Room_ViewModel_arch.png
   |   Room Database  |                   |
   |                  |                   |
   |  ____________    |                   |
-  | |    SQLite  |   .   _____________   |
-  | |------------|   ..>|      DAO     | |
+  | |    SQLite  |   |   ______________  |
+  | |------------|   |.>|      DAO     | |
   | |  Entity_1  |<---->|______________| |
   | |  Entity_2  |                       |
   | |  ........  |                       |
