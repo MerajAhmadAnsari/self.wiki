@@ -415,8 +415,16 @@ data class SleepNight(
 )
 ```
 
-## Repository
 ## DAO
+* DAO is a custom interface to access data from DB
+* For common DB operations, DAO provide pre defined options
+```
+   @Insert
+   @Update
+   @Delete
+```
+## Repository
+
 ## Room 
 
 
