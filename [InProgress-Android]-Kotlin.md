@@ -148,7 +148,11 @@ Timber.i("message here")
 ## Configuration dependency
 * Add following in app/build.gradle file-
 ``` 
-implementation 'androidx.lifecycle:lifecycle-extensions:2.2.0'
+    // Lifecycle
+    implementation 'androidx.lifecycle:lifecycle-extensions:2.2.0'
+
+    // ViewModel and LiveData
+    implementation "androidx.lifecycle:lifecycle-viewmodel-ktx:$version_lifecycle"
 ```
 
 ## Create view model class
@@ -340,20 +344,51 @@ class ScoreFragment : Fragment() {
 ```
 
 # Persistence
-## Entity
-## Repository
-## DAO
-## Room 
-### Configuration dependency
+## Architecture
+file:///home/mansari/Pictures/Room_ViewModel_arch.png
+
+
+```
+
+            __________
+           | UI Layer |
+           |__________|
+            ^
+            |
+            |
+  __________|_________________________
+ |  ________|__                       |
+ | | Live Data |           ViewModel  |
+ | |___________|                      |
+ |____________________________________|
+
+
+   ______________________________________
+  |                     Room Database    |
+  |                                      |
+  |  ____________                        |
+  | |    SQLite  |      _______________  |
+  | |------------| I/O |      DAO      | |
+  | |  Entity_1  |-----|_______________| |
+  | |  Entity_2  |                       |
+  | |  ........  |                       |
+  | |  Entity_n  |                       |
+  | |____________|                       |
+  |_______________________________________
+
+```
+## Configuration dependency
 * Add following in projects build.gradle file
 ```
 dependencies {
   def room_version = "2.2.6"
-
-  implementation "androidx.room:room-runtime:$room_version"
+   
+  // Room and Lifecycle dependencies
+  implementation "androidx.room:room-runtime:$version_room"
   kapt "androidx.room:room-compiler:$room_version"
 
-  // optional - Kotlin Extensions and Coroutines support for Room
+  
+  // Kotlin Extensions and Coroutines support for Room
   implementation "androidx.room:room-ktx:$room_version"
 
   // optional - Test helpers
@@ -361,6 +396,29 @@ dependencies {
 }
 
 ```
+## Entity
+* Define entity like below
+```
+@Entity(tableName = "daily_sleep_quality_table")
+data class SleepNight(
+        @PrimaryKey(autoGenerate = true)
+        var nightId : Long = 0L,
+
+        @ColumnInfo(name = "start_time_in_milli")
+        var startTimeMilli : Long = System.currentTimeMillis(),
+
+        @ColumnInfo(name = "end_time_in_milli")
+        var endTimeMilli : Long = startTimeMilli,
+
+        @ColumnInfo(name = "quality_ratings")
+        var sleepQuality : Int = -1
+)
+```
+
+## Repository
+## DAO
+## Room 
+
 
 # Retrofit
 ## Configuration dependency
