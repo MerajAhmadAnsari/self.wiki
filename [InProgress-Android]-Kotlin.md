@@ -417,6 +417,29 @@ data class SleepNight(
 
 ## DAO
 * DAO is a custom interface to access data from DB. It should be annotated with **@Dao**
+```
+@Dao
+interface SleepDatabaseDao{
+    @Insert
+    fun insert(night : SleepNight)
+
+    @Update
+    fun update(night : SleepNight)
+
+    @Query("SELECT * FROM daily_sleep_quality_table where nightId = :key")
+    fun get(key : Long) : SleepNight?
+
+    @Query("DELETE FROM daily_sleep_quality_table")
+    fun clear()
+
+    @Query("SELECT * FROM daily_sleep_quality_table ORDER BY nightId DESC")
+    fun getAllNights(): LiveData<List<SleepNight>>
+
+    @Query("SELECT * FROM daily_sleep_quality_table ORDER BY nightId DESC LIMIT 1")
+    fun getTonight() : SleepNight?
+}
+```
+
 * For common DB operations, DAO provide pre defined options
 ```
    @Insert
@@ -476,8 +499,6 @@ abstract class SleepDatabase : RoomDatabase(){
     }
 }
 ```
-
-## Room 
 
 
 # Retrofit
