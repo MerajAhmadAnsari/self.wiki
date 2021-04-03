@@ -416,14 +416,66 @@ data class SleepNight(
 ```
 
 ## DAO
-* DAO is a custom interface to access data from DB
+* DAO is a custom interface to access data from DB. It should be annotated with **@Dao**
 * For common DB operations, DAO provide pre defined options
 ```
    @Insert
    @Update
    @Delete
 ```
+
+* For custom DB operations, DAO provide @Query(<custom query>)
+```
+@Query("SELECT * from daily_sleep_quality_table WHERE nightId = :key")
+fun get(key: Long): SleepNight?
+```
+
+* Room DB can return data wrapped in LiveData and also it will become observable.
+```
+ @Query("SELECT * FROM daily_sleep_quality_table ORDER BY nightId DESC")
+    fun getAllNights(): LiveData<List<SleepNight>>
+```
+
 ## Repository
+* To create Room DB, follow below steps-
+1. Create **abstract** class from **RoomDatabase** class. Annotate it with **@Database** annotation
+2. Associate DAO
+3. Create DB
+4. Publish DB reference for external world
+```
+// Define custom database class
+@Database(entities = [SleepNight::class], version = 1, exportSchema = false)
+abstract class SleepDatabase : RoomDatabase(){
+
+    // Associate DAO
+    abstract val sleepDatabaseDao : SleepDatabaseDao
+    
+    // Create DB
+    companion object {
+        @Volatile
+        private var INSTANCE : SleepDatabase? = null
+
+        // publish reference to external world
+        fun getInstance(context : Context) : SleepDatabase {
+            synchronized(this){
+                var instance  = INSTANCE
+
+                if (instance == null){
+                    instance = Room.databaseBuilder(
+                            context.applicationContext,
+                            SleepDatabase::class.java,
+                            "sleep_history_database"
+                    ).fallbackToDestructiveMigration().build()
+
+                    INSTANCE = instance
+                }
+
+                return instance
+            }
+        }
+    }
+}
+```
 
 ## Room 
 
