@@ -500,6 +500,40 @@ abstract class SleepDatabase : RoomDatabase(){
 }
 ```
 
+# RecycleView
+* Create RecyclerView in UI(XML)-
+```
+<androidx.recyclerview.widget.RecyclerView
+            android:id="@+id/sleep_list"
+            android:layout_width="0dp"
+            android:layout_height="0dp"
+            android:layout_marginStart="4dp"
+            android:layout_marginEnd="4dp"
+            app:layout_constraintBottom_toTopOf="@+id/clear_button"
+            app:layout_constraintEnd_toEndOf="parent"
+            app:layout_constraintStart_toStartOf="parent"
+            app:layout_constraintTop_toBottomOf="@+id/stop_button"
+            app:layoutManager="androidx.recyclerview.widget.LinearLayoutManager"/>
+```
+* Derive adapter from RecyclerView.Adapter<Custom RecyclerView ViewHolder>() 
+```
+class SleepNightAdapter : RecyclerView.Adapter<TextItemViewHolder>(){
+
+    override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): TextItemViewHolder {
+        TODO("Not yet implemented")
+    }
+
+    override fun onBindViewHolder(holder: TextItemViewHolder, position: Int) {
+        TODO("Not yet implemented")
+    }
+
+    override fun getItemCount(): Int {
+        TODO("Not yet implemented")
+    }
+
+}
+```
+
 
 # Retrofit
 ## Configuration dependency
