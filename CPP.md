@@ -71,7 +71,7 @@ class Person
 ```
 
 # Pre-Processor
-* "pragma once" is technically non standard pre-processor for one time header file inclusion. Better solution is sto use "include guard"
+* "pragma once" is technically non standard pre-processor for one time header file inclusion. Better solution is to use "include guard"
 
 # Inheritence
 * C++ support multiple inheritence
