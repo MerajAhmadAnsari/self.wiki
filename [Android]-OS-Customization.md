@@ -4,14 +4,14 @@
 
 # Android Primary and Secondary bootloader
 ```
-                          Proimary Bootloader(PBL)
+                          Primary Bootloader(PBL)
                                     |
-              ----------------------|-----------------------------
-              |                                                    |
-            Normal Boot                                          EDL mode
-              |                                                    | 
-              |--------Secondary Bootloader(SBL)                   |-------Programmer(Firhose)
-              |  |                                                            (commands via USB)
+              ----------------------|----------------------------
+              |                                                   |
+            Normal Boot                                         EDL mode
+              |                                                   | 
+              |--------Secondary Bootloader(SBL)                  |-------Programmer(Firhose)
+              |  |                                                         (commands via USB)
               |  |-----Android Bootloader(ABOOT)
               |      |
               |      |-----boot.img
@@ -31,6 +31,7 @@
 * Special mode in Qualcomm Android device that allows OEM to force flash firmware files.
 * Used Sahara/Firehose protocol to accept OEM signed images
 * When in EDL mode, device will be detected as "Qualcomm HS-USB QDLoader 9008" over USB connection
+* Use fastboot, adb or hardware testing point method to go in EDL mode
 
 ## Secondary Bootloader
 * Fastboot, download na dnrecovery modes reside in SBL anc can be corrupted
