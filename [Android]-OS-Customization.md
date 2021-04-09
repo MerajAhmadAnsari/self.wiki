@@ -1,7 +1,39 @@
 # Android OS initialization sequence
 ![https://javigon.com/2012/08/24/from-poweron-to-android-the-boot-sequence/](https://javigongon.files.wordpress.com/2012/08/bootsequence.png)
+* Credit of Image goes to Original author/article - https://javigon.com/2012/08/24/from-poweron-to-android-the-boot-sequence
 
-* Credit of Image goes to Original author/article - https://javigon.com/2012/08/24/from-poweron-to-android-the-boot-sequence/
+# Android Primary and Secondary bootloader
+```
+                          Proimary Bootloader(PBL)
+                                    |
+              ----------------------|-----------------------------
+              |                                                    |
+            Normal Boot                                          EDL mode
+              |                                                    | 
+              |--------Secondary Bootloader(SBL)                   |-------Programmer(Firhose)
+              |  |                                                            (commands via USB)
+              |  |-----Android Bootloader(ABOOT)
+              |      |
+              |      |-----boot.img
+              |         |
+              |         |-----Linux Kernal
+              |         |
+              |         |----initramfs
+              |            |
+              |            |---System.img
+              |      
+              |--------TrustZone      
+```
+## Primary Bootloader
+* PBL reside within ROM to avoid corruption
+
+### Qualcomm EDL mode
+* Special mode in Qualcomm Android device that allows OEM to force flash firmware files.
+* Used Sahara/Firehose protocol to accept OEM signed images
+* When in EDL mode, device will be detected as "Qualcomm HS-USB QDLoader 9008" over USB connection
+
+## Secondary Bootloader
+* Fastboot, download na dnrecovery modes reside in SBL anc can be corrupted
 
 # Android System Application Development
 
