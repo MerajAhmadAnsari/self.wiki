@@ -532,7 +532,11 @@ class SleepNightAdapter : RecyclerView.Adapter<TextItemViewHolder>(){
     }
 
 }
+
+class TextItemViewHolder(val textView: TextView): RecyclerView.ViewHolder(textView)
 ```
+
+* Its better to enhance ViewHolder and provide initializationan and view creation logic and use it in "onCreateViewHolder()" and "onBindViewHolder()" API of recycler view
 
 
 # Retrofit
