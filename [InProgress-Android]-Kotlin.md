@@ -576,6 +576,9 @@ override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): SleepNightAda
     }
 ```
 
+## DiffUtils based enhancement
+
+
 
 # Retrofit
 ## Configuration dependency
