@@ -500,7 +500,7 @@ abstract class SleepDatabase : RoomDatabase(){
 }
 ```
 
-# RecycleView
+# RecyclerView
 * Create RecyclerView in UI(XML)-
 ```
 <androidx.recyclerview.widget.RecyclerView
@@ -534,6 +534,19 @@ class SleepNightAdapter : RecyclerView.Adapter<TextItemViewHolder>(){
 }
 
 class TextItemViewHolder(val textView: TextView): RecyclerView.ViewHolder(textView)
+```
+
+* Set data in adapter in fragments
+```
+        val sleepNightAdapter = SleepNightAdapter()
+        binding.sleepList.adapter = sleepNightAdapter
+
+        sleepTrackerViewModel.nights.observe(viewLifecycleOwner, Observer {
+
+            it?.let{
+                sleepNightAdapter.data = it;
+            }
+        })
 ```
 
 * Its better to enhance ViewHolder and provide initialization and view creation logic and use it in "onCreateViewHolder()" and "onBindViewHolder()" API of recycler view
@@ -576,8 +589,17 @@ override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): SleepNightAda
     }
 ```
 
-## DiffUtils based enhancement
-
+## DiffUtil : Rendering and Performance enhancement
+* It can be used to calculate the update for a RecyclerView Adapter. It used Eugene W. Myers's difference algorithm 
+* From the import - **import androidx.recyclerview.widget.DiffUtil**
+* Can use **DiffUtil.ItemCallback<T>** to compute the difference between 2 list
+* Instead of using **RecyclerView.Adapter<ViewHolder>()** use **ListAdapter<ListItemClass, ViewHolder>(DiffCallbackClass())** .
+* Benefit of using **ListAdapter** is that there is no need to hold data and no need to compute data count(ie - getItemCount())
+* **ListAdaptrer** provides a method to fetch item - ***getItem(position)**
+* Set data in **ListAdapter** by using following API-
+```
+ sleepNightAdapter.submitList(it);
+```
 
 
 # Retrofit
