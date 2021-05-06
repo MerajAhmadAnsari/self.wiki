@@ -14,3 +14,9 @@ do
   # Do something
 done
 ```
+
+# Generic things
+## create file with current date and time
+```
+touch $( date '+%Y-%m-%d_%H-%M-%S' )
+```
