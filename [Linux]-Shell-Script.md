@@ -1,4 +1,12 @@
-# Command Line Argument
+# Generic things
+## create file with current date and time
+```
+touch $( date '+%Y-%m-%d_%H-%M-%S' )
+```
+
+# Shell Scripting
+
+## Command Line Argument
 ```
 $0 - script name
 $1-$9 - command line parameters
@@ -7,16 +15,10 @@ $* - all argument
 $$ - PID of scripts
 ```
 
-# For loop
+## For loop
 ```
 for  <variable> in {<range start>...<range end>}
 do
   # Do something
 done
-```
-
-# Generic things
-## create file with current date and time
-```
-touch $( date '+%Y-%m-%d_%H-%M-%S' )
 ```
