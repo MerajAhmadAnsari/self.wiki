@@ -22,3 +22,6 @@ do
   # Do something
 done
 ```
+
+## Resource
+1. https://devhints.io/bash - Shell scripting cheat sheet
