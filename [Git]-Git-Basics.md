@@ -28,6 +28,27 @@ git reset --hard <sha1-commit-id>
 git push origin HEAD --force
 ```
 
+## Remove untracked files
+* Check which file will be removed-
+```
+git clean -n
+```
+
+* Remove files only
+```
+git clean -f
+```
+
+* Remove directories 
+```
+git clean -fd
+```
+
+* Remove ignored and un-ignored files
+```
+git clean -f -x 
+```
+
 ## Rename local branch( if local branch is already pushed to remote)
 1.  checkout and rename by using following commands-
 ```
