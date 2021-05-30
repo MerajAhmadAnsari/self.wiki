@@ -1,4 +1,4 @@
-#Spring boot rest service -
+# Spring boot rest service -
 * Create maven project
 
 * Add following in pom.xml
@@ -66,4 +66,26 @@ public class ActuatorServiceApplication {
   }
 
 }
+```
+
+# Enable SSL in Spring boot
+* Create self signed certificate
+```
+keytool -genkeypair -keyalg RSA -keysize 2048 -storetype PKCS12 -keystore <certificate name>.p12 -validity 365
+```
+
+* Copy certificate in "resources" directory
+
+* Configure ssl in resources\application.properties
+```
+# SSL
+#server.port=8443
+server.ssl.key-store=classpath:mrpapp_certificate.p12
+server.ssl.key-store-password=1234567890
+
+# JKS or PKCS12
+server.ssl.keyStoreType=PKCS12
+
+# if enable then only accept SSL connection
+server.ssl.enabled=true
 ```
