@@ -1,4 +1,7 @@
-# Add following in pom.xml
+#Spring boot rest service -
+* Create maven project
+
+* Add following in pom.xml
 ```
 <?xml version="1.0" encoding="UTF-8"?>
 <project xmlns="http://maven.apache.org/POM/4.0.0"
@@ -48,4 +51,19 @@
     </build>
 
 </project>
+```
+
+* Add main class as
+```
+import org.springframework.boot.SpringApplication;
+import org.springframework.boot.autoconfigure.SpringBootApplication;
+
+@SpringBootApplication
+public class ActuatorServiceApplication {
+
+  public static void main(String[] args) {
+    SpringApplication.run(ActuatorServiceApplication.class, args);
+  }
+
+}
 ```
