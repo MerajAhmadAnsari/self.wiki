@@ -679,6 +679,26 @@ override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): SleepNightAda
     }
 ```
 
+## Forcefully accept clear text for some host
+* Create res/xml/network_security_config.xml with content
+```
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">localhost</domain>
+    </domain-config>
+</network-security-config>
+```
+* Update "network_security_config.xml" in AndroidManifect.xml
+```
+<application
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:label="@string/app_name"
+        android:theme="@style/AppTheme">
+        <activity android:name=" (...)
+    </application>
+```
+
 # Hilt
 
 ## Configuration dependency
