@@ -668,7 +668,8 @@ override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): SleepNightAda
     implementation "com.squareup.retrofit2:converter-gson:$retrofit_version"
 ```
 
-## Sample web service
+## Sample web service example
+* Define interfcae
 ```
     import retrofit2.http.GET
     import retrofit2.http.Path
@@ -677,6 +678,46 @@ override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): SleepNightAda
         @GET("/users/{users}")
         suspend fun getUser(@Path("user") userId : String) : User
     }
+```
+
+* Create Retrofit instance
+```
+private const val BASE_URL = "http://localhost:8080/"
+
+private val gson = GsonBuilder().setLenient().create()
+private val retrofit = Retrofit.Builder()
+    .addConverterFactory(ScalarsConverterFactory.create())
+    .addConverterFactory(GsonConverterFactory.create(gson))
+                .baseUrl(BASE_URL)
+                .build()
+```
+
+* Create retrofit service
+```
+object API{
+    val retrofitService : ApiService by lazy {
+        retrofit.create(ApiService::class.java) }
+}
+```
+
+## Add http logging interceptor
+* Add dependency
+```
+implementation 'com.squareup.okhttp3:logging-interceptor:4.2.1'
+```
+
+* Set http interceptor
+```
+private val interceptor = HttpLoggingInterceptor()
+private val client =  OkHttpClient.Builder().addInterceptor(interceptor.setLevel(HttpLoggingInterceptor.Level.BODY)).build();
+
+private val gson = GsonBuilder().setLenient().create()
+private val retrofit = Retrofit.Builder()
+    .addConverterFactory(ScalarsConverterFactory.create())
+    .addConverterFactory(GsonConverterFactory.create(gson))
+                .baseUrl(BASE_URL)
+                .client(client)
+                .build()
 ```
 
 ## Forcefully accept clear text for some host
