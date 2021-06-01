@@ -708,8 +708,8 @@ implementation 'com.squareup.okhttp3:logging-interceptor:4.2.1'
 
 * Set http interceptor
 ```
-private val interceptor = HttpLoggingInterceptor()
-private val client =  OkHttpClient.Builder().addInterceptor(interceptor.setLevel(HttpLoggingInterceptor.Level.BODY)).build();
+private val interceptor = HttpLoggingInterceptor().apply { this.level = HttpLoggingInterceptor.Level.BODY }
+private val client =  OkHttpClient.Builder().apply { this.addInterceptor(interceptor) }.build();
 
 private val gson = GsonBuilder().setLenient().create()
 private val retrofit = Retrofit.Builder()
