@@ -13,6 +13,7 @@ $1-$9 - command line parameters
 $# - total number r of argument
 $* - all argument
 $$ - PID of scripts
+$! - most recent background task PID
 ```
 
 ## For loop
