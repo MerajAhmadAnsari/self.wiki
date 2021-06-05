@@ -317,6 +317,15 @@ public class Product{
      …
 }
 ```
+## Javax validation framework
+* From Spring Boot 2.3, validation starter is no longer included in web starters. Add it explicitly
+```
+        <dependency>
+            <groupId>javax.validation</groupId>
+            <artifactId>validation-api</artifactId>
+            <version>2.0.1.Final</version>
+        </dependency>
+```
 
 # Generic DB tricks
 * Change table column size
