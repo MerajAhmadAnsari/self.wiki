@@ -312,6 +312,7 @@ public void handle(@RequestBody Work work){ }
 * De-serialization is automatic and based on the consumer content type
 
 ### @PathVariable
+* @PathVariable annotation is used for data passed in the URI
 * mark the method argument to URI template(defined by @RequestMapping) variable
 
 ```
@@ -340,7 +341,7 @@ public Player getPlayer(@PathVariable(required=false) Integer playerId){
 ```
 
 ### @RequestParam
-* Used to access HTTP request params
+* @RequestParam is used to extract the data found in query parameters.
 ```
 @RequestMapping("\")
 public void handleWork(@RequestParam("name") String name){
