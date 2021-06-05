@@ -60,7 +60,7 @@ If needed then add -
     spring.jpa.hibernate.ddl-auto=create
     spring.jpa.database-platform=org.hibernate.dialect.H2Dialect
 ```
-#Generic DB tricks
+# Generic DB tricks
 * Change table column size
 ```
 ALTER TABLE <Table_name> ALTER COLUMN <column name> VARCHAR (255);
