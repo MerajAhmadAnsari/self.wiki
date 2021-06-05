@@ -323,5 +323,12 @@ public class Product{
 ```
 ALTER TABLE <Table_name> ALTER COLUMN <column name> VARCHAR (255);
 ```
+
+* Receive enum value from UI and save it in DB, add following annotation
+```
+    @NotNull
+    @Enumerated(EnumType.STRING)
+    eOrderAction nextAction;
+```
 # References
 http://dolszewski.com/java/save-enum-database-jpa/
