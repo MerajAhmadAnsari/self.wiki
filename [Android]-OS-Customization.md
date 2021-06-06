@@ -68,7 +68,11 @@ LOCAL_PROGUARD_ENABLED := disabled
 include $(BUILD_PACKAGE)
 
 ```
-
+# Adb app installation
+* Automatically assign all runtime permission at the time of installation
+```
+adb shell install -g PATH_TO_APK_FILE
+```
 
 # Adding native service in Android OS
 
