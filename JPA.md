@@ -327,7 +327,16 @@ public class Product{
         </dependency>
 ```
 
-# Generic DB tricks
+## Entity validation
+* Use following annotation
+```
+ @Column(name = "mobile_number", nullable = false)
+ String mobileNumber;
+```
+
+* Handle "DataIntegrityViolationException" exception. If constraints are not met then JPA will throw exception
+
+# Generic JPA/DB tricks
 * Change table column size
 ```
 ALTER TABLE <Table_name> ALTER COLUMN <column name> VARCHAR (255);
@@ -339,5 +348,6 @@ ALTER TABLE <Table_name> ALTER COLUMN <column name> VARCHAR (255);
     @Enumerated(EnumType.STRING)
     eOrderAction nextAction;
 ```
+
 # References
 http://dolszewski.com/java/save-enum-database-jpa/
