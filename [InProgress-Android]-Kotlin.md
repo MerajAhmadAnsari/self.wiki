@@ -82,7 +82,9 @@
 ```
 
 # Kotlin Co-routine
-*     When all of the coroutines on the main thread are suspended, the main thread is free to do other work.
+* Coroutines are a way to simplify the code used to manage long running tasks 
+
+* When all of the coroutines on the main thread are suspended, the main thread is free to do other work.
 ![](https://miro.medium.com/max/573/1*U24_ZyMJKI_c2qMspCXxZw.gif)
 * Image is referred from https://medium.com/androiddevelopers/coroutines-on-android-part-i-getting-the-background-3e0e54d20bb. I case of issue please let me know and i will remove it.
 
@@ -144,6 +146,46 @@ suspend fun get(url: String) = withContext(Dispatchers.IO){/*...*/}
 * There are two ways to start coroutines, and they have different uses:
     **launch** builder will start a new coroutine that is “fire and forget” — that means it won’t return the result to the caller.
     **async** builder will start a new coroutine, and it allows you to return a result with a suspend function called **await**.
+
+* As a general pattern, start coroutines in the ViewModel.
+
+* Generic example of Co-routine execution with exception handling support
+```
+class LoginRepository(...) {
+    ...
+    suspend fun makeLoginRequest(
+        jsonBody: String
+    ): Result<LoginResponse> {
+
+        // Move the execution of the coroutine to the I/O dispatcher
+        return withContext(Dispatchers.IO) {
+            // Blocking network request code
+        }
+    }
+}
+
+
+class LoginViewModel(
+    private val loginRepository: LoginRepository
+): ViewModel() {
+
+    fun makeLoginRequest(username: String, token: String) {
+        viewModelScope.launch {
+            val jsonBody = "{ username: \"$username\", token: \"$token\"}"
+            val result = try {
+                loginRepository.makeLoginRequest(jsonBody)
+            } catch(e: Exception) {
+                Result.Error(Exception("Network request failed"))
+            }
+            when (result) {
+                is Result.Success<LoginResponse> -> // Happy path
+                else -> // Show error in UI
+            }
+        }
+    }
+}
+
+```
 
 # Data Binding
 ## Enable data binding in app/build.gradle file
