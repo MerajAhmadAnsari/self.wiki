@@ -82,10 +82,51 @@
 ```
 
 # Kotlin Co-routine
-## Co-routine working -
+*     When all of the coroutines on the main thread are suspended, the main thread is free to do other work.
 ![](https://miro.medium.com/max/573/1*U24_ZyMJKI_c2qMspCXxZw.gif)
 * Image is referred from https://medium.com/androiddevelopers/coroutines-on-android-part-i-getting-the-background-3e0e54d20bb. I case of issue please let me know and i will remove it.
 
+* Coroutines build upon regular functions by adding two new operations. In addition to invoke (or call) and return, coroutines add suspend and resume.
+```
+    suspend — pause the execution of the current coroutine, saving all local variables
+    resume — continue a suspended coroutine from the place it was paused
+```
+* When to use Co-routine
+```
++-----------------------------------+
+|         Dispatchers.Main          |
++-----------------------------------+
+| Main thread on Android, interact  |
+| with the UI and perform light     |
+| work                              |
++-----------------------------------+
+| - Calling suspend functions       |
+| - Call UI functions               |
+| - Updating LiveData               |
++-----------------------------------+
+
++-----------------------------------+
+|          Dispatchers.IO           |
++-----------------------------------+
+| Optimized for disk and network IO |
+| off the main thread               |
++-----------------------------------+
+| - Database*                       |
+| - Reading/writing files           |
+| - Networking**                    |
++-----------------------------------+
+
++-----------------------------------+
+|        Dispatchers.Default        |
++-----------------------------------+
+| Optimized for CPU intensive work  |
+| off the main thread               |
++-----------------------------------+
+| - Sorting a list                  |
+| - Parsing JSON                    |
+| - DiffUtils                       |
++-----------------------------------+
+```
 # Data Binding
 ## Enable data binding in app/build.gradle file
 ```
