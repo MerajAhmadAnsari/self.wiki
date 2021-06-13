@@ -81,6 +81,11 @@
   to app.srcCompat=...
 ```
 
+# Kotlin Co-routine
+## Co-routine working -
+![](https://miro.medium.com/max/573/1*U24_ZyMJKI_c2qMspCXxZw.gif)
+* Image is referred from https://medium.com/androiddevelopers/coroutines-on-android-part-i-getting-the-background-3e0e54d20bb. I case of issue please let me know and i will remove it.
+
 # Data Binding
 ## Enable data binding in app/build.gradle file
 ```
