@@ -86,7 +86,7 @@
 ![](https://miro.medium.com/max/573/1*U24_ZyMJKI_c2qMspCXxZw.gif)
 * Image is referred from https://medium.com/androiddevelopers/coroutines-on-android-part-i-getting-the-background-3e0e54d20bb. I case of issue please let me know and i will remove it.
 
-* Coroutines build upon regular functions by adding two new operations. In addition to invoke (or call) and return, coroutines add suspend and resume.
+* Coroutines build upon regular functions by adding two new operations. In addition to invoke (or call) and return, coroutines add suspend and resume. The suspend and resume mechanism requires that you switch from normal functions to a coroutine.
 ```
     suspend — pause the execution of the current coroutine, saving all local variables
     resume — continue a suspended coroutine from the place it was paused
@@ -127,6 +127,24 @@
 | - DiffUtils                       |
 +-----------------------------------+
 ```
+* In the example below, get will suspend the coroutine before it starts the network request. The function get will still be responsible for running the network request off the main thread. Then, when the network request completes, instead of calling a callback to notify the main thread, it can simply resume the coroutine it suspended.
+```
+// Dispatchers.Main
+suspend fun fetchDocs() {
+    // Dispatchers.Main
+    val result = get("developer.android.com")
+    // Dispatchers.Main
+    show(result)
+}// look at this in the next section
+suspend fun get(url: String) = withContext(Dispatchers.IO){/*...*/}
+```
+
+* Coroutines must run in something called a CoroutineScope. A CoroutineScope keeps track of your coroutines, even coroutines that are suspended and it can cancel all of the coroutines started in it.
+
+* There are two ways to start coroutines, and they have different uses:
+    **launch** builder will start a new coroutine that is “fire and forget” — that means it won’t return the result to the caller.
+    **async** builder will start a new coroutine, and it allows you to return a result with a suspend function called **await**.
+
 # Data Binding
 ## Enable data binding in app/build.gradle file
 ```
