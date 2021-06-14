@@ -331,8 +331,8 @@ class GameViewModel : ViewModel(){
 ### First Method 
 ```
 class TestFragment : Fragment() {    
-    private val authViewModel : MRPAuthViewModel by lazy {
-        ViewModelProvider(this).get(MRPAuthViewModel::class.java)
+    private val gameViewModel: GameViewModel by lazy {
+        ViewModelProvider(this).get(GameViewModel::class.java)
     }
 ```
 
