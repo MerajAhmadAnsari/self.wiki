@@ -328,6 +328,15 @@ class GameViewModel : ViewModel(){
 ```
 
 ## Attach view model with fragments
+### First Method 
+```
+class TestFragment : Fragment() {    
+    private val authViewModel : MRPAuthViewModel by lazy {
+        ViewModelProvider(this).get(MRPAuthViewModel::class.java)
+    }
+```
+
+### Second Method
 ```
 class GameFragment : Fragment() {
     private lateinit var viewModel: GameViewModel
