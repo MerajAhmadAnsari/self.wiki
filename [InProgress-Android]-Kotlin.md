@@ -855,6 +855,32 @@ private val retrofit = Retrofit.Builder()
     </application>
 ```
 
+# Permission handling 
+* Add permissions in AndroidManifest.xml
+
+* Create request launcher
+```
+private val requestPermissionLauncher =
+        registerForActivityResult(ActivityResultContracts.RequestPermission()) { isPermissionGranted: Boolean ->
+            // Do your work
+        }
+```
+
+* Check permission and if not granted by user then ask for it
+```
+    private fun acquireReadPhonePermission()
+    {
+        when {
+            ContextCompat.checkSelfPermission(requireContext(), Manifest.permission.READ_PHONE_NUMBERS) == PackageManager.PERMISSION_GRANTED -> {
+                canReadMsisdn = true;
+            }
+            else ->{
+                requestPermissionLauncher.launch(Manifest.permission.READ_PHONE_NUMBERS)
+            }
+        }//_when
+    }
+```
+
 # Hilt
 
 ## Configuration dependency
