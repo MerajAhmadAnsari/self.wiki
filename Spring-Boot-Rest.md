@@ -110,6 +110,6 @@ server.ssl.enabled=true
     @PostMapping(value = "/reader", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
     String handleData(@RequestPart IdentificationInfo identificationInfo,
                                   @RequestPart ReadingDto readingDto,
-                                  @RequestPart(value = "file", required = false) MultipartFile file) {
+                                  @RequestPart(required = false) MultipartFile loadFile)) {
    }
 ```
