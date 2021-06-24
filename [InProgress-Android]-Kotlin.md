@@ -855,6 +855,26 @@ private val retrofit = Retrofit.Builder()
     </application>
 ```
 
+## Send DTO object to server
+* You can not send **multiple dto objects** by using multiple @Body annotation
+```
+    @POST("otp")
+    fun doOtpValidation(@Body otpData: MRPOtpData): Call<otpResp>
+```
+
+## Send multiple DTO object to server
+* Use @Multipart and @Part annotation
+```
+    @Multipart
+    @POST("handler/reader")
+    fun submitData(@Part("idinfo") identificationInfo: IdentificationInfo, @Part("meterDataDto") meterData: MeterDataEntity): Call<String>
+```
+
+* Keep in mind that at Java side handle request as multipart_form_data and -
+```
+ handleRequest(@RequestPart IdentificationInfo idinfo, @RequestPart MeterReadingDto meterDataDto) 
+```
+
 # Permission handling 
 * Add permissions in AndroidManifest.xml
 
