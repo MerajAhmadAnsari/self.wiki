@@ -875,6 +875,14 @@ private val retrofit = Retrofit.Builder()
  handleRequest(@RequestPart IdentificationInfo idinfo, @RequestPart MeterReadingDto meterDataDto) 
 ```
 
+## Send multiple DTO object with file to server
+* Use @Multipart and @Part annotation
+```
+    @Multipart
+    @POST("handler/reader")
+    fun submitData(@Part("idinfo") identificationInfo: IdentificationInfo, @Part("meterDataDto") meterData: MeterDataEntity, @Part meterLoadFile : MultipartBody.Part): Call<String>
+```
+
 # Permission handling 
 * Add permissions in AndroidManifest.xml
 
