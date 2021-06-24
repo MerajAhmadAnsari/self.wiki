@@ -89,3 +89,27 @@ server.ssl.keyStoreType=PKCS12
 # if enable then only accept SSL connection
 server.ssl.enabled=true
 ```
+
+# Handle Single DTO in rest API
+```
+    @PostMapping("/login")
+    ResponseEntity<RespDto> doLogin(@RequestBody LoginDto loginDto) {
+    }
+```
+
+# Handle Multiple DTO in rest API
+```
+    @PostMapping(value = "/reader", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    String handleData(@RequestPart IdentificationInfo identificationInfo,
+                                  @RequestPart ReadingDto readingDto) {
+    }
+```
+
+# Handle Multiple DTO in rest API with file upload
+```
+    @PostMapping(value = "/reader", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
+    String handleData(@RequestPart IdentificationInfo identificationInfo,
+                                  @RequestPart ReadingDto readingDto,
+                                  @RequestPart(value = "file", required = false) MultipartFile file) {
+   }
+```
