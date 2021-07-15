@@ -235,7 +235,7 @@ class Person
         {
             if (this != &other)
             {
-                name = std::move(other.name)l
+                name = std::move(other.name);
                 other.name.clear(); // needed to avoid double memory free
              }
         }
