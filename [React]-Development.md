@@ -52,3 +52,9 @@
 | webpack-bundle-analyzer         | Generate report of what's in the app's production bundle         |
 | webpack-cli                     | Run Webpack via the command line                                 |
 | webpack-dev-server              | Serve app via Webpack                                            |
+
+# Babel
+* Transpile modern JS(based on the browser name)
+* JSX to JS conversion
+
+* can be configured in .babelrc file or in package.json
