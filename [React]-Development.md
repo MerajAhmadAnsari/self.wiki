@@ -60,37 +60,6 @@
 * can be configured in .babelrc file or in package.json
 
 # React VSCode extensions
-* ES7 React/Redux/GraphQL/React-Native snippets
-```
-ES7 React/Redux/GraphQL/React-Native snippets
-dsznajder.es7-react-js-snippets
-dsznajder
-3,122,552
-Repository
-v3.1.1
-Simple extensions for React, Redux and Graphql in JS/TS with ES7 syntax
-```
-
-* Prettier 
-```
-Prettier - Code formatter
-esbenp.prettier-vscode
-Prettier
-13,798,551
-Repository
-License
-v8.0.1
-Code formatter using prettier
-```
-
-* ESLint
-```
-ESLint
-dbaeumer.vscode-eslint
-Dirk Baeumer
-15,391,134
-Repository
-License
-v2.1.23
-Integrates ESLint JavaScript into VS Code.
-```
+* ES7 React/Redux/GraphQL/React-Native snippets by dsznajder
+* Prettier by Prettier
+* ESLint by Dirk Baeumer
