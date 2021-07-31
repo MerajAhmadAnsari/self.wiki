@@ -835,26 +835,6 @@ private val retrofit = Retrofit.Builder()
                 .build()
 ```
 
-## Forcefully accept clear text for some host
-* Create res/xml/network_security_config.xml with content
-```
-<?xml version="1.0" encoding="utf-8"?>
-<network-security-config>
-    <domain-config cleartextTrafficPermitted="true">
-        <domain includeSubdomains="true">localhost</domain>
-    </domain-config>
-</network-security-config>
-```
-* Update "network_security_config.xml" in AndroidManifect.xml
-```
-<application
-        android:networkSecurityConfig="@xml/network_security_config"
-        android:label="@string/app_name"
-        android:theme="@style/AppTheme">
-        <activity android:name=" (...)
-    </application>
-```
-
 ## Send DTO object to server
 * You can not send **multiple dto objects** by using multiple @Body annotation
 ```
@@ -881,6 +861,40 @@ private val retrofit = Retrofit.Builder()
     @Multipart
     @POST("handler/reader")
     fun submitData(@Part("idinfo") identificationInfo: IdentificationInfo, @Part("meterDataDto") meterData: MeterDataEntity, @Part meterLoadFile : MultipartBody.Part): Call<String>
+```
+
+
+## Forcefully accept clear text for some host(http only communication)
+* Create res/xml/network_security_config.xml with content
+```
+<?xml version="1.0" encoding="utf-8"?>
+<network-security-config>
+    <domain-config cleartextTrafficPermitted="true">
+        <domain includeSubdomains="true">localhost</domain>
+    </domain-config>
+</network-security-config>
+```
+* Update "network_security_config.xml" in AndroidManifect.xml
+```
+<application
+        android:networkSecurityConfig="@xml/network_security_config"
+        android:label="@string/app_name"
+        android:theme="@style/AppTheme">
+        <activity android:name=" (...)
+    </application>
+```
+
+## Enable https for self signed certificate
+* convert pk12 certificate to pem file
+```
+openssl pkcs12 -in path.p12 -out newfile.crt.pem -clcerts -nokeys
+openssl pkcs12 -in path.p12 -out newfile.key.pem -nocerts -nodes
+```
+
+* More information is available at -
+```
+https://developer.android.com/training/articles/security-ssl
+https://developer.android.com/training/articles/security-config#ConfigCustom
 ```
 
 # Permission handling 
