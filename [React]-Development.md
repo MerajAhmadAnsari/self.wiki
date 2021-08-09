@@ -82,6 +82,9 @@
 ### difference between useRef and useState(from https://dmitripavlutin.com/react-useref-guide/ )-
 1. Updating a reference doesn’t trigger re-rendering, while updating the state makes the component re-render
 2. The reference update is synchronous (the updated reference value is available right away), while the state update is asynchronous (the state variable is updated after re-rendering).
+### Challenge: write a custom hook useEffectSkipFirstRender() that works as useEffect(), only that it doesn’t invoke the callback after initial rendering (Hint: you need to use useRef())
 
 
 
+# References and Reading
+* https://dmitripavlutin.com/
