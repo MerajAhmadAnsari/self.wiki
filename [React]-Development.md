@@ -68,22 +68,45 @@
 # Hooks
 ## useState
 
-## useEffects
-
 ## useReducer
+
+## useEffects
 
 ## userRef
 
 ## useCallback
+* Used to return memoized version of callback that only changes if one of the dependency has changed.
+* Following is the signature-
+```
+const memoizedCallbackFn = useCallback( function, [dependency array] )
+
+e.g. - 
+const memoizedCallback = useCallback(
+  () => {
+    doSomething(a, b);
+  },
+  [a, b],
+);
+```  
+* This is useful when passing callbacks to optimize child components that rely on reference equality to avoid unwanted re-rendering.
 
 ## useMemo
+* Used to optimize heavy computation. Avoid heavy computation during re-rendering if dependencies are not changed
+* Following is the signature-
+```
+const memoizedValue = useMemo( callback, [dependency array])
+
+e.g.- const memoizedValue = useMemo(() => computeExpensiveValue(a, b), [a, b]);
+```
+* Note that "dependency array" is not passed as input argument to callback
 
 ## Tricky questions
 ### difference between useRef and useState(from https://dmitripavlutin.com/react-useref-guide/ )-
 1. Updating a reference doesn’t trigger re-rendering, while updating the state makes the component re-render
 2. The reference update is synchronous (the updated reference value is available right away), while the state update is asynchronous (the state variable is updated after re-rendering).
 ### Challenge: write a custom hook useEffectSkipFirstRender() that works as useEffect(), only that it doesn’t invoke the callback after initial rendering (Hint: you need to use useRef())
-
+### Difference between useMemo and useCallback
+1. useCallback(fn, deps) is equivalent to useMemo(() => fn, deps).
 
 
 # References and Reading
