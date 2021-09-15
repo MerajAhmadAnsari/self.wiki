@@ -71,6 +71,31 @@
 ## useReducer
 
 ## useEffects
+* useEffect will use receive function as argument and run this function after rendering phase.
+```
+useEffect(fnToRunAfterRendering);
+```
+* By default "fnToRunAfterRendering" after every rendering and its behavior can be controlled via dependency array.
+* Following is the generic signature
+```
+useEffect( () => {
+                   fnToRunAfterRendering();
+                   return () => fnToRunforCleanupAfterComponentLeavesScreen();
+                 },
+                 [dependency execution array],
+        )
+
+e.g-
+useEffect(
+  () => {
+    const subscription = props.source.subscribe();
+    return () => {
+      subscription.unsubscribe();
+    };
+  },
+  [props.source],
+);
+```
 
 ## userRef
 
@@ -88,7 +113,8 @@ const memoizedCallback = useCallback(
   [a, b],
 );
 ```  
-* This is useful when passing callbacks to optimize child components that rely on reference equality to avoid unwanted re-rendering.
+* This is useful when passing callbacks to optimize child components that rely on reference equality to avoid unwanted re-rendering. Keep in mind that functions are first class citizens in JS.
+* The array of dependencies is not passed as arguments to the callback.
 
 ## useMemo
 * Used to optimize heavy computation. Avoid heavy computation during re-rendering if dependencies are not changed
@@ -107,6 +133,7 @@ e.g.- const memoizedValue = useMemo(() => computeExpensiveValue(a, b), [a, b]);
 ### Challenge: write a custom hook useEffectSkipFirstRender() that works as useEffect(), only that it doesn’t invoke the callback after initial rendering (Hint: you need to use useRef())
 ### Difference between useMemo and useCallback
 1. useCallback(fn, deps) is equivalent to useMemo(() => fn, deps).
+2. const memoizedCallback = useMemo(() => callback, [prop]);
 
 
 # References and Reading
