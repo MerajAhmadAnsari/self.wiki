@@ -12,7 +12,7 @@
 * prototype scoped bean will be newly created every time if it is requested by container
 ```
     @Bean
-    @Scope("prototype") / @Scope(value=ConfigurableBeanFactory.SCOPE_PROTOTYPE)
+    @Scope("prototype") // @Scope(value=ConfigurableBeanFactory.SCOPE_PROTOTYPE)
     Person person(){ 
         return new Person();
     }
