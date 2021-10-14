@@ -769,7 +769,7 @@ ModelDTO modelDTO = mapper.readValue(model, ModelDTO.class);
 }
 ```
 
-# Spring boot rest service -
+# Spring Bootrest service -
 * Create maven project
 
 * Add following in pom.xml
@@ -839,7 +839,7 @@ public class ActuatorServiceApplication {
 }
 ```
 
-# Enable SSL in Spring boot
+# Enable SSL in Spring Boot
 * Create self signed certificate
 ```
 keytool -genkeypair -keyalg RSA -keysize 2048 -storetype PKCS12 -keystore <certificate name>.p12 -validity 365
