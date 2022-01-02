@@ -942,11 +942,29 @@ public class DefaultAuthenticationEventPublisher implements AuthenticationEventP
 * Spring security can also creates filter chains based on the request path-
 ![](https://raw.githubusercontent.com/spring-guides/top-spring-security-architecture/main/images/security-filters-dispatch.png)
 
+* Following are pre defined important filters-
+1. BasicAuthenticationFilter: Tries to find a Basic Auth HTTP Header on the request and if found, tries to authenticate the user with the header’s username and password.
+2. UsernamePasswordAuthenticationFilter: Tries to find a username/password request parameter/POST body and if found, tries to authenticate the user with those values.
+3. DefaultLoginPageGeneratingFilter: Generates a login page for you, if you don’t explicitly disable that feature. THIS filter is why you get a default login page when enabling Spring Security.
+4. DefaultLogoutPageGeneratingFilter: Generates a logout page for you, if you don’t explicitly disable that feature.
+5. FilterSecurityInterceptor: Does your authorization.
+
+
+
 * AuthenticationManager is basic interface to support authentication. ProviderManager implements it and ProviderManager again provides various AuthenticationProvider(CAS/DAO/LDAP/OpenID/JWT etc) implementation. AuthenticationProviders are usually tried in order until one provides a non-null response. A non-null response indicates the provider had authority to decide on the authentication request and no further providers are tried.
 1. DaoAuthenticationProvider uses UserDetailsService for authentication. UserDeatilsService is interface and has various implementation and one of the important is JDBCDaoImpl(https://docs.spring.io/spring-security/site/docs/current/api/org/springframework/security/core/userdetails/jdbc/JdbcDaoImpl.html) which by default needs by default two tables "users" and "authorities". User table contains the "username", "password"and "enabled" fields and authorities Table must contains "username" and "authority" columns. Ultimate aim of using "UserDetailsService" is to get the "UserDetails" object.
 2. JwtAuthenticationProvider provides support to handle JWT tokens based authentication
 3. OAuth2LoginAuthenticationProvider handles OAuth2 bases authentication
 4. LdapAuthenticationProvider authenticates against an LDAP server. 
+
+* A security filter chain (or, equivalently, a WebSecurityConfigurerAdapter) has a request matcher that is used to decide whether to apply it to an HTTP request. WebSecurityConfigurerAdapter can configure "UserDeatilsService" -
+```
+       @Override
+	public void configure(AuthenticationManagerBuilder auth) throws Exception
+	{
+		auth.userDetailsService(customUserDetailsService).passwordEncoder(passwordEncoder());
+	}
+```
 
 
 
