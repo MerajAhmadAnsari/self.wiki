@@ -769,7 +769,7 @@ ModelDTO modelDTO = mapper.readValue(model, ModelDTO.class);
 }
 ```
 
-# Spring Bootrest service -
+# Spring Boot Rest service -
 * Create maven project
 
 * Add following in pom.xml
@@ -884,6 +884,9 @@ server.ssl.enabled=true
                                   @RequestPart(required = false) MultipartFile loadFile)) {
    }
 ```
+
+# Spring Security
+##
 
 ### Good Readings-
     1-https://www.baeldung.com/spring-core-annotations
