@@ -957,18 +957,48 @@ public class DefaultAuthenticationEventPublisher implements AuthenticationEventP
 
 * To configure security in SpringBoot, do following
 1. Use @EnableWebSecurity annotation
-2. Implement "WebSecurityConfigurerAdapter" class
+2. Implement "WebSecurityConfigurerAdapter" class and use "UserDetailsService" or use "AuthenticationProvider" ifyou do not have access to username/password
 
 * A security filter chain (or, equivalently, a WebSecurityConfigurerAdapter) has a request matcher that is used to decide whether to apply it to an HTTP request. WebSecurityConfigurerAdapter can configure "UserDeatilsService" -
 ```
        @Override
 	public void configure(AuthenticationManagerBuilder auth) throws Exception
 	{
+               // Configure user details service if you have access to username/password
 		auth.userDetailsService(customUserDetailsService).passwordEncoder(passwordEncoder());
-                 // or use In Memory authentication
+                 /* or use In Memory authentication
                  auth.inMemoryAuthentication().withUser("user").password("password").roles("USER").and().withUser("admin").password("password")
                     .roles("USER", "ADMIN");
+                 */
 	}
+
+         @Bean
+         PasswordEncoder passwordEncoder(){
+              return new BCryptPasswordEncoder();
+         }
+}
+```
+
+* For password encoding either create it by yourself or usebelow. This will check incoming hashed password and find the algo automatically-
+```
+@Bean
+public PasswordEncoder passwordEncoder() {
+    return PasswordEncoderFactories.createDelegatingPasswordEncoder();
+}
+
+```
+
+* If you do not have username/password access then create "AuthenticationProvider" bean-
+```
+    @Bean
+    public AuthenticationProvider authenticationProvider() {
+        return new CustomeAuthenticationProvider extends AuthenticationProvider{
+          Authentication authenticate(Authentication authentication){
+            ...
+            ...
+          }        
+        }
+    }
 ```
 
 ### Good Readings-
