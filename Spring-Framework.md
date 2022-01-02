@@ -949,13 +949,15 @@ public class DefaultAuthenticationEventPublisher implements AuthenticationEventP
 4. DefaultLogoutPageGeneratingFilter: Generates a logout page for you, if you don’t explicitly disable that feature.
 5. FilterSecurityInterceptor: Does your authorization.
 
-
-
 * AuthenticationManager is basic interface to support authentication. ProviderManager implements it and ProviderManager again provides various AuthenticationProvider(CAS/DAO/LDAP/OpenID/JWT etc) implementation. AuthenticationProviders are usually tried in order until one provides a non-null response. A non-null response indicates the provider had authority to decide on the authentication request and no further providers are tried.
 1. DaoAuthenticationProvider uses UserDetailsService for authentication. UserDeatilsService is interface and has various implementation and one of the important is JDBCDaoImpl(https://docs.spring.io/spring-security/site/docs/current/api/org/springframework/security/core/userdetails/jdbc/JdbcDaoImpl.html) which by default needs by default two tables "users" and "authorities". User table contains the "username", "password"and "enabled" fields and authorities Table must contains "username" and "authority" columns. Ultimate aim of using "UserDetailsService" is to get the "UserDetails" object.
 2. JwtAuthenticationProvider provides support to handle JWT tokens based authentication
 3. OAuth2LoginAuthenticationProvider handles OAuth2 bases authentication
 4. LdapAuthenticationProvider authenticates against an LDAP server. 
+
+* To configure security in SpringBoot, do following
+1. Use @EnableWebSecurity annotation
+2. Implement "WebSecurityConfigurerAdapter" class
 
 * A security filter chain (or, equivalently, a WebSecurityConfigurerAdapter) has a request matcher that is used to decide whether to apply it to an HTTP request. WebSecurityConfigurerAdapter can configure "UserDeatilsService" -
 ```
@@ -963,12 +965,11 @@ public class DefaultAuthenticationEventPublisher implements AuthenticationEventP
 	public void configure(AuthenticationManagerBuilder auth) throws Exception
 	{
 		auth.userDetailsService(customUserDetailsService).passwordEncoder(passwordEncoder());
+                 // or use In Memory authentication
+                 auth.inMemoryAuthentication().withUser("user").password("password").roles("USER").and().withUser("admin").password("password")
+                    .roles("USER", "ADMIN");
 	}
 ```
-
-
-
-
 
 ### Good Readings-
     1-https://www.baeldung.com/spring-core-annotations
