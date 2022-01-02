@@ -886,7 +886,32 @@ server.ssl.enabled=true
 ```
 
 # Spring Security
-##
+## Authentication Strategies
+* Basic form
+* Digest
+* X.509 certificates
+
+## Terms
+### Principal
+* Authentication is logged in user. Authentication object save principal information
+* A user or service can have multiple auth principal
+* Spring Sec check auth-prin to check authorization(access rights and privileges) information
+
+* spring-security-core and spring-security-config is the main module for authentication and authorization
+
+* Following is the dependency-
+```
+		<dependency>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-starter-security</artifactId>
+		</dependency>
+```
+
+
+
+
+
+
 
 ### Good Readings-
     1-https://www.baeldung.com/spring-core-annotations
