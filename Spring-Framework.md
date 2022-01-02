@@ -915,21 +915,26 @@ server.ssl.enabled=true
 @Configuration(
     proxyBeanMethods = false
 )
-**@ConditionalOnClass({DefaultAuthenticationEventPublisher.class})**
+@ConditionalOnClass({DefaultAuthenticationEventPublisher.class})-----> Enable spring sec condition
 @EnableConfigurationProperties({SecurityProperties.class})
 @Import({SpringBootWebSecurityConfiguration.class, WebSecurityEnablerConfiguration.class, SecurityDataConfiguration.class, ErrorPageSecurityFilterConfiguration.class})
 public class SecurityAutoConfiguration {
-    public SecurityAutoConfiguration() {
-    }
+  ...
+}
 ```
 ```
-** package org.springframework.security.authentication; **
+package org.springframework.security.authentication;
 
 import ...;
 
 public class DefaultAuthenticationEventPublisher implements AuthenticationEventPublisher, ApplicationEventPublisherAware {
-
+   ...
+}
 ```
+* Basically for default security, SecurityAutoConfiguration class import "SpringBootWebSecurityConfiguration" and "SpringBootWebSecurityConfiguration" enables "DefaultWebSecurity" which will enables "WebSecurityConfigurerAdapter" and "SecurityFilterChain" classes
+
+* Web app security is basically based on Filters.Container receives the request and filter and then send it to underlying servlet based on the path-
+![](https://raw.githubusercontent.com/spring-guides/top-spring-security-architecture/main/images/filters.png) 
 
 
 
