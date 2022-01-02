@@ -923,7 +923,7 @@ public class SecurityAutoConfiguration {
     }
 ```
 ```
-package **org.springframework.security.authentication**;
+** package org.springframework.security.authentication; **
 
 import ...;
 
