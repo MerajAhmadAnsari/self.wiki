@@ -907,6 +907,30 @@ server.ssl.enabled=true
 		</dependency>
 ```
 
+* As soon as spring detects spring security jar file in classpath then it will configure form based authentication and configure test user "user" and password and provides bare minimum authentication infra
+
+* Spring boot enable security by using - "org.springframework.boot.autoconfigure.security.servlet.SecurityAutoConfiguration" class. SecurityAutoConfiguration class enables security based on availability of DefaultAuthenticationEventPublisher class and this class will only be available when spring security jar is available in class path-
+```
+
+@Configuration(
+    proxyBeanMethods = false
+)
+**@ConditionalOnClass({DefaultAuthenticationEventPublisher.class})**
+@EnableConfigurationProperties({SecurityProperties.class})
+@Import({SpringBootWebSecurityConfiguration.class, WebSecurityEnablerConfiguration.class, SecurityDataConfiguration.class, ErrorPageSecurityFilterConfiguration.class})
+public class SecurityAutoConfiguration {
+    public SecurityAutoConfiguration() {
+    }
+```
+```
+package **org.springframework.security.authentication**;
+
+import ...;
+
+public class DefaultAuthenticationEventPublisher implements AuthenticationEventPublisher, ApplicationEventPublisherAware {
+
+```
+
 
 
 
