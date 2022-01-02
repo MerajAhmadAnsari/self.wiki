@@ -943,10 +943,10 @@ public class DefaultAuthenticationEventPublisher implements AuthenticationEventP
 ![](https://raw.githubusercontent.com/spring-guides/top-spring-security-architecture/main/images/security-filters-dispatch.png)
 
 * AuthenticationManager is basic interface to support authentication. ProviderManager implements it and ProviderManager again provides various AuthenticationProvider(CAS/DAO/LDAP/OpenID/JWT etc) implementation. AuthenticationProviders are usually tried in order until one provides a non-null response. A non-null response indicates the provider had authority to decide on the authentication request and no further providers are tried.
-> DaoAuthenticationProvider uses UserDetailsService for authentication
-> JwtAuthenticationProvider provides support to handle JWT tokens based authentication
-> OAuth2LoginAuthenticationProvider handles OAuth2 bases authentication
-> LdapAuthenticationProvider authenticates against an LDAP server. 
+1. DaoAuthenticationProvider uses UserDetailsService for authentication. UserDeatilsService is interface and has various implementation and one of the important is JDBCDaoImpl(https://docs.spring.io/spring-security/site/docs/current/api/org/springframework/security/core/userdetails/jdbc/JdbcDaoImpl.html) which by default needs by default two tables "users" and "authorities". User table contains the "username", "password"and "enabled" fields and authorities Table must contains "username" and "authority" columns. Ultimate aim of using "UserDetailsService" is to get the "UserDetails" object.
+2. JwtAuthenticationProvider provides support to handle JWT tokens based authentication
+3. OAuth2LoginAuthenticationProvider handles OAuth2 bases authentication
+4. LdapAuthenticationProvider authenticates against an LDAP server. 
 
 
 
