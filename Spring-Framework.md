@@ -933,11 +933,20 @@ public class DefaultAuthenticationEventPublisher implements AuthenticationEventP
 ```
 * Basically for default security, SecurityAutoConfiguration class import "SpringBootWebSecurityConfiguration" and "SpringBootWebSecurityConfiguration" enables "DefaultWebSecurity" which will enables "WebSecurityConfigurerAdapter" and "SecurityFilterChain" classes
 
-* Web app security is basically based on Filters.Container receives the request and filter and then send it to underlying servlet based on the path-
+* Web app security is basically based on Filters. Keep in mind that a filter can veto handling of incoming request and filters support ordering in filter chain. Container receives the request and filter and then send it to underlying servlet based on the path-
 ![](https://raw.githubusercontent.com/spring-guides/top-spring-security-architecture/main/images/filters.png) 
 
 * Spring security provides filtering -
 ![](https://raw.githubusercontent.com/spring-guides/top-spring-security-architecture/main/images/security-filters.png)
+
+* Spring security can also creates filter chains based on the request path-
+![](https://raw.githubusercontent.com/spring-guides/top-spring-security-architecture/main/images/security-filters-dispatch.png)
+
+* AuthenticationManager is basic interface to support authentication. ProviderManager implements it and ProviderManager again provides various AuthenticationProvider(CAS/DAO/LDAP/OpenID/JWT etc) implementation. AuthenticationProviders are usually tried in order until one provides a non-null response. A non-null response indicates the provider had authority to decide on the authentication request and no further providers are tried.
+> DaoAuthenticationProvider uses UserDetailsService for authentication
+> JwtAuthenticationProvider provides support to handle JWT tokens based authentication
+> OAuth2LoginAuthenticationProvider handles OAuth2 bases authentication
+> LdapAuthenticationProvider authenticates against an LDAP server. 
 
 
 
