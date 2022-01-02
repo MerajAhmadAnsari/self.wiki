@@ -936,7 +936,8 @@ public class DefaultAuthenticationEventPublisher implements AuthenticationEventP
 * Web app security is basically based on Filters.Container receives the request and filter and then send it to underlying servlet based on the path-
 ![](https://raw.githubusercontent.com/spring-guides/top-spring-security-architecture/main/images/filters.png) 
 
-
+* Spring security provides filtering -
+![](https://raw.githubusercontent.com/spring-guides/top-spring-security-architecture/main/images/security-filters.png)
 
 
 
