@@ -44,3 +44,14 @@ class Subclass2 extends BaseClass {
 * Entities should depends on abstraction and not concretions.
 * High level modules must not be depend on low level modules but they should depend on abstractions
 
+# Java 8 Functional References
+
+# Java 8 Optional vs non null check
+
+# Collections
+
+## HashMap internal working
+
+## Java 8 find unique records by using distinct and toSet
+
+## Purpose of equals and hash methods
