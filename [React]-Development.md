@@ -171,5 +171,8 @@ e.g.- const memoizedValue = useMemo(() => computeExpensiveValue(a, b), [a, b]);
 
 * Whereas Redux is much more powerful and provides a large number of features that the Context API doesn't provide. Also, React Redux uses context internally but it doesn't expose this fact in the public API.
 
+### What is pure function
+
+
 # References and Reading
 * https://dmitripavlutin.com/
