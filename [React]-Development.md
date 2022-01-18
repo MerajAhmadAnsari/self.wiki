@@ -146,6 +146,26 @@ e.g.- const memoizedValue = useMemo(() => computeExpensiveValue(a, b), [a, b]);
 * JSX expressions become regular JavaScript function calls and evaluate to JavaScript objects.
 * Since JSX is closer to JavaScript than to HTML, React DOM uses camelCase property naming convention instead of HTML attribute names.For example, class becomes className in JSX, and tabindex becomes tabIndex.
 
+### What is HOC
+
+### What is Typescript and how it is different than JS
+
+### When to use a Class Component over a Function Component?
+
+### React lifecycle methods
+
+### What is the difference between state and prop
+
+### What are fragments? Why fragments are better than container divs?
+* It's common pattern in React which is used for a component to return multiple elements. Fragments let you group a list of children without adding extra nodes to the DOM.
+
+### What is Redux?
+
+### What is the difference between React context and React Redux?
+
+* You can use Context in your application directly and is going to be great for passing down data to deeply nested components which what it was designed for.
+
+* Whereas Redux is much more powerful and provides a large number of features that the Context API doesn't provide. Also, React Redux uses context internally but it doesn't expose this fact in the public API.
 
 # References and Reading
 * https://dmitripavlutin.com/
