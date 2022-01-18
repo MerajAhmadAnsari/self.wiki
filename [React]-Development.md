@@ -224,11 +224,28 @@ No c'tor is needed                                | c'tor is needed to manage st
 --------------------------------------------------|------------------------------------------------------------
 ```
 
-
-
-
 ### React lifecycle methods
 
+```
+           Initialization            Mounting                              Updating                                  UnMounting 
+_______________________________________________________________________________________________________________________________________    
+
+                                                                            For Props                  For States
+
+                                   componentWillMount()              componentWillReceiveProps()       setState()      
+                                           |                                     |________________________|
+                                           |                                           True|                                  
+                                           |                                    shouldComponentUpdate()                    componentWillUnmount()
+                                           |                                               |                                  
+                                           |                                     componentWillUpdate()         
+                                           |                                               |
+                                        render()                                        render()        
+                                           |                                               |
+                                           |                                               |
+                                    componentDidMount()                           componentDidUpdate()
+_______________________________________________________________________________________________________________________________________    
+          
+```
 ### What is the difference between state and prop
 
 ### What are fragments? Why fragments are better than container divs?
