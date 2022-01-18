@@ -151,6 +151,23 @@ e.g.- const memoizedValue = useMemo(() => computeExpensiveValue(a, b), [a, b]);
 * Since JSX is closer to JavaScript than to HTML, React DOM uses camelCase property naming convention instead of HTML attribute names.For example, class becomes className in JSX, and tabindex becomes tabIndex.
 
 ### What is HOC
+* It is a technique to reuse code in different React components mainly to reuse code. 
+* It does not modify or mutate components but it adds additional functionality in existing component and return new component.
+* It takes another component as input and return new component which will showcase the original component with additional functionality 
+```
+
+import React from 'react';
+// Take in a component as argument WrappedComponent
+const higherOrderComponent = (WrappedComponent) => {
+// And return another component
+  class HOC extends React.Component {
+    render() {
+      return <WrappedComponent />;
+    }
+  }
+  return HOC;
+};
+```
 
 ### What is Typescript and how it is different than JS
 
@@ -172,7 +189,6 @@ e.g.- const memoizedValue = useMemo(() => computeExpensiveValue(a, b), [a, b]);
 * Whereas Redux is much more powerful and provides a large number of features that the Context API doesn't provide. Also, React Redux uses context internally but it doesn't expose this fact in the public API.
 
 ### What is pure function
-
 
 # References and Reading
 * https://dmitripavlutin.com/
