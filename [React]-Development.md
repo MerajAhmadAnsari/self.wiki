@@ -169,6 +169,19 @@ const higherOrderComponent = (WrappedComponent) => {
 };
 ```
 
+* Example is to show loader on pages-
+```
+import React from 'react';
+function WithLoading(Component) {
+  return function WithLoadingComponent({ isLoading, ...props }) {
+    if (!isLoading) return <Component {...props} />;
+    return <p>Hold on, fetching data might take some time.</p>;
+  };
+}
+export default WithLoading;
+
+```
+
 ### What is Typescript and how it is different than JS
 
 ### When to use a Class Component over a Function Component?
