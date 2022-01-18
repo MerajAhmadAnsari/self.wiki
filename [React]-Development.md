@@ -114,23 +114,27 @@ const memoizedCallback = useCallback(
 );
 ```  
 * This is useful when passing callbacks to optimize child components that rely on reference equality to avoid unwanted re-rendering. Keep in mind that functions are first class citizens in JS.
-* The array of dependencies is not passed as arguments to the callback.
+* Every value referenced inside the function should also appear in the dependencies array.
 
 ## useMemo
-* Used to optimize heavy computation. Avoid heavy computation during re-rendering if dependencies are not changed
+* Used to optimize heavy computation(performance optimization). Avoid heavy computation during re-rendering if dependencies are not changed
 * Following is the signature-
 ```
 const memoizedValue = useMemo( callback, [dependency array])
 
 e.g.- const memoizedValue = useMemo(() => computeExpensiveValue(a, b), [a, b]);
 ```
-* Note that "dependency array" is not passed as input argument to callback
+* Every value referenced inside the function should also appear in the dependencies array.
+* If no array is provided, a new value will be computed on every render.
+* As per the documentation, React may remove it in future by forgetting memoized values during re-rendering so use wisely!!
 
 ## Tricky/Interview Questions
+
 ### Difference between useRef and useState(from https://dmitripavlutin.com/react-useref-guide/ )-
 1. Updating a reference doesn’t trigger re-rendering, while updating the state makes the component re-render
 2. The reference update is synchronous (the updated reference value is available right away), while the state update is asynchronous (the state variable is updated after re-rendering).
 ### Challenge: write a custom hook useEffectSkipFirstRender() that works as useEffect(), only that it doesn’t invoke the callback after initial rendering (Hint: you need to use useRef())
+
 ### Difference between useMemo and useCallback
 1. useCallback(fn, deps) is equivalent to useMemo(() => fn, deps).
 2. const memoizedCallback = useMemo(() => callback, [prop]);
