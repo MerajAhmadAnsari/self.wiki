@@ -55,3 +55,11 @@ class Subclass2 extends BaseClass {
 ## Java 8 find unique records by using distinct and toSet
 
 ## Purpose of equals and hash methods
+
+# Cross cutting concerns
+* Concerns means part of the system divided on the basis of functionality and will be of 2 type-
+1 Core Concerns 
+* Specific functionality of the system
+
+2 Cross cutting/system wide concerns
+* The crosscutting concern is a concern which is applicable throughout the application and it affects the entire application like logging and security
