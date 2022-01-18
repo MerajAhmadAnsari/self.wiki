@@ -227,21 +227,21 @@ No c'tor is needed                                | c'tor is needed to manage st
 ### React lifecycle methods
 
 ```
-           Initialization            Mounting                              Updating                                  UnMounting 
+   Initialization            Mounting                              Updating                                  UnMounting 
 _______________________________________________________________________________________________________________________________________    
-          
-                                                                  For Props                  For States
-                           componentWillMount()              componentWillReceiveProps()       setState()      
-                                   |                                     |________________________|
-                                   |                                           True|                                  
-                                   |                                    shouldComponentUpdate()                    componentWillUnmount()
-                                   |                                               |                                  
-                                   |                                     componentWillUpdate()         
-                                   |                                               |
-                                render()                                        render()        
-                                   |                                               |
-                                   |                                               |
-                           componentDidMount()                           componentDidUpdate()
+         
+                                                       For Props                  For States
+               componentWillMount()              componentWillReceiveProps()       setState()      
+                      |                                     |________________________|
+                      |                                           True|                                  
+                      |                                    shouldComponentUpdate()                    componentWillUnmount()
+                      |                                               |                                  
+                      |                                     componentWillUpdate()         
+                      |                                               |
+                  render()                                        render()        
+                      |                                               |
+                      |                                               |
+            componentDidMount()                           componentDidUpdate()
 _______________________________________________________________________________________________________________________________________    
           
 ```
