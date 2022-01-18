@@ -222,6 +222,8 @@ No lifecycle method are available                 |  Lifecycle methods are avail
 --------------------------------------------------|------------------------------------------------------------
 No c'tor is needed                                | c'tor is needed to manage states
 --------------------------------------------------|------------------------------------------------------------
+"this" is not available                           | "this" is available  
+--------------------------------------------------|------------------------------------------------------------
 ```
 
 ### React lifecycle methods
@@ -246,6 +248,8 @@ ________________________________________________________________________________
           
 ```
 ### What is the difference between state and prop
+* States store internal data for components and can becomes props when passed to child component in render method
+* Props are immutable
 
 ### What are fragments? Why fragments are better than container divs?
 * It's common pattern in React which is used for a component to return multiple elements. Fragments let you group a list of children without adding extra nodes to the DOM.
