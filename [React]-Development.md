@@ -136,13 +136,15 @@ e.g.- const memoizedValue = useMemo(() => computeExpensiveValue(a, b), [a, b]);
 2. const memoizedCallback = useMemo(() => callback, [prop]);
 
 ### What is Virtual DOM
-Its in memory representation of real DOM. Representation of UI kept in memory and synced with real DOM and this happens between render function being called and the elements are displaying of elements on the screen.
+* Its in memory representation of real DOM. 
+* Representation of UI kept in memory and synced with real DOM and this happens between render function being called and the elements are displaying of elements on the screen.
 
 ### What is JSX
-Syntax extension to JS. JSX is an XML-like syntax extension to ECMAScript without any defined semantics. It's NOT intended to be implemented by engines or browsers.
-User can place any valid java script expression inside {} in JSX
-JSX expressions become regular JavaScript function calls and evaluate to JavaScript objects.
-Since JSX is closer to JavaScript than to HTML, React DOM uses camelCase property naming convention instead of HTML attribute names.For example, class becomes className in JSX, and tabindex becomes tabIndex.
+* Syntax extension to JS. 
+* JSX is an XML-like syntax extension to ECMAScript without any defined semantics. It's NOT intended to be implemented by engines or browsers.
+* User can place any valid java script expression inside {} in JSX
+* JSX expressions become regular JavaScript function calls and evaluate to JavaScript objects.
+* Since JSX is closer to JavaScript than to HTML, React DOM uses camelCase property naming convention instead of HTML attribute names.For example, class becomes className in JSX, and tabindex becomes tabIndex.
 
 
 # References and Reading
