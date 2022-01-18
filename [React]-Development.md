@@ -115,6 +115,7 @@ function TextInputWithFocusButton() {
   );
 }
 ```
+* Mutating the .current property doesn’t cause a re-render.
 
 ## useCallback
 * Used to return memoized version of callback that only changes if one of the dependency has changed.
@@ -196,7 +197,6 @@ function WithLoading(Component) {
   };
 }
 export default WithLoading;
-
 ```
 
 ### What is Typescript and how it is different than JS
@@ -265,21 +265,24 @@ ________________________________________________________________________________
           
 ```
 ### What is the difference between state and prop
+* State and props both are plain JS objects
 * States store internal data for components and can becomes props when passed to child component in render method
 * Props are immutable
 
 ### What are fragments? Why fragments are better than container divs?
 * It's common pattern in React which is used for a component to return multiple elements. Fragments let you group a list of children without adding extra nodes to the DOM.
 
+### React Context API
+
 ### What is Redux?
+* Redux is a predictable state container for JavaScript apps.
 
 ### What is the difference between React context and React Redux?
-
 * You can use Context in your application directly and is going to be great for passing down data to deeply nested components which what it was designed for.
-
 * Whereas Redux is much more powerful and provides a large number of features that the Context API doesn't provide. Also, React Redux uses context internally but it doesn't expose this fact in the public API.
 
-### What is pure function
+### What is Pure Components
+* Any component which extends React.PureComponent, it provides in some cases a performance boost if its render() function renders the same result given the same props and state.
 
 # References and Reading
 * https://dmitripavlutin.com/
