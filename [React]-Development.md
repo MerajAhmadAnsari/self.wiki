@@ -184,6 +184,27 @@ export default WithLoading;
 
 ### What is Typescript and how it is different than JS
 
+* Add one which TS is addingin code-
+```
+Problematic code-
+-----------------
+
+// @ts-check
+function compact(arr) {       ----------> Any type!!
+  if (arrObj.length > 10)     ----------> Unknown variable
+    return arr.slice(0, 10)   ----------> slice not available on any data type
+  return arr
+}
+
+TS code-
+--------
+function compact(arr: string[]) {
+  if (arr.length > 10)
+    return arr.slice(0, 10)
+  return arr
+}
+```
+
 ### When to use a Class Component over a Function Component?
 
 ### React lifecycle methods
