@@ -126,14 +126,23 @@ e.g.- const memoizedValue = useMemo(() => computeExpensiveValue(a, b), [a, b]);
 ```
 * Note that "dependency array" is not passed as input argument to callback
 
-## Tricky questions
-### difference between useRef and useState(from https://dmitripavlutin.com/react-useref-guide/ )-
+## Tricky/Interview Questions
+### Difference between useRef and useState(from https://dmitripavlutin.com/react-useref-guide/ )-
 1. Updating a reference doesn’t trigger re-rendering, while updating the state makes the component re-render
 2. The reference update is synchronous (the updated reference value is available right away), while the state update is asynchronous (the state variable is updated after re-rendering).
 ### Challenge: write a custom hook useEffectSkipFirstRender() that works as useEffect(), only that it doesn’t invoke the callback after initial rendering (Hint: you need to use useRef())
 ### Difference between useMemo and useCallback
 1. useCallback(fn, deps) is equivalent to useMemo(() => fn, deps).
 2. const memoizedCallback = useMemo(() => callback, [prop]);
+
+### What is Virtual DOM
+Its in memory representation of real DOM. Representation of UI kept in memory and synced with real DOM and this happens between render function being called and the elements are displaying of elements on the screen.
+
+### What is JSX
+Syntax extension to JS. JSX is an XML-like syntax extension to ECMAScript without any defined semantics. It's NOT intended to be implemented by engines or browsers.
+User can place any valid java script expression inside {} in JSX
+JSX expressions become regular JavaScript function calls and evaluate to JavaScript objects.
+Since JSX is closer to JavaScript than to HTML, React DOM uses camelCase property naming convention instead of HTML attribute names.For example, class becomes className in JSX, and tabindex becomes tabIndex.
 
 
 # References and Reading
