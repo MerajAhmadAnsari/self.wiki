@@ -98,6 +98,23 @@ useEffect(
 ```
 
 ## userRef
+* useRef is like a “box” that can hold a mutable value in its .current property.
+* Common use case is to access child element-
+```
+function TextInputWithFocusButton() {
+  const inputEl = useRef(null);
+  const onButtonClick = () => {
+    // `current` points to the mounted text input element
+    inputEl.current.focus();
+  };
+  return (
+    <>
+      <input ref={inputEl} type="text" />
+      <button onClick={onButtonClick}>Focus the input</button>
+    </>
+  );
+}
+```
 
 ## useCallback
 * Used to return memoized version of callback that only changes if one of the dependency has changed.
