@@ -183,8 +183,8 @@ export default WithLoading;
 ```
 
 ### What is Typescript and how it is different than JS
-
-* Add one which TS is addingin code-
+* Strongly typed language based on JS and provide you better tooling at scale
+* Add one which TS is adding in code-
 ```
 Problematic code-
 -----------------
@@ -204,8 +204,28 @@ function compact(arr: string[]) {
   return arr
 }
 ```
+* current version is 4.5
 
-### When to use a Class Component over a Function Component?
+### Class Component vs Function Component?
+```
+--------------------------------------------------------------------------------------------------------------
+     Function Component                                     Class Component
+--------------------------------------------------------------------------------------------------------------
+Normal JS function that accepts  props as         |  Class components extends React.Component and hold state
+argument and return React HTML element            |  and return React elements in render() method
+--------------------------------------------------|------------------------------------------------------------
+There is no render method                         | There is render method needed
+--------------------------------------------------|------------------------------------------------------------
+stateless component                               |  state-full component
+--------------------------------------------------|------------------------------------------------------------
+No lifecycle method are available                 |  Lifecycle methods are available
+--------------------------------------------------|------------------------------------------------------------
+No c'tor is needed                                | c'tor is needed to manage states
+--------------------------------------------------|------------------------------------------------------------
+```
+
+
+
 
 ### React lifecycle methods
 
