@@ -59,13 +59,30 @@ Add following lines in tslint.json-
     ],
     "jsRules": {},
     "rules": {
-        "trailing-comma": [ false ]
+        "trailing-comma": [ false ],
+        "no-console": false
     },
     "rulesDirectory": []
 }
 ```
+
+* Modify package.json script to run code
+```
+"main": "dist/index.js",
+  "scripts": {
+    "prebuild": "tslint -c tslint.json -p tsconfig.json --fix",
+    "build": "tsc",
+    "prestart": "npm run build",
+    "start": "node .",
+    "test": "echo \"Error: no test specified\" && exit 1"
+  },
+```
 * Basic node program
 ```
+touch src/index.ts
+
+add following lines in src/index.ts-
+
 import * as dotenv from "dotenv"
 import express from "express"
 import cors from "cors"
@@ -84,14 +101,13 @@ app.listen(PORT, () => {
     console.log(`Server started at port ${PORT}`)
 })
 ```
-* Modify package.json script to run code
+
+* code building
 ```
-"main": "dist/index.ts",
-  "scripts": {
-    "prebuild": "tslint -c tslint.json -p tsconfig.json --fix",
-    "build": "tsc",
-    "prestart": "npm run build",
-    "start": "node .",
-    "test": "echo \"Error: no test specified\" && exit 1"
-  },
+npm run build --> run tslint and TS compiler
+```
+
+* run code
+```
+npm run start
 ```
