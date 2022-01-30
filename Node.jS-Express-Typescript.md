@@ -82,7 +82,7 @@ Add following lines in tslint.json-
 ```
 npm install --save-dev eslint @typescript-eslint/parser @typescript-eslint/eslint-plugin
 
-Create .eslint file on project root and add following-
+Create .eslintrc file on project root and add following-
 
 {
  "root": true,
@@ -96,6 +96,18 @@ Create .eslint file on project root and add following-
    "plugin:@typescript-eslint/recommended"
  ]
 }
+
+Update package.json to manage eslint-
+
+ "main": "dist/index.js",
+  "scripts": {
+    "build": "tsc",
+    "prestart": "npm run build",
+    "start": "node .",
+    "dev": "ts-node-dev --respawn --pretty --transpile-only src/index.ts",
+    "test": "echo \"Error: no test specified\" && exit 1",
+    "lint": "eslint . --ext .ts"
+  },
 ```
 * Basic node program
 ```
