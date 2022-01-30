@@ -2,11 +2,11 @@
 * create project folder
 * npm init -y  --> package.json creation
 * npm i -D typescript  --> TS developer dependency
-* npmn i express dotenv cors helmet
+* npm i express dotenv cors helmet
 * npm i -D @types/node @types/express @types/dotenv @types/cors @types/helmet  --> TS type definitions for packages
 * tsconfig.json creation-
 ```
-npm tsc ---init --> tsconfig.json creation
+npm tsc --init --> tsconfig.json creation
 ```
 * tsconfig.json modification-
 ```
@@ -44,7 +44,7 @@ npm tsc ---init --> tsconfig.json creation
 }
 ```
 
-* tslint.json handling
+* tslint.json handling(deprecated)
 ```
 npm install --save-dev tslint  --> tslint dev dependency
 
@@ -76,6 +76,26 @@ Add following lines in tslint.json-
     "start": "node .",
     "test": "echo \"Error: no test specified\" && exit 1"
   },
+```
+
+* Eslint handling
+```
+npm install --save-dev eslint @typescript-eslint/parser @typescript-eslint/eslint-plugin
+
+Create .eslint file on project root and add following-
+
+{
+ "root": true,
+ "parser": "@typescript-eslint/parser",
+ "plugins": [
+   "@typescript-eslint"
+ ],
+ "extends": [
+   "eslint:recommended",
+   "plugin:@typescript-eslint/eslint-recommended",
+   "plugin:@typescript-eslint/recommended"
+ ]
+}
 ```
 * Basic node program
 ```
