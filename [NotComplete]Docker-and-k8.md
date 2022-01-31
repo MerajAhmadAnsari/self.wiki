@@ -34,4 +34,10 @@
 
 ## Run container
 
+# Docker Postgres
+```
+docker run --name pg_docker_1 -e POSTGRES_PASSWORD=postgres -p 5432:5432 postgres
+docker exec -it pog_docker_1  bash
+psql -U postgres
+```
 # K8
