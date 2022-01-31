@@ -275,4 +275,61 @@ const logger = winston.createLogger({
 export default logger
 ```
 
+# PostgresSQL
+```
+npm install pg
+```
+
 # TypeORM
+```
+npm install typeorm
+
+import { createConnection } from "typeorm"
+await createConnection ({
+            type : 'postgres',
+            host : 'localhost',
+            port : 5432,
+            username : 'postgres',
+            password : 'postgres',
+            database : 'user',
+            entities : ['build/database/entities/**/*.js'],
+            synchronize : true,
+            name : 'ser_db_connection'
+        });
+
+import {Column, Entity, PrimaryGeneratedColumn} from 'typeorm'
+
+@Entity('users')
+export class UserEntity {
+    @PrimaryGeneratedColumn()
+    id! : number
+
+    @Column()
+    name! : string
+
+    @Column()
+    gender! : string
+
+    @Column()
+    age! : number
+
+    @Column()
+    mobileNum! : number
+
+    @Column()
+    emailId! : string
+
+    @Column()
+    address! : string
+
+    @Column()
+    city! : string
+
+    @Column()
+    state! : string  
+    
+    @Column()
+    pincode! : number  
+
+}
+```
