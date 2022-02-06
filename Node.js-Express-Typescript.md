@@ -336,14 +336,15 @@ export class UserEntity {
 
 # Swagger integration
 * npm i swagger-ui-express
+* npm i --save-dev @types/swagger-ui-express
 * add swagger.json at root of the project-
 ```
 {
     "openapi": "3.0.0",
     "info": {
         "version": "1.0.0",
-        "title": "Vouch Product Service",
-        "description": "Vouch Product Service API secification"
+        "title": "Demo Product Service",
+        "description": "Demo Product Service API specification"
     }
 }
 ```
