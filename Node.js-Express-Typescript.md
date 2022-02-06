@@ -333,3 +333,30 @@ export class UserEntity {
 
 }
 ```
+
+# Swagger integration
+* npm i swagger-ui-express
+* add swagger.json at root of the project-
+```
+{
+    "openapi": "3.0.0",
+    "info": {
+        "version": "1.0.0",
+        "title": "Vouch Product Service",
+        "description": "Vouch Product Service API secification"
+    }
+}
+```
+
+* Add below code in your router file-
+```
+import swaggerUi from 'swagger-ui-express'
+import * as swaggerDocument from '../swagger.json'
+
+this.app.use(SWAGGER_URL,  swaggerUi.serve, swaggerUi.setup(swaggerDocument))
+```
+
+* Note in case of json document resolution specfic error, use below -
+```
+Error - Cannot find module '../swagger.json'. Consider using '--resolveJsonModule' to import module with '.json' extension.
+```
