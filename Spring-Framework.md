@@ -1006,3 +1006,6 @@ public PasswordEncoder passwordEncoder() {
     2-https://www.baeldung.com/spring-mvc-annotations
     3-https://www.baeldung.com/spring-boot-annotations
     4-https://stackoverflow.com/questions/51938056/spring-boot-upload-form-data-and-file
+#### Spring Security
+    1-https://kariera.future-processing.pl/blog/exploring-spring-boot-and-spring-security-custom-token-based-authentication-of-rest-services-with-spring-security-and-pinch-of-spring-java-configuration-and-spring-integration-testing/
+    2-https://www.callicoder.com/spring-boot-spring-security-jwt-mysql-react-app-part-1/
