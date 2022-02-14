@@ -54,6 +54,8 @@ class Subclass2 extends BaseClass {
 
 ## Java 8 find unique records by using distinct and toSet
 
+## Java 8 difference between findFirst, findLast
+
 ## Purpose of equals and hash methods
 
 # Cross cutting concerns
@@ -63,3 +65,21 @@ class Subclass2 extends BaseClass {
 
 2 Cross cutting/system wide concerns
 * The crosscutting concern is a concern which is applicable throughout the application and it affects the entire application like logging and security
+
+# Multi threading
+## Synchronized block
+
+## Locks
+
+## CountdownLatch
+
+## Phaser
+
+
+## Executor framework
+
+
+## Java 8 difference between stream and parallel stream
+
+## Points to consider during multi threaded program implementation
+
