@@ -304,7 +304,8 @@ class VehicleConfig { }
 * Specify producer/consumer content type
 
 ### @RequestBody
-* Map the body of the HTTP request to an object
+* Map the HttpRequest body to the domain Java object and also manages automatic de-serilization
+* By default the type which we annotate with @RequestBody must correspond to JSON object sent from client
 ```
 @PostMapping("/work")
 public void handle(@RequestBody Work work){ }
