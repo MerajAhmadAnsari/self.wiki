@@ -46,7 +46,22 @@ class Subclass2 extends BaseClass {
 
 # Java 8 Functional References
 
-# Java 8 Optional vs non null check
+# Java 8 Lambda
+
+# Java 8 Optional
+* A container object which may or may not contain a non-null value. If a value is present, isPresent() will return true and get() will return the value. 
+* Always be careful when using its "orElse()" method. Purpose of this method is to return a value if optional does not have any value. Problem with it is that anything which is written inside orElse will always get executes even though optional does have a value or not
+```
+String result = Optional.of("test").orElse(methodCallToGetValue()); ----> methodCallToGetValue() will always get executed. JVM wil not do any optimzation
+```
+* Solution is to use "orElseGet(..)
+* Optional is no silver bullet and it may be slow to wrap primitive values in it and also it is not serializable.
+* Do not replace every instance of NPE to OPtional container.
+* Why it is better than null check-
+```
+Filter even number and 
+int x = list.stream().filter(e -> e%2 == 0).findFirst()
+```
 
 # Collections
 
