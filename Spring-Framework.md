@@ -387,8 +387,8 @@ public ResponseEntity<String> printAllHeaders(
 ```
 
 ### @ResponseBody
-* Used to annotate @Controller class or request handler method
-* request handler method's result will be treated as response.
+* @ResponseBody tells controller that the response returned back should be serialize as JSON object and returned as HttpResponse object
+* Do not add this annotation when @RestController is used. Use it with @Controller only
 
 ```
 @RequestMapping("/")
