@@ -37,6 +37,9 @@
 * Fastboot, download na dnrecovery modes reside in SBL anc can be corrupted
 
 # Android System Application Development
+## System app vs normal app
+*  A System application is merely an application which is placed under /system/app folder in an Android device.
+*  A non-System application is an ordinary application, which will be installed under /data/app folder, and which is read-write.
 
 ## Create sample application by using Android Studio
 * Create Application project in Android studio
