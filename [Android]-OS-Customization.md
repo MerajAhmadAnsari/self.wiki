@@ -38,8 +38,9 @@
 
 # Android System Application Development
 ## System app vs normal app
-*  A System application is merely an application which is placed under /system/app folder in an Android device.
-*  A non-System application is an ordinary application, which will be installed under /data/app folder, and which is read-write.
+* A System application is merely an application which is placed under /system/app folder in an Android device. 
+* A non-System application is an ordinary application, which will be installed under /data/app folder, and which is read-write.
+* Certain permissions are protected under the “signatureOrSystem” protection level. System applications do not require signing by a platform signature to access these permissions. However, it is necessary for Ordinary applications to be signed before they can utilise these permissions.
 
 ## Create sample application by using Android Studio
 * Create Application project in Android studio
