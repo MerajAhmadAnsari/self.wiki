@@ -34,7 +34,7 @@
 * Use fastboot, adb or hardware testing point method to go in EDL mode
 
 ## Secondary Bootloader
-* Fastboot, download na dnrecovery modes reside in SBL anc can be corrupted
+* Fastboot, download and recovery modes reside in SBL and can be corrupted
 
 # Android System Application Development
 ## System app vs normal app
@@ -70,8 +70,24 @@ LOCAL_PACKAGE_NAME := <Application Name>
 LOCAL_PROGUARD_ENABLED := disabled
 
 include $(BUILD_PACKAGE)
+```
+# Android images
 
 ```
+Boot.img - Generic imgae + randisk.img.
+Ramdisk.img - empty folder that gets mounted on boot. Mounted at /root
+System image(GSI) - Generic libs, apps fonts etc. Mounted at /system
+System_ext.img - AOSP system module that are not GSI. Mounted at /system_ext
+product.img - product group modules. .product
+odm.img - Board specfic modules and config. /odm
+vendor.img - SOC specfic modules. /vendor
+vendor_boot.img- Vendor specfic kernel drivers. /google/redfin-kernal/*.ko
+cache.img - empty until first boot. /cache
+userdata.img - mostly empty until first boot. /data
+metadata.img - keymaster blob that protects the encryption. /metadata
+super.img - system.img+system_ext.img+product.img_vendor.img
+```
+
 # Adb app installation
 * Automatically assign all runtime permission at the time of installation
 ```
