@@ -108,6 +108,7 @@ adb shell install -g PATH_TO_APK_FILE
 * Enforcing - Security policy is enforced and logged. Failures appear as EPERM errors. 
 * A policy rule comes in the form: allow source target:class permissions
 ```
+ allow type(process) type(target) : class { }
 e.g. - allow untrusted_app app_data_file:file { read write };
 it means, "allow" all "apps" to "read and write" files labelled as "app_data_file"
 ```
