@@ -88,11 +88,17 @@ metadata.img - keymaster blob that protects the encryption. /metadata
 super.img - system.img+system_ext.img+product.img_vendor.img
 ```
 
+## How a product build happened
+* lunch picks the value of "COMMON_LAUNCH_CODES" mentioned in aosp/devices/<vendor><device>/AndroidProducts.mk file
+* aosp/devices/<vendor><device>/AndroidProducts.mk  have information about *.mk file which can be used to create build
+
 # Adb app installation
 * Automatically assign all runtime permission at the time of installation
 ```
 adb shell install -g PATH_TO_APK_FILE
 ```
+
+## SEPolicy
 
 # Adding native service in Android OS
 
