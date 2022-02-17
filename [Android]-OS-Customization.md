@@ -98,7 +98,29 @@ super.img - system.img+system_ext.img+product.img_vendor.img
 adb shell install -g PATH_TO_APK_FILE
 ```
 
-## SEPolicy
+# SEPolicy
+## DAC vs MAC
+* in DAC, a file is created by user and owner of the file can set the permission
+* In MAC, user do not have ontrol but a central authority, OS enforces the control and user can not change it.
+* In MAC, every object(file, socket, disk etc) has attached label that can not be changed. When the user tries to touch any file than this is actually process which ius acting on behalf of user. When a user tries to open a file then OS will check DAC and MAC polices also. If a user who is in marketting group can have "marketting" label and when he launches a text editior then "marketting" label will be inherited by text editor an dtext editor can not read every file because of deny policy
+## Enforcement levels
+* Permissive - SELinux security policy is not enforced, only logged.
+* Enforcing - Security policy is enforced and logged. Failures appear as EPERM errors. 
+* A policy rule comes in the form: allow source target:class permissions
+```
+e.g. - allow untrusted_app app_data_file:file { read write };
+it means, "allow" all "apps" to "read and write" files labelled as "app_data_file"
+```
+* Android uses an attribute named "appdomain" for all the types that covers apps
+```
+# Associate the attribute appdomain with the type untrusted_app.
+typeattribute untrusted_app, appdomain;
+
+# Associate the attribute appdomain with the type isolated_app.
+typeattribute isolated_app, appdomain;
+
+allow appdomain app_data_file:file { read write };
+```
 
 # Adding native service in Android OS
 
