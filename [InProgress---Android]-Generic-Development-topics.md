@@ -162,6 +162,14 @@ Launch D again with singleTask:  task-1: A-->B-->C
 ### singleInstance
 * Same as singleTask but system will not host any other activity in the task.
 
+# Fragments
+## Benefits of fragments
+## problems with fragments
+## Headless Fragments
+
+# AsyncTask
+## Problem with AsyncTask
+
 
 # Binder
 * Binder is an Android-specific interprocess communication mechanism, and remote method invocation system.
