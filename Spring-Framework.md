@@ -1086,8 +1086,18 @@ import org.modelmapper.ModelMapper;
 Proposal proposal = modelMapper.map(proposalDto, Proposal.class);
 ```
 
+# Java Annotations
+### @Nullable
+Used to annotate that a parameter will accept null values. It is needed for code analyzer tools.
+
+### @Inject
+* generic Java specific annotation.
+* Work like @Autowired.  
+* @Autowired is spring specific but @Inject is generic
+* Useful if you want to change IOC container (from Spring to Google Guice)
+
 # References
-https://www.baeldung.com/jackson-object-mapper-tutorial
+
 
 
 ### Good Readings-
@@ -1099,3 +1109,5 @@ https://www.baeldung.com/jackson-object-mapper-tutorial
 #### Spring Security
     1-https://kariera.future-processing.pl/blog/exploring-spring-boot-and-spring-security-custom-token-based-authentication-of-rest-services-with-spring-security-and-pinch-of-spring-java-configuration-and-spring-integration-testing/
     2-https://www.callicoder.com/spring-boot-spring-security-jwt-mysql-react-app-part-1/
+#### Object mapper
+    1-https://www.baeldung.com/jackson-object-mapper-tutorial
