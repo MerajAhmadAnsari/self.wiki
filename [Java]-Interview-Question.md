@@ -98,3 +98,66 @@ int x = list.stream().filter(e -> e%2 == 0).findFirst()
 
 ## Points to consider during multi threaded program implementation
 
+# Object class methods
+```
+    protected Object clone() throws CloneNotSupportedException
+          Creates and returns a copy of this object.
+    protected void finalize() throws Throwable
+          Called by the garbage collector on an object when garbage
+          collection determines that there are no more references to the object
+    public final Class getClass()
+          Returns the runtime class of an object.
+    public int hashCode()
+          Returns a hash code value for the object.
+    public boolean equals(Object obj)
+          Indicates whether some other object is "equal to" this one.
+    public String toString()
+          Returns a string representation of the object.
+
+    public final void notify()
+    public final void notifyAll()
+    public final void wait()
+    public final void wait(long timeout)
+    public final void wait(long timeout, int nanos)
+
+```
+
+# Marker interface
+* interface with no method or constant
+* Provide additional run time information so the compiler and JVM have additional information about object. Marker interface is the indication to JVM that we can call a specfic function
+* They are prone to code smells and newer suggestion is to use annotations.
+* Serializable, Cloneable and Remote are the well known example of marker/tagging interface
+* Custom marker interface
+```
+1- create an marker interface
+public interface Deletable{
+}
+
+2- implement this interface
+public DbEntity implements Deletable{
+ ----
+ ----
+}
+
+3-write custom implementation mentioning Deletable interface
+public class DbDao {
+ ----
+ ---
+ public boolean delete(Object obj){
+   if (!(obj instanceOf Deletable) -----> Indication to JVM
+       return false
+   // delete object
+
+   return true
+ }
+}
+```
+ 
+
+# Serialization
+
+# Cloneing
+
+# Java Singleton
+
+
