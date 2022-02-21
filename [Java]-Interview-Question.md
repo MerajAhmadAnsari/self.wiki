@@ -160,4 +160,8 @@ public class DbDao {
 
 # Java Singleton
 
+# Can a class override static method of class? What type of error it will face after overriding?
+* yes, subclass can override it but only base class implementation will be visible during polymorphic method access.
+* No compilation/run time error will be raised by system.
+
 
