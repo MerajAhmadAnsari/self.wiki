@@ -161,7 +161,19 @@ public class DbDao {
 # Java Singleton
 
 # Can a class override static method of class? What type of error it will face after overriding?
-* yes, subclass can override it but only base class implementation will be visible during polymorphic method access.
+* yes, subclass can override it but only base class implementation will be visible during polymorphic method access. The version of the hidden static method that gets invoked depends on whether it is invoked from the superclass or the subclass.
 * No compilation/run time error will be raised by system.
+```
+
+-------------------------------------------------------------+----------------------------------------
+  	                       Superclass Instance Method 	Superclass Static Method
+-------------------------------------------------------------+----------------------------------------
+Subclass Instance Method  | 	Overrides 	             |  Generates a compile-time error
+Subclass Static Method 	  | Generates a compile-time error   | 	Hides
+-------------------------------------------------------------+----------------------------------------
+```
+
+# Overriding method with visibility change
+* The access specifier for an overriding method can allow more, but not less, access than the overridden method. For example, a protected instance method in the superclass can be made public, but not private, in the subclass.
 
 
