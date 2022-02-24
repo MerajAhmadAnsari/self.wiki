@@ -699,9 +699,11 @@ try {
 
 # Memory leaks
 * Use ApplicationContext instead of ActivityContext
-* Avoid long lived references to activities i.e AsyncTask
-* Avoid non static inner classes in activities. Use static inner classes with weak references so they can be GC-ed when they are not used
-* register-unregister local broadcast receiver in actiivity
+* Avoid long lived references to activities i.e AsyncTask.
+* Always cancel AsyncTask during activity destruction. Always pass reference to AsyncTask as WeakReference.
+* Avoid non static inner classes in activities. Use static inner classes with weak references so they can be GC-ed when they are not used and if 
+* register-unregister local broadcast receiver in activity.
+* Instance of anonymous class do not hold reference to their outer class whewn they are "sttaic" 
 * Use leak detection libraries like "LeakCanaray" to detect leaks.
 
 # API access By Retrofit
