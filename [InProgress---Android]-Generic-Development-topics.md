@@ -364,7 +364,7 @@ public void onHandleIntent(Intent intent) {
 * Application can start services in the background
 * Application can also bind with the background service and submit task for background processing
 * Service can be spawned to run jobs in background only without sending response back to application or they can send back the response to associated application
-* Service runs in the main thread of host application and service does not create its own thread nor it will run in a different process unless user specifies it.
+* Service runs in the main thread of host application(and cause ANR) and service does not create its own thread nor it will run in a different process unless user specifies it.
 
 ## Service Types
 ### Foreground services
@@ -694,7 +694,15 @@ try {
 ![](https://developer.android.com/images/service_lifecycle.png)
 
 ## Why service and not Thread
-* If scope of operation is applicable until unless user is interacting with application - use thread else service
+* If scope of operation is applicable until unless user is interacting with application - use thread else service. 
+* Other options are RxJava, Coroutines, AsyncTask(It comes with its own problem)
+
+# Memory leaks
+* Use ApplicationContext instead of ActivityContext
+* Avoid long lived references to activities i.e AsyncTask
+* Avoid non static inner classes in activities. Use static inner classes with weak references so they can be GC-ed when they are not used
+* register-unregister local broadcast receiver in actiivity
+* Use leak detection libraries like "LeakCanaray" to detect leaks.
 
 # API access By Retrofit
 * Add gradle dependency
