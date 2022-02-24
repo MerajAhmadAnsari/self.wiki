@@ -234,7 +234,7 @@ public class MyIntentService extends IntentService {
 
 ```
 
-#Doze
+# Doze
 * If device is unplugged + stationaly + screen off then device will enter in Doze mode.
 * In Doze mode system will attempt to save resources by restricting CPU+NW access of applications. System also ignore wake locks
 
@@ -244,8 +244,13 @@ public class MyIntentService extends IntentService {
 * In certain cases apps can be in whitelist(By using GUI Settings > Battery > Battery Optimization) and ignore Doze mode and access nw by using Partial wake lock also
 
 # Intent
-* To launch a activity, intent is being used by the user with appropriate startActivity() API.
-* Intent will express the desire of user to launch different activity.
+* Intent is description of an operation to be performed.
+* It can be used with "startActivity" to launch an "Activity", "broadcastIntent" to send it to any "BroadcastReceiver" componnets and "startService" or "bindService" to communicate with a background "Service"
+* If you give Intent to foreign application then foreign application execute this intent with its own permission
+
+## Intent Resolution
+* For any intent, system will check all the <intent-filter> decsription in the installed applicatopn packages.
+* There are 3 piece of infomration used by PackageMnager - "action", "type" and "categories" for intent resolution.
 
 ## Explicit Intents 
 * Mention the  component (via setComponent(ComponentName) or setClass(Context, Class)), which provides the exact class to be run.
@@ -325,6 +330,27 @@ finish();
 </shortcuts>
 
 ```
+
+# PendingIntent
+* Intent which allows other applications to execute your application code on your bahlf in some time future
+* PendingIntent gives other application same permission/rights/identity like your own application
+* PendingIntent is reference to token maintained by system describing original data used to retreive it and owning process even thogh it is killed, can still be usable from other process that have it.
+* Use FLAG_CANCEL_CURRENT or FLAG_UPDATE_CURRENT to either cancle or uppdate whatever current PendingIntent is associated with intent that your are supplying
+* Main difference between Intent and PendingIntent is that any application which is receiving PendingIntent is working as Middle man and working on behalf of requester application in future, while in Intent receiver application will perform the task immediately.. e.g. Location update whenever location chnages are happenning.
+```
+--------->Receive information in future and execute certain piece of code in my app and it does not matter whether my app is running in future or not
+PendingIntent mIntent = PendingIntent.getService(...);
+
+mLocationClient.requestLocationUpdates(locationRequest, mIntent);
+
+public void onHandleIntent(Intent intent) {   
+    String action = intent.getAction();   
+    if (ACTION_LOCATION.equals(action)) {       
+        Location location = intent.getParcelableExtra(...)   
+    }
+}
+```
+
 
 # Android services
 * A service is component that will run in the background without UI and used for background processing
