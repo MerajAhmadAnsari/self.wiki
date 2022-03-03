@@ -82,7 +82,36 @@
 ```
 
 # Kotlin Co-routine
-* Coroutines are a way to simplify the code used to manage long running tasks 
+* Coroutines are light weight thread that can rin in parallel, wait for each other and communicate with each other
+* Coroutine != thread
+## Kotlin Coroutine basics
+* Add following gradle dependency in gradle file
+```
+dependencies {
+ implementation "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.6.0"
+}
+```
+
+* 
++-------------------------------+-------------------------+---------------------------+
+ runblocking                           lunch                       async
++-------------------------------+-------------------------+---------------------------+
+|create a blockingcoroutine that|create a locally scoped  |create a locally scoped non|
+| execute in current thread     |non blocking coroutine   |non blocking coroutine     |
+---------------------------------------------------------------------------------------
+|Normally used to test suspended|Used to create coroutine |Used to create coroutine   |
+|function in test cases         |                         |                           |
+---------------------------------------------------------------------------------------
+|                               |"fire and forget" style  |return value               |
+|                               |coroutine creation and   |                           |
+|                               | return no value         |                           |
+---------------------------------------------------------------------------------------
+|                               |return "Job"             |return defferend job and   |
+---------------------------------------------------------------------------------------
+|                               |cancellable, joinable    |cancellable, joinable      |
++-------------------------------+-------------------------+---------------------------+
+
+## Coroutines from Android perspective
 
 * When all of the coroutines on the main thread are suspended, the main thread is free to do other work.
 ![](https://miro.medium.com/max/573/1*U24_ZyMJKI_c2qMspCXxZw.gif)
