@@ -92,7 +92,8 @@ dependencies {
 }
 ```
 
-* 
+* Following are the properties
+```
 +-------------------------------+-------------------------+---------------------------+
  runblocking                           lunch                       async
 +-------------------------------+-------------------------+---------------------------+
@@ -109,7 +110,13 @@ dependencies {
 |                               |return "Job"             |return defferend job and   |
 ---------------------------------------------------------------------------------------
 |                               |cancellable, joinable    |cancellable, joinable      |
+---------------------------------------------------------------------------------------
+|                               |after cortn suspension   |after cortn suspension     |
+|                               |remaining operation can  |remaining operation can    |
+|                               |run in same thread or    |run in same thread or      |
+|                               |another thread           |another thread             |
 +-------------------------------+-------------------------+---------------------------+
+```
 
 ## Coroutines from Android perspective
 
