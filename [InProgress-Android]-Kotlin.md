@@ -131,6 +131,13 @@ dependencies {
 |                               |.isAlive flag             |.isAlive flag             |
 +-------------------------------+-------------------------+---------------------------+
 ```
+
+* use "withTimeout" to handle timeout in cortn
+```
+withTimeout(<timeout in millis>) {
+  //do some work
+}
+```
 * Dispatchers
 
 
