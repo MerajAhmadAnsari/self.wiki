@@ -84,6 +84,7 @@
 # Kotlin Co-routine
 * Coroutines are light weight thread that can rin in parallel, wait for each other and communicate with each other
 * Coroutine != thread
+
 ## Kotlin Coroutine basics
 * Add following gradle dependency in gradle file
 ```
@@ -115,8 +116,23 @@ dependencies {
 |                               |remaining operation can  |remaining operation can    |
 |                               |run in same thread or    |run in same thread or      |
 |                               |another thread           |another thread             |
+---------------------------------------------------------------------------------------
+|                               |GlobalScope.launch will  |GlobalScope.async will     |
+|                               |launch cortn in global   |launch cortn in global     |
+|                               |thread  with application |thread  with application   |
+|                               |scope validity           |scope validity             |
+---------------------------------------------------------------------------------------
+|                               |To cancel cortn, either   |To cancel cortn, either   |
+|                               |use suspending function   |use suspending function   |
+|                               |that belongs to kotlin.co-|that belongs to kotlin.co-|
+|                               |routines package(yield,de-|routines package(yield,de-|
+|                               |lay, withContext, withTim-|lay, withContext, withTim-|
+|                               |eout)or use CoroutineScope|eout)or use CoroutineScope|
+|                               |.isAlive flag             |.isAlive flag             |
 +-------------------------------+-------------------------+---------------------------+
 ```
+* Dispatchers
+
 
 ## Coroutines from Android perspective
 
