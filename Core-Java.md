@@ -20,16 +20,65 @@
 # Java initializer block
 * Use to execute some code always before c'tor
 
-## POJO
+# POJO
 * Any java class which **does not have any framework** reference
 * No restriction on instance variables access modifier
 * No restriction on getter/setter method naming convention
 
-## Java Bean
+# Java Bean
 * all properties should be private
 * getter/setter must have predefinedFormat - get<FiledName>/set<FieldName>
 * Must implements "Serializable" interface
 * must have "no-arg" c'tor
+
+# Serialization/De-serialzation
+* platform independent process to convert non static instance/properties of object into byte stream and vice versa
+* classes must implements "Serializable" interface
+* can not marshal static fields
+* use following methods to write and read objects-
+```
+ObjectOutputStream
+-public final void writeObject(Object o) throws IOException;
+
+ObjectInputStream
+-public final Object readObject() throws IOException, ClassNotFoundException;
+```
+* If base class is Serializable then all sub class are Serializable 
+* If a Serializable object hold reference of other object then reference object should be Serializable otherwise "NotSerializableException" will be thrown. Use "transient" keyword to avoid the NotSerializableException
+* Serial version id (private static final long serialVersionUID = 1L;) should be same during marshaling/unmarshaling process otherwise "InvalidClassException" will be thrown.
+
+## Custom Serialization
+* By default Java handles object serialization but user can also develop custom marshaling code to handle serialization of "transient" fields.
+* Provide definition of these 2 methods in class-
+```
+private void writeObject(ObjectOutputStream out) throws IOException;
+private void readObject(ObjectInputStream in) throws IOException, ClassNotFoundException;
+``` 
+* e.g
+```
+public class Entity implements Serializable {
+    private static final long serialVersionUID = 1L;
+    private transient Address address;
+    private Person person;
+
+    // setters/getters methods
+
+    private void writeObject(ObjectOutputStream oos) 
+      throws IOException {
+        oos.defaultWriteObject();
+        oos.writeObject(address.getHouseId());
+    }
+
+    private void readObject(ObjectInputStream ois) 
+      throws ClassNotFoundException, IOException {
+        ois.defaultReadObject();
+        Integer houseId = (Integer) ois.readObject();
+        Address a = new Address();
+        a.setHouseId(houseId );
+        this.setAddress(a);
+    }
+}
+```
  
 # Java Threading
 ## wait-notify
