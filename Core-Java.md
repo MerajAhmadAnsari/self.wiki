@@ -79,6 +79,43 @@ public class Entity implements Serializable {
     }
 }
 ```
+
+
+# Clone
+* Implement "Cloneable" interface
+* for shallow copy, override below method-
+```
+protected Object clone() throws CloneNotSupportedException {
+    return super.clone();
+  }
+```
+
+* For deep copy override clone method like -
+```
+public class Person implements Cloneable{
+    public int age;
+    public Info info;
+
+    public Person() {
+        age = 0;
+        info = new Info("na");
+    }
+
+    public Person(int age, String name) {
+        this.age = age;
+        info = new Info(name);
+    }
+
+    protected Object clone() throws CloneNotSupportedException {
+       Person tempPerson = new Person(this.age, this.info.name);
+       return tempPerson;
+    }
+
+    public String toString() {
+        return "Person[" + age + "," + info.name +"]";
+    }
+}
+```
  
 # Java Threading
 ## wait-notify
