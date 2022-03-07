@@ -116,6 +116,26 @@ public class Person implements Cloneable{
     }
 }
 ```
+
+# Singleton
+## Serialization problem
+* use readResolve method to handle it and return object by using "getInstance" method
+```
+protected Object readResolve() {
+    return getInstance();
+}
+```
+
+## Cloning problem
+* Override clone method and throw "CloneNotSupportedException" exception
+```
+@Override
+  protected Object clone() throws CloneNotSupportedException 
+  {
+    throw new CloneNotSupportedException();
+  }
+```
+
  
 # Java Threading
 ## wait-notify
