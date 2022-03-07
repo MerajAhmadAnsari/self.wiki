@@ -19,6 +19,18 @@
 
 # Java initializer block
 * Use to execute some code always before c'tor
+
+## POJO
+* Any java class which **does not have any framework** reference
+* No restriction on instance variables access modifier
+* No restriction on getter/setter method naming convention
+
+## Java Bean
+* all properties should be private
+* getter/setter must have predefinedFormat - get<FiledName>/set<FieldName>
+* Must implements "Serializable" interface
+* must have "no-arg" c'tor
+ 
 # Java Threading
 ## wait-notify
 ## mutex
