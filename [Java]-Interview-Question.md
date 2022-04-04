@@ -174,6 +174,20 @@ Subclass Static Method 	  | Generates a compile-time error   | 	Hides
 ```
 
 # Overriding method with visibility change
-* The access specifier for an overriding method can allow more, but not less, access than the overridden method. For example, a protected instance method in the superclass can be made public, but not private, in the subclass.
+* The access specifier for an overriding method can allow more, but not less, access than the overridden method. For example, a protected instance method in the super class can be made public, but not private, in the subclass.
+
+# Java 8 questions
+## Find the duplicate element in the given integer list
+
+## Multiply 2 numbers by using functional interface
+
+## Count the number of words in given string("hello how are you you are dumb")
+
+## Find the top 5 employees salary
+
+## Find the salary of employees after 3rd highest salary
+
+## 
+
 
 
