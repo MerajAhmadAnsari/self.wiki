@@ -193,11 +193,19 @@ Subclass Static Method 	  | Generates a compile-time error   | 	Hides
 
 ## Delete middle of linked list in o(n)
 
+## Reverse link list
+
+## implement stack by using 1 D array
+
+## well form-ness of brackets
+
+## Find second highest number in integer array with loop or with out loop
+
 # Java generic questions
 ## Can we use equals operator for double 
 
 ## Is it OK to call abstract method from c'tor
 
-## Expose OSAP endpoint in spring boot
+## Expose SOAP endpoint in spring boot
 
 
