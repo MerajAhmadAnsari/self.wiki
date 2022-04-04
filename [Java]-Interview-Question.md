@@ -66,6 +66,8 @@ int x = list.stream().filter(e -> e%2 == 0).findFirst()
 # Collections
 
 ## HashMap internal working
+### Hashcode equals contract
+*if two objects are equal to each other based on equals() method, then the hash code must be the same, but if the hash code is the same, then equals() can return false
 
 ## Java 8 find unique records by using distinct and toSet
 
@@ -207,5 +209,9 @@ Subclass Static Method 	  | Generates a compile-time error   | 	Hides
 ## Is it OK to call abstract method from c'tor
 
 ## Expose SOAP endpoint in spring boot
+
+## Design immutable class with mutable field
+
+## PermGen vs Metaspace
 
 
