@@ -198,4 +198,6 @@ Subclass Static Method 	  | Generates a compile-time error   | 	Hides
 
 ## Is it OK to call abstract method from c'tor
 
+## Expose OSAP endpoint in spring boot
+
 
