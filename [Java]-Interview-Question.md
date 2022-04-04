@@ -193,6 +193,9 @@ Subclass Static Method 	  | Generates a compile-time error   | 	Hides
 
 ## Delete middle of linked list in o(n)
 
+# Java generic questions
 ## Can we use equals operator for double 
+
+## Is it OK to call abstract method from c'tor
 
 
