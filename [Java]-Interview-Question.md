@@ -187,7 +187,12 @@ Subclass Static Method 	  | Generates a compile-time error   | 	Hides
 
 ## Find the salary of employees after 3rd highest salary
 
-## 
+## Sub string counter problem(str = "abcabcabc", substr="abc")
 
+## Given an array of integers, find all the numbers of element which are greater than its right elements(arr = [17, 5, 8, 13, 16, 1, 2] in o(n)
+
+## Delete middle of linked list in o(n)
+
+## Can we use equals operator for double 
 
 
