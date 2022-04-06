@@ -206,8 +206,52 @@ public class StaticOverrideTest {
 
 # Java 8 questions
 ## Find the duplicate element in the given integer list
+```
+import java.util.*;
+import java.util.function.Function;
+import java.util.stream.Collectors;
+
+public class FindDuplicateIntegersInArray {
+
+    public static void main(String[] args) {
+        List<Integer> list = Arrays.asList(5, 13, 4, 21, 13, 27, 2, 59, 59, 34);
+
+        // Solution 1
+        List<Integer> l1 = list.stream().collect(Collectors.groupingBy(Function.identity(), Collectors.counting())).entrySet().stream()
+                .filter( entry -> entry.getValue() > 1).map(entry -> entry.getKey()).collect(Collectors.toList());
+        System.out.println("Solution 1");
+        l1.forEach(System.out::println);
+
+        // Solution 2
+        System.out.println("Solution 2");
+        list.stream().filter( item -> Collections.frequency(list, item) > 1).collect(Collectors.toSet()).forEach(System.out::println);
+
+
+        // Solution 3
+        System.out.println("Solution 3");
+        list.stream().filter( item -> Collections.frequency(list, item) > 1)
+                .collect(Collectors.groupingBy(Function.identity(), Collectors.counting())).entrySet().stream().forEach(System.out::println);
+
+        // Solution 4
+        System.out.println("Solution 4");
+        Set<Integer> set = new HashSet<>();
+        list.stream().filter(item -> !set.add(item)).collect(Collectors.toList()).forEach(System.out::println);
+    }
+}
+
+```
 
 ## Multiply 2 numbers by using functional interface
+```
+import java.util.function.BiFunction;
+
+public class Multiply2NumByFuncInterface {
+    public static void main(String[] args) {
+        BiFunction<Integer, Integer, Integer> mutFn = (a, b) -> a*b;
+        System.out.println(mutFn.apply(2, 6));
+    }
+}
+```
 
 ## Count the number of words in given string("hello how are you you are dumb")
 
