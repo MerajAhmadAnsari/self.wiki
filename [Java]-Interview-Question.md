@@ -271,9 +271,115 @@ public class CountNumOfWordInGivenString {
 }
 ```
 
-## Find the top 5 employees salary
+## Find the top 5 employees salary and Find the salary of employees after 3rd highest salary
+```
+import java.util.Comparator;
+import java.util.List;
+import java.util.Objects;
+import java.util.stream.Collectors;
 
-## Find the salary of employees after 3rd highest salary
+class Employee {
+    int id;
+    String name;
+    int salary;
+
+    public Employee(int id, String name, int salary) {
+        this.id = id;
+        this.name = name;
+        this.salary = salary;
+    }
+
+    public int getId() {
+        return id;
+    }
+
+    public void setId(int id) {
+        this.id = id;
+    }
+
+    public String getName() {
+        return name;
+    }
+
+    public void setName(String name) {
+        this.name = name;
+    }
+
+    public int getSalary() {
+        return salary;
+    }
+
+    public void setSalary(int salary) {
+        this.salary = salary;
+    }
+
+    @Override
+    public boolean equals(Object o) {
+        if (this == o) return true;
+        if (o == null || getClass() != o.getClass()) return false;
+        Employee employee = (Employee) o;
+        return id == employee.id && salary == employee.salary && Objects.equals(name, employee.name);
+    }
+
+    @Override
+    public int hashCode() {
+        return Objects.hash(id, name, salary);
+    }
+
+    @Override
+    public String toString() {
+        final StringBuffer sb = new StringBuffer("Employee{");
+        sb.append("id=").append(id);
+        sb.append(", name='").append(name).append('\'');
+        sb.append(", salary=").append(salary);
+        sb.append('}');
+        return sb.toString();
+    }
+}
+public class EmployeeTest {
+
+    public static void main(String[] args) {
+        List<Employee> empList = List.of(
+                new Employee(1, "emp1", 2000),
+                new Employee(2, "emp2", 5000),
+                new Employee(3, "emp3", 4000),
+                new Employee(4, "emp4", 8000),
+                new Employee(5, "emp5", 1000),
+                new Employee(6, "emp6", 4000));
+
+        // Sort salary
+        System.out.println("Sorting based on salary and name in asc order");
+        empList.stream()
+                .sorted(Comparator.comparing(Employee::getSalary).thenComparing(Employee::getName))
+                .collect(Collectors.toList())
+                .forEach(System.out::println);
+
+        System.out.println("\nSorting based on salary and name in desc order");
+        empList.stream()
+                .sorted(Comparator.comparing(Employee::getSalary).thenComparing(Employee::getName).reversed())
+                .collect(Collectors.toList())
+                .forEach(System.out::println);
+
+
+        // top 3 employee salary
+        System.out.println("\nFind top 3 employee based on salary");
+        empList.stream()
+                .sorted(Comparator.comparing(Employee::getSalary).reversed())
+                .limit(3)
+                .collect(Collectors.toList())
+                .forEach(System.out::println);
+
+        // top 3 employee salary
+        System.out.println("\nFind 4th employee based on salary");
+        empList.stream()
+                .sorted(Comparator.comparing(Employee::getSalary).reversed().thenComparing(Employee::getName))
+                .skip(3)
+                .limit(1)
+                .collect(Collectors.toList())
+                .forEach(System.out::println);
+    }
+}
+```
 
 ## Sub string counter problem(str = "abcabcabc", substr="abc")
 
