@@ -173,6 +173,32 @@ public class DbDao {
 Subclass Instance Method  | 	Overrides 	             |  Generates a compile-time error
 Subclass Static Method 	  | Generates a compile-time error   | 	Hides
 -------------------------------------------------------------+----------------------------------------
+
+class Base {
+    public static void sayHello() {
+        System.out.println("static base hello");
+    }
+}
+
+class Sub extends Base{
+    public static void sayHello() {
+        System.out.println("static sub hello");
+    }
+}
+
+public class StaticOverrideTest {
+
+    public static void main(String[] args) {
+        // This is polymorphism
+        Base b = new Sub();
+        b.sayHello(); /*Output is - static base hello*/
+
+        // This is not polymorphism
+        Sub s = new Sub();
+        s.sayHello(); /*Output is - static sub hello*/
+
+    }
+}
 ```
 
 # Overriding method with visibility change
