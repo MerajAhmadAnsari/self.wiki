@@ -44,9 +44,13 @@ class Subclass2 extends BaseClass {
 * Entities should depends on abstraction and not concretions.
 * High level modules must not be depend on low level modules but they should depend on abstractions
 
-# Java 8 Functional References
+# Java 8 Method References
+* Syntactic suger to create lambda expression from existing method reference
+* Instead of providing method body, existing class or object's method can be refereed
 
 # Java 8 Lambda
+* Introduced in java 8 to support functional programming. 
+* Used to define anonymous method which will work as instance s of functional interfaces
 
 # Java 8 Optional
 * A container object which may or may not contain a non-null value. If a value is present, isPresent() will return true and get() will return the value. 
