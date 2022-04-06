@@ -254,6 +254,22 @@ public class Multiply2NumByFuncInterface {
 ```
 
 ## Count the number of words in given string("hello how are you you are dumb")
+```
+import java.util.function.Function;
+import java.util.stream.Collectors;
+import java.util.stream.Stream;
+
+public class CountNumOfWordInGivenString {
+    public static void main(String[] args) {
+        String str = "hello how are you you are dumb";
+
+        // Solution 1
+        System.out.println("Solution 1");
+        Stream<String> stringStream1 = Stream.of(str.split(" "));
+        stringStream1.collect(Collectors.groupingBy(Function.identity(), Collectors.counting())).entrySet().forEach(System.out::println);
+    }
+}
+```
 
 ## Find the top 5 employees salary
 
