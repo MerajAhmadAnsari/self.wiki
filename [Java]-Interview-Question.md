@@ -399,6 +399,73 @@ public class EmployeeTest {
 
 ## Find second highest number in integer array with loop or with out loop
 
+## use 3 threads to print 1-10 numbers
+
+## use 2 threads to print even and odd number
+```
+public class EvenOddThreadNumberPrint {
+
+    int num = 1;
+    final int MAX = 10;
+    Thread oddThread;
+    Thread evenThread;
+
+    Runnable evenWorker = () -> {
+        synchronized(this) {
+            while (num < MAX)
+            {
+                if (num % 2 != 0) {
+                    try {
+                        System.out.println("\t\t\t\t\t\t\t\t\t\t\t\t\tEven Thread  is waiting....");
+                        wait();
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
+                }
+
+                System.out.println("\t\t\t\t\t\t\t\t\t\t\t\t\tEven Thread : " + num);
+                num++;
+                notify();
+                System.out.println("\t\t\t\t\t\t\t\t\t\t\t\t\tEven Thread  is notifying to other thread....");
+            }
+        }
+    };
+
+    Runnable oddWorker = () -> {
+        synchronized(this) {
+            while (num < MAX)
+            {
+                if (num % 2 == 0) {
+                    try {
+                        System.out.println("Odd Thread  is waiting....");
+                        wait();
+                    } catch (InterruptedException e) {
+                        e.printStackTrace();
+                    }
+                }
+
+                System.out.println("Odd Thread  : " + num);
+                num++;
+                notify();
+                System.out.println("Odd Thread  is notifying to other thread....");
+            }
+        }
+    };
+
+    public void startThread(){
+        oddThread = new Thread(oddWorker);
+        evenThread= new Thread(evenWorker);
+        oddThread.start();
+        evenThread.start();
+    }
+
+    public static void main(String[] args) {
+
+        new EvenOddThreadNumberPrint().startThread();
+    }
+}
+```
+
 # Java generic questions
 ## Can we use equals operator for double 
 
