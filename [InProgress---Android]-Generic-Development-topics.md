@@ -1015,6 +1015,8 @@ allow appdomain app_data_file:file { read write };
 
 # Adding native service in Android OS
 * create *.aidl file in frameworks/base/core/java/android/os
+![image](https://user-images.githubusercontent.com/60687723/182045826-d2c5cf90-1a50-4480-8116-ba54cce31c0c.png)
+
 * register *.aidl in build system. add *.aidl entry in frameworks/base/Android.bp
 * create service
 * register service in system server
