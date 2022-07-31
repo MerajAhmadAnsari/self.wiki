@@ -1016,8 +1016,27 @@ allow appdomain app_data_file:file { read write };
 # Adding native service in Android OS
 * create *.aidl file in frameworks/base/core/java/android/os
 ![image](https://user-images.githubusercontent.com/60687723/182045826-d2c5cf90-1a50-4480-8116-ba54cce31c0c.png)
+```
+package android.os;
+
+/**@{hide}*/
+interface ITestService {
+    int addTwoNumbers(int firstNumber, int secondNumber);
+}
+```
 
 * register *.aidl in build system. add *.aidl entry in frameworks/base/Android.bp
+```
+filegroup {
+    name: "libtestservice_aidl",
+    srcs: [
+        "core/java/android/os/ITestService.aidl",
+    ],
+    path: "core/java",
+}
+```
+![image](https://user-images.githubusercontent.com/60687723/182046206-1bed2743-03e7-4b46-b075-f1daec416d27.png)
+
 * create service
 * register service in system server
 * create manager 
