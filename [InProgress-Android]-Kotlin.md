@@ -1027,6 +1027,50 @@ private val requestPermissionLauncher =
 ```
 
 # Jetpack Compose
+## Screen navigation
+* use dependnency
+```
+// navigation compose
+implementation 'androidx.navigation:navigation-compose:2.5.1'
+```
+
+* Create route by using sealed class
+```
+sealed class Screen (val route: String) {
+ object Screen1: Screen(route="screen_1")
+ object Screen2: Screen(route="screen_2")
+}
+```
+* Create NavHostController in  launcher activity
+```
+lateinit var navHostController : NavHostController // declare it
+navController = rememberNaveController() // initialize it
+```
+
+* Setup NavHost as composable function and use this graph from launcher activity. Nav host contains list of composable screens and start route
+```
+@Composable
+fun SetUpNavHost(navController: NavHostController) {
+    NavHost(navController = navController, startDestination = Screen.Screen1.route){
+        composable(route = Screen.Screen1.route){
+            Screen1()
+        }
+        composable(route = Screen.Screen2.route){
+            Screen2()
+        }
+    }
+}
+```
+
+* Use NavController to navigate from screens
+```
+navController.navigate(Screen.Screen1.route) 
+// below code is to clean up backstack
+{
+popUpTo(Screen.Screen1.route) {
+incluse = true
+}
+```
 
 
 # Unit Testing
