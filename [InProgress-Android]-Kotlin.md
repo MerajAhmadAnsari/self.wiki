@@ -1025,11 +1025,16 @@ private val requestPermissionLauncher =
 
 ```
 
+# Android co-routines
+* Add below dependency-
+```
+implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.3.9")
+```
+
 # Unit Testing
 
 # Crash analytics
 
-# Dagger
 
 # Rx Java
 
