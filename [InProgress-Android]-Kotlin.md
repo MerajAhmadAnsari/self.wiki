@@ -90,6 +90,7 @@
 ```
 dependencies {
  implementation "org.jetbrains.kotlinx:kotlinx-coroutines-core:1.6.0"
+implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.3.9")
 }
 ```
 
@@ -141,9 +142,9 @@ withTimeout(<timeout in millis>) {
 * Dispatchers
 
 
-## Coroutines from Android perspective
+## Co-routines from Android perspective
 
-* When all of the coroutines on the main thread are suspended, the main thread is free to do other work.
+* When all of the co-routines on the main thread are suspended, the main thread is free to do other work.
 ![](https://miro.medium.com/max/573/1*U24_ZyMJKI_c2qMspCXxZw.gif)
 * Image is referred from https://medium.com/androiddevelopers/coroutines-on-android-part-i-getting-the-background-3e0e54d20bb. In case of issue please let me know and i will remove it.
 
@@ -1025,11 +1026,8 @@ private val requestPermissionLauncher =
 
 ```
 
-# Android co-routines
-* Add below dependency-
-```
-implementation("org.jetbrains.kotlinx:kotlinx-coroutines-android:1.3.9")
-```
+# Jetpack Compose
+
 
 # Unit Testing
 
