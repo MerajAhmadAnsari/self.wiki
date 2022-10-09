@@ -349,5 +349,10 @@ ALTER TABLE <Table_name> ALTER COLUMN <column name> VARCHAR (255);
     eOrderAction nextAction;
 ```
 
+* H2 is not showing anything after login with spring security enabled. Write following line in spring security configure method
+```
+http.headers().frameOptions().disable();
+```
+
 # References
 http://dolszewski.com/java/save-enum-database-jpa/
