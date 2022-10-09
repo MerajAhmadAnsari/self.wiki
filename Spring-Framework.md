@@ -747,6 +747,14 @@ MetricsController metricsController () {
     // ...
 }
 ```
+## Bean validation
+* use following depenendency-
+```
+	<dependency>
+		<groupId>org.springframework.boot</groupId>
+		<artifactId>spring-boot-starter-validation</artifactId>
+	</dependency>
+```
 
 # Common Problems
 ## How to save enums as string in DB
