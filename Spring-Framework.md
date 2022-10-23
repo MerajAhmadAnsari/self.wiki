@@ -1081,7 +1081,7 @@ List<Car> listCar = objectMapper.readValue(jsonCarArray, new TypeReference<List<
         <dependency>
             <groupId>org.modelmapper</groupId>
             <artifactId>modelmapper</artifactId>
-            <version>2.3.7</version>
+            <version>3.1.0</version>
         </dependency>
 ```
 
