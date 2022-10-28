@@ -1073,6 +1073,37 @@ String jsonCarArray =
 List<Car> listCar = objectMapper.readValue(jsonCarArray, new TypeReference<List<Car>>(){});
 ```
 
+# Lombok integration with Springboot
+* Add depenendecy
+```
+<dependency>
+	<groupId>org.projectlombok</groupId>
+	<artifactId>lombok</artifactId>
+	<optional>true</optional>
+</dependency>
+```
+* Modify plugin section of "spring-boot-maven-plugin"
+```
+<build>
+	<plugins>
+		<plugin>
+			<groupId>org.springframework.boot</groupId>
+			<artifactId>spring-boot-maven-plugin</artifactId>
+			<configuration>
+				<excludes>
+					<exclude>
+						<groupId>org.projectlombok</groupId>
+						<artifactId>lombok</artifactId>
+					</exclude>
+				</excludes>
+			</configuration>
+		</plugin>
+	</plugins>
+</build>
+```
+
+* Start using the lombok annotation
+
 # Model Mapper
 * Use to convert DTO to model.
 
@@ -1093,6 +1124,22 @@ import org.modelmapper.ModelMapper;
 // convert DTO to model
 Proposal proposal = modelMapper.map(proposalDto, Proposal.class);
 ```
+
+# Rest API documentation by using Open API
+* Add dependency
+```
+<dependency>
+    <groupId>org.springdoc</groupId>
+    <artifactId>springdoc-openapi-ui</artifactId>
+    <version>1.6.4</version>
+</dependency>
+```
+
+* By default api documentation will be available at - http://localhost:8080/v3/api-docs/ but to use custom api docs path, use below property-
+```
+springdoc.api-docs.path=/api-docs
+```
+
 
 # Java Annotations
 ### @Nullable
