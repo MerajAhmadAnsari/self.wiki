@@ -1140,6 +1140,62 @@ Proposal proposal = modelMapper.map(proposalDto, Proposal.class);
 springdoc.api-docs.path=/api-docs
 ```
 
+* By default if you access api-doc it will yml format -
+```
+{
+  "openapi": "3.0.1",
+  "info": {
+    "title": "OpenAPI definition",
+    "version": "v0"
+  },
+  "servers": [
+    {
+      "url": "http://localhost:9094/",
+      "description": "Generated server url"
+    }
+  ],
+  "paths": {
+    "/user/location": {
+      "post": {
+        "tags": [
+          "user-location-controller"
+        ],
+        "operationId": "saveUserLocation",
+        "requestBody": {
+          "content": {
+            "application/json": {
+              "schema": {
+                "$ref": "#/components/schemas/UserLocationDto"
+              }
+            }
+          },
+          "required": true
+        },
+        "responses": {
+          "200": {
+            "description": "OK",
+            "content": {
+              "*/*": {
+                "schema": {
+                  "type": "string"
+                }
+              }
+            }
+          }
+        }
+      }
+    }
+  },
+  "components": {
+    "schemas": {
+      "UserLocationDto": {
+        "type": "object"
+      }
+    }
+  }
+}
+```
+
 
 # Java Annotations
 ### @Nullable
