@@ -1104,6 +1104,12 @@ List<Car> listCar = objectMapper.readValue(jsonCarArray, new TypeReference<List<
 
 * Start using the lombok annotation
 
+# API path prefix for every request url
+* set following 
+```
+server.servlet.context-path=<prefix like "/api/v1">
+```
+
 # Model Mapper
 * Use to convert DTO to model.
 
@@ -1116,7 +1122,15 @@ List<Car> listCar = objectMapper.readValue(jsonCarArray, new TypeReference<List<
         </dependency>
 ```
 
-* Use
+* Define model mapper bean
+```
+ @Bean
+    public ModelMapper modelMapper() {
+        return new ModelMapper();
+    }
+```
+
+* Use model mapper after autowiring
 ```
 // import 
 import org.modelmapper.ModelMapper;
@@ -1135,12 +1149,12 @@ Proposal proposal = modelMapper.map(proposalDto, Proposal.class);
 </dependency>
 ```
 
-* By default api documentation will be available at - http://localhost:8080/v3/api-docs/ but to use custom api docs path, use below property-
+* By default api documentation will be available at - http://localhost:8080/v3/api-docs but to use custom api docs path, use below property-
 ```
 springdoc.api-docs.path=/api-docs
 ```
 
-* By default if you access api-doc it will yml format -
+* By default if you access api-doc(http://localhost:8080/v3/api-docs) it will be json format, For yaml format use url http://localhost:8080/v3/api-docs.yaml -
 ```
 {
   "openapi": "3.0.1",
@@ -1196,6 +1210,15 @@ springdoc.api-docs.path=/api-docs
 }
 ```
 
+* By default "swaggerdoc-openapi" dependency includes swagger ui dependency so we can access html ui be using "http://localhost:9094/swagger-ui.html". To change swagger ui path, use below property-
+```
+springdoc.swagger-ui.path=/<swaggerui_custom_path>.html
+```
+
+* We can also sort API path in order of their HTTP methods by using below property-
+```
+swaggerdoc.swagger-ui.operationSorter=method
+```
 
 # Java Annotations
 ### @Nullable
