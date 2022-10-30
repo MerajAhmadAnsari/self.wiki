@@ -742,7 +742,7 @@ call.enqueue(new Callback<List<Repo>>() {
 
             @Override
             public void onFailure(Call<List<RetroPhoto>> call, Throwable t) {
-               // Hnadle error
+               // Handle error
              }
 ```
 
