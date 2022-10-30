@@ -709,11 +709,9 @@ try {
 # API access By Retrofit
 * Add gradle dependency
 ```
-implementation 'com.squareup.retrofit2:retrofit:(insert latest version)'
-
-compile 'com.squareup.retrofit2:converter-gson:(insert latest version)'
-
-compile 'com.squareup.retrofit2:converter-jaxb(insert latest version)''
+    implementation "com.squareup.retrofit2:retrofit:(insert latest version)"
+    implementation "com.squareup.retrofit2:converter-gson:(insert latest version)"
+    implementation "com.google.code.gson:gson:2.8.7'"
 ```
 
 * Expose HTTP API as interface
