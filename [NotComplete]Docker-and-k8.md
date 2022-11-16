@@ -1,15 +1,57 @@
 # Docker
+
+## Docker desktop start-stop command
+```
+systemctl --user start docker-desktop
+systemctl --user stop docker-desktop
+```
+
 ## Helper URL
     https://docs.docker.com/samples/
 
 ## Sample Command
-    docker images - check images on local system
-    docker search <image>   - search image on docker hub
+* docker info -  shows  docker env information. You can find info where docker is saving images.
+
+* docker images - check and display images on local system
+```
+REPOSITORY    TAG       IMAGE ID       CREATED         SIZE
+nginx         latest    88736fe82739   11 hours ago    142MB
+hello-world   latest    feb5d9fea6a5   13 months ago   13.3kB
+```
+
+* docker image pull or docker pull – Pulls an image or a repository from a registry
+```
+docker pull alpine:edge
+docker image pull nginx
+```
+
+* docker inspect or docker image inspect - inspect the images and provide information
+```
+LowerDir - read only files for layer
+UpperDir - read-write layer for image
+WorkDir - should be empty
+```
+* docker search <image name>   - search image on docker hub
+```
+~/dev/devops$ sudo docker search nginx
+NAME                                              DESCRIPTION                                     STARS     OFFICIAL   AUTOMATED
+nginx                                             Official build of Nginx.                        17671     [OK]       
+linuxserver/nginx                                 An Nginx container, brought to you by LinuxS…   180                  
+bitnami/nginx                                     Bitnami nginx Docker Image                      142                  [OK]
+ubuntu/nginx                                      Nginx, a high-performance reverse proxy & we…   65                   
+bitnami/nginx-ingress-controller                  Bitnami Docker Image for NGINX Ingress Contr…   22                   [OK]
+
+```
+
+* docker run – Runs a command in a new container
+```
+docker run hello-world
+```
     docker build – Builds an image form a Docker file
-    docker run – Runs a command in a new container.
+
     docker start – Starts one or more stopped containers
     docker stop – Stops one or more running containers    
-    docker pull – Pulls an image or a repository from a registry
+    
     docker push – Pushes an image or a repository to a registry
     docker export – Exports a container’s filesystem as a tar archive
     docker exec – Runs a command in a run-time container
