@@ -877,11 +877,10 @@ server.ssl.enabled=true
     }
 ```
 
-# Handle Multiple DTO in rest API
+# Handle Multiple DTO(Simple Data and file upload) in rest API
 ```
     @PostMapping(value = "/reader", consumes = MediaType.MULTIPART_FORM_DATA_VALUE)
-    String handleData(@RequestPart IdentificationInfo identificationInfo,
-                                  @RequestPart ReadingDto readingDto) {
+    String handleData(@RequestParam("eventId") String id, @RequestPart(required = false) MultipartFile imageFile) {
     }
 ```
 
