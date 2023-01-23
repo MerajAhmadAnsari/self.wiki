@@ -68,6 +68,66 @@ import org.slf4j.LoggerFactory;
 private final Logger logger = LoggerFactory.getLogger(this.getClass());
 ```
 
+# Spring boot logging
+
+## Enable debug logs of internal spring boot/hibernate libraries
+```
+application.yaml-> add "debug: true"
+```
+
+## Route logs to folder
+```
+logging:
+   file:
+      path: <any folder path>
+```
+
+## Change logging to file
+```
+logging:
+   file:
+      name: <any path>/<filname>
+```
+
+## Rotate logs in logging file
+```
+logging:
+   logback:
+      rollingpolicy:
+         max-file-size: 5KB
+```
+
+## Manage root level logging
+```
+logging:
+   level:
+      root: ERROR
+```
+
+## Manage package/class level logging
+```
+logging:
+   level:
+      com: 
+        example:
+           test: INFO
+```
+
+## Club logging for packages
+```
+logging:
+   level:
+     root: ERROR
+     test-dao: INFO
+     test-controller: WARN
+     test: DEBUG
+   group:
+     spring: "org.springframework, org.springdoc"
+     test-dao: com.example.test.dao"
+     test-controller: com.example.test.controller"
+     test: com.example.test"
+```
+
 # References
 * https://stackify.com/logging-logback/
 * https://lankydan.dev/2019/01/09/configuring-logback-with-spring-boot
