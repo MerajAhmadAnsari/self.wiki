@@ -1019,8 +1019,10 @@ public PasswordEncoder passwordEncoder() {
 ```
 2. Enable management properties-
 ```
-    management.endpoints.web.exposure.include=*
+    management.endpoints.web.base-path=/actuator
+    management.endpoints.web.exposure.include="*"
     management.endpoint.health.show-details=always
+    management.server.port=9093
 ```
 
 3. Following are the important endpoints-
@@ -1028,6 +1030,11 @@ public PasswordEncoder passwordEncoder() {
 * /info – Displays arbitrary application info. Not sensitive by default.
 * /metrics – Shows ‘metrics’ information for the current application. It is also sensitive by default.
 * /trace – Displays trace information (by default the last few HTTP requests).
+
+4. You can also manage logging of components at runtime by using actuator
+```
+post ""configuredLevel": null" to http://localhost:9093/actuator/loggers/<package name>
+```
 
 # Object Mapper
 * Use to serialize Java objects into JSON and de-serialize JSON string into Java objects
