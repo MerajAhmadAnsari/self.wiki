@@ -1036,6 +1036,13 @@ public PasswordEncoder passwordEncoder() {
 post ""configuredLevel": null" to http://localhost:9093/actuator/loggers/<package name>
 ```
 
+5. Important read - 
+```
+https://betterprogramming.pub/how-to-monitor-a-spring-boot-app-with-prometheus-and-grafana-22e2338f97fc
+https://www.studytonight.com/post/setup-fluent-bit-with-elasticsearch-and-kibana-efk-for-log-management-on-linux-machine-non-kubernetes
+https://www.studytonight.com/post/efk-stack-setup-elasticsearch-fluentbit-and-kibana-for-kubernetes-log-management
+```
+
 # Object Mapper
 * Use to serialize Java objects into JSON and de-serialize JSON string into Java objects
 
