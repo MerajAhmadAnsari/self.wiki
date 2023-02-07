@@ -43,16 +43,34 @@ bitnami/nginx-ingress-controller                  Bitnami Docker Image for NGINX
 
 ```
 
-* docker run – Runs a command in a new container
+* Runs a command in a new container
 ```
 docker run hello-world
 ```
-    docker build – Builds an image form a Docker file
+
+* Create docker image
+```
+    docker build -t <repo>/<user name>:<tag> .
+    e.g. - docker build -t nightowl/authservice:tag .
+```
+
+* Tag image - used to tage image with new repo details
+```
+docker tag <old_repo/old_image_name:old_image_tag> <new_repo/new_image_name:new_image_tag> 
+```
+
+* Save docker image as a tar file
+```
+docker save -o <filename>.tar <repo/image_name:image_tag> 
+```
+
+* Load image tar in docker repo
+```
+docker load -i <filename>.tar
+```
 
     docker start – Starts one or more stopped containers
-    docker stop – Stops one or more running containers    
-    
-    docker push – Pushes an image or a repository to a registry
+    docker stop – Stops one or more running containers
     docker export – Exports a container’s filesystem as a tar archive
     docker exec – Runs a command in a run-time container
     docker search – Searches the Docker Hub for images
@@ -69,17 +87,18 @@ docker run hello-world
     ADD ${JAR_FILE} app.jar
     ENTRYPOINT ["java", "-Dspring.profiles.active=${PROFILE}", "-jar", "/app.jar"]
 
-## Create docker image
-
-    docker build -t <user name>:<tag> .
-    e.g. - docker build -t nightowl/authservice .
-
 ## Run container
 
-# Docker Postgres
+# Docker PostgreSQL
 ```
 docker run --name pg_docker_1 -e POSTGRES_PASSWORD=postgres -p 5432:5432 postgres
 docker exec -it pog_docker_1  bash
 psql -U postgres
 ```
 # K8
+# Show pod
+* kubectl get pods
+* kubectl get pods -o wide
+* kubectl get pods --show-labels
+
+# remove pods
