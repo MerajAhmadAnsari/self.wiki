@@ -43,9 +43,31 @@ bitnami/nginx-ingress-controller                  Bitnami Docker Image for NGINX
 
 ```
 
+## Docker commands
+
+* show all docker images
+```
+docker images
+docker images --all
+```
+
+* show running docker containers
+```
+docker ps
+docker ps --all
+docker container ls
+```
+
 * Runs a command in a new container
 ```
-docker run hello-world
+- docker run <image name>
+  docker run hello-world
+
+- docker run -d -p <host port>:<docker image target port> <image name>
+  docker run -d -p 5000:80 nginx
+
+- docker run -d -p <host port>:<docker image target port>  -name <custom docker container name> <image name>
+  docker run -d -p 5000:80 -name mycustomnginxserver nginx
 ```
 
 * Create docker image
