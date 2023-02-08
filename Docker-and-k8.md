@@ -66,8 +66,11 @@ docker container ls
 - docker run -d -p <host port>:<docker image target port> <image name>
   docker run -d -p 5000:80 nginx
 
-- docker run -d -p <host port>:<docker image target port>  -name <custom docker container name> <image name>
+- docker run -d -p <host port>:<docker image target port>  --name <custom docker container name> <image name>
   docker run -d -p 5000:80 -name mycustomnginxserver nginx
+
+- docker run -d -p <host port>:<docker image target port>  --name <custom docker container name>  -v <host file path>:<docker container file path> <image name>
+  docker run -d -p 5000:80 -name mycustomnginxserver -v /home/test.html:/usr/share/nginx/html/test.html nginx
 ```
 
 * Create docker image
@@ -91,10 +94,27 @@ docker save -o <filename>.tar <repo/image_name:image_tag>
 docker load -i <filename>.tar
 ```
 
-    docker start – Starts one or more stopped containers
-    docker stop – Stops one or more running containers
-    docker export – Exports a container’s filesystem as a tar archive
-    docker exec – Runs a command in a run-time container
+* Docker container bash shell 
+```
+docker exec -it <container name> <shell>
+docker exec --it mynginxcontainer /bin/bash
+```
+
+* Start/stop docker container 
+```
+docker start <container name> 
+docker start <container id> 
+docker stop <container name> 
+docker stop <container id> 
+```
+
+* Remove stopped docker container 
+```
+docker rm <container name> 
+docker rm <container id> 
+```
+
+    docker export – Exports a container’s filesystem as a tar archive    
     docker search – Searches the Docker Hub for images
     docker attach – Attaches to a running container
     docker commit – Creates a new image from a container’s changes
