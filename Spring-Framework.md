@@ -1167,6 +1167,42 @@ Proposal proposal = modelMapper.map(proposalDto, Proposal.class);
 springdoc.api-docs.path=/api-docs
 ```
 
+* Configure Open API bean
+```
+@Configuration
+public class OpenApiConfig {
+
+    @Bean
+    public OpenAPI customOpenAPI() {
+        return new OpenAPI()
+                .components(new Components())
+                .info(new Info()
+                        .title("Store API")
+                        .description(
+                        "Project implemented with Spring Boot and Java 8.")
+                        .contact(new Contact().name("Test Dev").url("https://github.com/testdev")));
+    }
+}
+```
+
+* Use below to document-
+```
+@Tag(name = "Store", description = "Endpoints for store operations")
+@RequiredArgsConstructor
+@RestController
+@RequestMapping("/store")
+@Validated
+public class StoreRestController {
+
+    @Operation(summary = "Get storeinfo", description = "Get store info by id", tags = { "Store" })
+    @Parameter(in= ParameterIn.HEADER, description = "Authorization token", name = "X-Auth-Token", content = @Content(schema = @Schema(type = "string")))
+    @ApiResponses(value = {
+            @ApiResponse(responseCode = "200", description = "Successful operation",
+                    content = @Content(schema = @Schema(implementation = BookInfo.class))),
+            @ApiResponse(responseCode = "400", description = "Book with given id does not exist.", content = @Content)
+    })
+```
+
 * By default if you access api-doc(http://localhost:8080/v3/api-docs) it will be json format, For yaml format use url http://localhost:8080/v3/api-docs.yaml -
 ```
 {
