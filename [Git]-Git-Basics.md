@@ -79,6 +79,11 @@ git log --graph --decorate
 git branch -D <branch name> 
 ```
 
+### Delete remote branch
+```
+git push origin --delete <branch name> 
+```
+
 ### Show all files in any commit
 ```
 git show --pretty="" --name-only <commit hash>
