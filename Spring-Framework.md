@@ -1020,7 +1020,13 @@ public PasswordEncoder passwordEncoder() {
 2. Enable management properties-
 ```
     management.endpoints.web.base-path=/actuator
-    management.endpoints.web.exposure.include="*"
+    management.endpoints.web.exposure.include="*" /* For web app -heapdump, logfile, prometheus, 
+                                                     Generic - auditevents, beans, caches, conditions, 
+                                                               configprops, env, flyway, health, httpexchanges, 
+                                                               info, integrationgraph, loggers, liquibase, metrics,
+                                                               mappings, quartz, scheduledtasks, sessions, shutdown, 
+                                                               startup, threaddump
+                                                 */
     management.endpoint.health.show-details=always
     management.server.port=9093
 ```
