@@ -138,9 +138,70 @@ docker exec -it pog_docker_1  bash
 psql -U postgres
 ```
 # K8
-# Show pod
+
+## Terminology
+### Node
+* physical or virtual machine where container are running, called minion also
+
+### Clusters
+* group of nodes
+
+### Pods
+* smallest deployment unit in node
+* normally run a single application/container  but can run multiple applications/container in single pods but it is very rare. Both application/containers can communicate with each other via localhost and share storage 
+* have unique IP address
+
+### Master node
+* responsible for orchestration
+
+### API Server
+* manages k8 by using APIs
+
+### etcd
+* key value store in distributed manner
+
+### kubelet
+* agent which run on every node to manage container
+
+### controller
+* manage when nodes, container goes down, bring up new containers in such cases
+
+### scheduler
+* distributing work between nodes. Assign newly created container and assign it to node
+*
+### container runtime
+* underlying sw to run container(mainly docker but other options are also there)
+
+# Kubectl commands
+
+## Show pod
 * kubectl get pods
 * kubectl get pods -o wide
 * kubectl get pods --show-labels
 
-# remove pods
+## run pods
+* kubectl run nginx --image nginx
+
+## clusterinfo
+* kubectl cluster-info
+
+## get nodes
+kubectl get nodes 
+
+# Pod creation
+* pod-definition.yml
+```
+apiVersion: v1
+kind: Pod
+metadata:
+  name: my first demo pod
+  labels: 
+    app: demoapp
+spec:
+  containers:
+    - name: nginx-container
+      image: nginx
+      env:
+       - name : TEST_PWD
+         value: testpwd123
+```
