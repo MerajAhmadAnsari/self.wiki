@@ -246,3 +246,5 @@ kubectl edit replicaset <name of your replica set>
 kubectl replace -f replicaset-definition.yml
 kubectl scale -replicas=6 -f replicaset-definition.yml
 ```
+
+# Deployments
