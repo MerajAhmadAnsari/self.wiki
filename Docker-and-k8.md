@@ -205,3 +205,44 @@ spec:
        - name : TEST_PWD
          value: testpwd123
 ```
+
+
+# ReplicaSet
+## sample definition file
+```
+apiVersion: apps/v1
+kind: ReplicaSet
+metadata: 
+ name: myapp-replicaset
+ labels:
+   type: frontend
+   app: demoapp
+spec:
+ template:
+   metadata:
+     name: myapp-pod
+     labels:
+        type: frontend
+        app: demoapp
+     specs:
+         containers:
+           - name: nginx-container
+             image: nginx
+replicas: 3
+selector:
+ matchLabels:
+   type: frontend
+```
+
+* "selector" is necessary in replica set and is needed to control existing pods which were not created by replicaset
+
+## important commands
+```
+kubectl create -f replicaset-definition.yml
+kubectl get replicaset
+kubectl delete replicaset <name of your replica set>
+kubectl describe replicaset <name of your replica set>
+kubectl edit replicaset <name of your replica set>
+kubectl replace -f replicaset-definition.yml
+kubectl scale -replicas=6 -f replicaset-definition.yml
+```
