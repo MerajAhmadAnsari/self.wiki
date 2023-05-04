@@ -1031,6 +1031,13 @@ public PasswordEncoder passwordEncoder() {
     management.server.port=9093
 ```
 
+3.By default all endpoints except "shutdown" are enabled. To enable individual endpoint  use below
+   
+```
+management.endpoints.enabled-by-default=false
+management.endpoint.info.enabled=true
+```
+
 3. Following are the important endpoints-
 * /health – Shows application health information (a simple ‘status’ when accessed over an unauthenticated connection or full message details when authenticated). It is not sensitive by default.
 * /info – Displays arbitrary application info. Not sensitive by default.
@@ -1285,9 +1292,64 @@ Used to annotate that a parameter will accept null values. It is needed for code
 * @Autowired is spring specific but @Inject is generic
 * Useful if you want to change IOC container (from Spring to Google Guice)
 
+# Springboot + Prometheus + Grafana monitoring
+## actuator
+* add dependency
+```
+<dependency>
+ <groupId>org.springframework.boot</groupId>
+ <artifactId>spring-boot-starter-actuator</artifactId>
+</dependency>
+```
+
+* add config
+```
+management:
+  endpoint:
+    metrics:
+      enabled: true
+    prometheus:
+      enabled: true
+  endpoints:
+    web:
+      exposure:
+        include: prometheus
+```
+
+* Should be able to see actuator prometheus logs at http://localhost:8080/actuator/prometheus
+
+## For prometheus-
+* add dependency
+```
+<dependency>
+ <groupId>io.micrometer</groupId>
+ <artifactId>micrometer-regeistry-prometheus</artifactId>
+ <scope>runtime</scope>
+</dependency>
+```
+
+* download proemtheus package and configure below in prometheus.yaml
+```
+scrape_configs:
+  - job_name: 'prometheus' # Job to scrape Prometheus metrics
+    scrape_interval: 5s
+    static_configs:
+      - targets: ['localhost:9090']
+  - job_name: "<job name>"
+    scrape_interval: 2s
+    metrics_path: <metrics path e,g. - /actuator/prometheus>
+    static_configs:
+      - targets: ["localhost:8080"] -------> spring app port from where to read metrics
+```
+
+* Run the server. Should be able to see prometheus UI-http://localhost:9090
+
+## Grafana
+* download it and run. Configure data source for observability
+* Add prometheus data source
+* add template dashboard provided by micrometer website - https://grafana.com/grafana/dashboards/4701
+
 # References
-
-
 
 ### Good Readings-
 #### Spring Framework
