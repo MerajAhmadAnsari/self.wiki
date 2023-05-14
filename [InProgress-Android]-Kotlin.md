@@ -988,33 +988,43 @@ private val requestPermissionLauncher =
 ## Configuration dependency
 * Add following in projects build.gradle file
 ```
-    buildscript {
-        ...
-        ext.hilt_version = '2.32-alpha'
-        dependencies {
-            ...
-            classpath "com.google.dagger:hilt-android-gradle-plugin:$hilt_version"
-        }
+    plugins {
+                ...
+              id 'com.google.dagger.hilt.android' version '2.44' apply false
     }
 ```
 
-* Add following in apps build.gradle file
+* Add following in apps app/build.gradle file
 ```
-    ...
-    apply plugin: 'kotlin-kapt'
-    apply plugin: 'dagger.hilt.android.plugin'
+plugins {
+  id 'kotlin-kapt'
+  id 'com.google.dagger.hilt.android'
+}
 
-    android {
-        ...
-    }
+
+
+android {
+  ...
+  compileOptions {
+    sourceCompatibility = JavaVersion.VERSION_1_8
+    targetCompatibility = JavaVersion.VERSION_1_8
+  }
+}
+
 
     dependencies {
-        implementation "com.google.dagger:hilt-android:$hilt_version"
-        kapt "com.google.dagger:hilt-compiler:$hilt_version"
+            implementation("com.google.dagger:hilt-android:2.44")
+            kapt("com.google.dagger:hilt-android-compiler:2.44")
     }
+
+    // Allow references to generated code
+    kapt {
+          correctErrorTypes = true
+     }
+
 ```
 
-* Hilt uses Java 8 features, enable following in apps build.gradle 
+* Hilt uses Java 8 features,  so make sure to enable following in apps build.gradle 
 ```
     android {
       ...
