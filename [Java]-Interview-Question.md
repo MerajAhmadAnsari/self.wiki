@@ -478,3 +478,11 @@ public class EvenOddThreadNumberPrint {
 ## PermGen vs Metaspace
 
 
+https://medium.com/thefreshwrites/java-8-stream-api-interview-questions-and-answers-dd559ebffb35
+https://blog.devgenius.io/java-8-coding-and-programming-interview-questions-and-answers-62512c44f062
+https://www.educative.io/answers/how-to-calculate-a-frequency-map-in-java-8p
+https://mindmajix.com/java-stream-interview-questions
+https://www.interviewbit.com/java-8-interview-questions/
+https://www.baeldung.com/java-8-interview-questions
+
+
