@@ -836,11 +836,11 @@ override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): SleepNightAda
 ## Configuration dependency
 * Add following in app/build.gradle file-
 ```
-
-    // retrofit dependency
-    def retrofit_version = "2.9.0"
-    implementation "com.squareup.retrofit2:retrofit:$retrofit_version"
-    implementation "com.squareup.retrofit2:converter-gson:$retrofit_version"
+    // Retrofit
+    implementation "com.squareup.retrofit2:retrofit:2.9.0"
+    implementation 'com.squareup.retrofit2:converter-gson:2.9.0'
+    implementation 'com.google.code.gson:gson:2.8.7'
+    implementation 'com.squareup.okhttp3:logging-interceptor:5.0.0-alpha.1'
 ```
 
 ## Sample web service example
@@ -857,14 +857,20 @@ override fun onCreateViewHolder(parent: ViewGroup, viewType: Int): SleepNightAda
 
 * Create Retrofit instance
 ```
-private const val BASE_URL = "http://localhost:8080/"
-
-private val gson = GsonBuilder().setLenient().create()
-private val retrofit = Retrofit.Builder()
-    .addConverterFactory(ScalarsConverterFactory.create())
-    .addConverterFactory(GsonConverterFactory.create(gson))
-                .baseUrl(BASE_URL)
+    fun providesRetrofit() : Retrofit {
+        val httpLoggingInterceptor = HttpLoggingInterceptor().setLevel(HttpLoggingInterceptor.Level.BODY)
+        val okHttpClient = OkHttpClient.Builder()
+                .addInterceptor(httpLoggingInterceptor)
                 .build()
+
+        val gsonBuilder = GsonBuilder().setLenient().create()
+
+        return Retrofit.Builder()
+            .baseUrl("http://1.2.3.4:9999")
+                .addConverterFactory(GsonConverterFactory.create(gsonBuilder))
+                .client(okHttpClient)
+                .build()
+    }
 ```
 
 * Create retrofit service
