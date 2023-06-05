@@ -7,7 +7,10 @@
             <artifactId>spring-boot-starter-data-jpa</artifactId>
         </dependency>
 ```
-## Spring boot PostgreSQL DB integration
+* You often won’t need to specify the driver-class-name since Spring boot can deduce it for most databases from the spring.datasource.url
+* spring.datasource.driver-class-name  is same as spring.datasource.driverClassName
+
+## Spring boot PostgreSQL driver integration
 1. Add dependency in pom.xml-
 ```
         <dependency>
@@ -25,6 +28,28 @@
 ```
     spring.jpa.hibernate.ddl-auto=update
     spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+```
+
+## Spring boot MySQL driver integration
+1. Add dependency in pom.xml-
+```
+    <dependency>
+      <groupId>mysql</groupId>
+        <artifactId>mysql-connector-java</artifactId>
+    </dependency>
+```
+2. Add DB connection properties-
+```
+    spring.datasource.url=jdbc:mysql://${MYSQL_HOST:localhost}:3306/db_example
+    spring.datasource.username=springuser
+    spring.datasource.password=springuserpwd
+    spring.datasource.driver-class-name=com.mysql.jdbc.Driver // or com.mysql.cj.jdbc.Driver
+```
+3. Add Hibernate properties-
+```
+    spring.jpa.hibernate.ddl-auto=update
+    spring.jpa.properties.hibernate.dialect = org.hibernate.dialect.MySQL5InnoDBDialect
+    spring.jpa.show-sql: true
 ```
 
 ## Spring boot H2 DB integration
