@@ -1282,16 +1282,6 @@ springdoc.swagger-ui.path=/<swaggerui_custom_path>.html
 swaggerdoc.swagger-ui.operationSorter=method
 ```
 
-# Java Annotations
-### @Nullable
-Used to annotate that a parameter will accept null values. It is needed for code analyzer tools.
-
-### @Inject
-* generic Java specific annotation.
-* Work like @Autowired.  
-* @Autowired is spring specific but @Inject is generic
-* Useful if you want to change IOC container (from Spring to Google Guice)
-
 # Springboot + Prometheus + Grafana monitoring
 ## actuator
 * add dependency
@@ -1349,6 +1339,48 @@ scrape_configs:
 * Add prometheus data source
 * add template dashboard provided by micrometer website - https://grafana.com/grafana/dashboards/4701
 
+# SpringBoot Redis integration
+* Spring boot and Redis can be integrated in 2 different flavours-
+1. Redis as Cache provider
+2. Redis as NoSQL Database
+
+## Redis dependency
+```
+Either add -
+<dependency>
+    <groupId>org.springframework.boot</groupId>
+    <artifactId>spring-boot-starter-data-redis</artifactId>
+</dependency>
+
+Or add -
+
+<dependency>
+    <groupId>org.springframework.data</groupId>
+    <artifactId>spring-data-redis</artifactId>
+    <version>3.1.0</version>
+</dependency>
+
+<dependency>
+    <groupId>redis.clients</groupId>
+    <artifactId>jedis</artifactId>
+    <version>5.0.0-beta1</version>
+</dependency>
+```
+
+## Redis as Cache provider
+
+## Redis as NoSQL Database
+
+
+# Java Annotations
+### @Nullable
+Used to annotate that a parameter will accept null values. It is needed for code analyzer tools.
+
+### @Inject
+* generic Java specific annotation.
+* Work like @Autowired.  
+* @Autowired is spring specific but @Inject is generic
+* Useful if you want to change IOC container (from Spring to Google Guice)
 # References
 
 ### Good Readings-
