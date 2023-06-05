@@ -1385,7 +1385,7 @@ spring.redis.port=6379
 ```
 ## Redis as NoSQL Database
 
-
+https://developer.redis.com/develop/java/redis-and-spring-course/lesson_2
 # Java Annotations
 ### @Nullable
 Used to annotate that a parameter will accept null values. It is needed for code analyzer tools.
