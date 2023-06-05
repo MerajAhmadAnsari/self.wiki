@@ -1368,7 +1368,21 @@ Or add -
 ```
 
 ## Redis as Cache provider
+* Do 3 things to enable redis caching-
+1. Enable redis configuration
+```
+spring.cache.type=redis
+spring.redis.host=localhost
+spring.redis.port=6379
+``` 
+2. Activate cching in springboot appliction by using "EnableCaching" annotation
 
+3. Enable entity caching by using -
+```
+@Cachable(values="products", key="#productId", unless="#product.count < 1000")
+@CachePut(values="products", key="#product.id")
+@CacheEvict(values="products", allEntries=true)
+```
 ## Redis as NoSQL Database
 
 
