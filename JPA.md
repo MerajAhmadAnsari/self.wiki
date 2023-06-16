@@ -379,5 +379,27 @@ ALTER TABLE <Table_name> ALTER COLUMN <column name> VARCHAR (255);
 http.headers().frameOptions().disable();
 ```
 
+# Spring boot data sql and data update by using scripts
+* We can create data by using "schema.sql" and update data by using "data.sql"
+* Script base initialization is default for embedded database. 
+* For non embedded databases, set following property -
+```
+spring.sql.init.mode=always  /*always, never, embedded*/  // This is mandatory if we are using any script based operation(schema.sql or data.sql)
+```
+
+* Schema based creation and initialization if used with JPA/hibernate initialization then they both can cause error. To avoid set following property-
+```
+spring.jpa.hibernate.ddl-auto=none  // ensure fir hibernate schema creation will be done and then script based schema based generation/modification/initialization will be performed
+```
+
+* Spring Boot processes the schema-${platform}.sql and data-${platform}.sql files (if present), where platform is the value of spring.sql.init.platform. This allows you to switch to database-specific scripts if necessary. For example, you might choose to set it to the vendor name of the database (hsqldb, h2, oracle, mysql, postgresql, and so on)
+
+* For database initialization, we need to create "data.sql" file for data initialization. If file is in classpath then data will be initilaized by JPA/Hibernate but we need to set following property-
+```
+spring.jpa.defer-datasource-initialization=true //This is needed so that JPA/Hibernate layer can run script after table creation(@Entity based)
+```
+
+
+
 # References
 http://dolszewski.com/java/save-enum-database-jpa/
