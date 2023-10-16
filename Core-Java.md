@@ -136,6 +136,13 @@ protected Object readResolve() {
   }
 ```
 
+# Java Startup Flags-
+* -XmsNg to set initial size
+* -XmxNg to set maximum size
+* -XX:NewRatio=N ratio of the young generation to the old generation
+* -XX:NewSize=N initial size of the young generariton
+* -XX:MaxNewSize=N maximum size of the young generation
+
  
 # Java Threading
 ## wait-notify
