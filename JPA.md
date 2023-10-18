@@ -27,7 +27,8 @@
 3. Add Hibernate properties-
 ```
     spring.jpa.hibernate.ddl-auto=update
-    spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
+    spring.jpa.show-sql: true
+    //spring.jpa.properties.hibernate.dialect=org.hibernate.dialect.PostgreSQLDialect
 ```
 
 ## Spring boot MySQL driver integration
@@ -48,8 +49,8 @@
 3. Add Hibernate properties-
 ```
     spring.jpa.hibernate.ddl-auto=update
-    spring.jpa.properties.hibernate.dialect = org.hibernate.dialect.MySQL5InnoDBDialect
     spring.jpa.show-sql: true
+    //spring.jpa.properties.hibernate.dialect = org.hibernate.dialect.MySQL5InnoDBDialect
 ```
 
 ## Spring boot H2 DB integration
