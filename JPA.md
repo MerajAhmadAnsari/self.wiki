@@ -43,7 +43,7 @@
     spring.datasource.url=jdbc:mysql://${MYSQL_HOST:localhost}:3306/db_example
     spring.datasource.username=springuser
     spring.datasource.password=springuserpwd
-    spring.datasource.driver-class-name=com.mysql.jdbc.Driver // or com.mysql.cj.jdbc.Driver
+    spring.datasource.driver-class-name=com.mysql.cj.jdbc.Driver
 ```
 3. Add Hibernate properties-
 ```
