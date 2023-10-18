@@ -23,6 +23,7 @@
     spring.datasource.url=jdbc:postgresql://localhost:5432/authservice
     spring.datasource.username=postgres
     spring.datasource.password=initpw#00
+    spring.datasource.driver-class-name=org.postgresql.Driver
 ```
 3. Add Hibernate properties-
 ```
