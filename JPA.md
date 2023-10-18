@@ -34,8 +34,8 @@
 1. Add dependency in pom.xml-
 ```
     <dependency>
-      <groupId>mysql</groupId>
-        <artifactId>mysql-connector-java</artifactId>
+      <groupId>com.mysql</groupId>
+        <artifactId>mysql-connector-j</artifactId>
     </dependency>
 ```
 2. Add DB connection properties-
