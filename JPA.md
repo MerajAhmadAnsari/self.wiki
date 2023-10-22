@@ -391,7 +391,12 @@ spring.sql.init.mode=always  /*always, never, embedded*/  // This is mandatory i
 
 * Schema based creation and initialization if used with JPA/hibernate initialization then they both can cause error. To avoid set following property-
 ```
-spring.jpa.hibernate.ddl-auto=none  // ensure fir hibernate schema creation will be done and then script based schema based generation/modification/initialization will be performed
+spring.jpa.hibernate.ddl-auto=none  // disable hibernate schema creation and use only script based schema based generation/modification/initialization will be performed
+```
+
+* If still hibernate and script based initialization is needed then use below properties to avoid smooth initialization-
+```
+spring.jpa.defer-datasource-initialization=true
 ```
 
 * Spring Boot processes the schema-${platform}.sql and data-${platform}.sql files (if present), where platform is the value of spring.sql.init.platform. This allows you to switch to database-specific scripts if necessary. For example, you might choose to set it to the vendor name of the database (hsqldb, h2, oracle, mysql, postgresql, and so on)
