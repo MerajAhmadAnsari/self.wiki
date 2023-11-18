@@ -36,4 +36,4 @@ export PATH=$PATH:/home/mansari/programs/flutter/bin
 ```
 
 # Tips and Tricks
-* To show vertical divider in Row, wrap them in in IntrinsicHeight widget.
+* To show vertical divider in Row, wrap Row in in IntrinsicHeight widget.
