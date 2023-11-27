@@ -1,6 +1,8 @@
 # ADC
 * Few things we need to keep in mind-
 * Sampling time
-* EOC setting
-* Bit conversion bit selection
+* Resolution of the conversion - Bit conversion bit selection
+* Scan mode
+* EOC selection
 * ADC conversion on/off
+
