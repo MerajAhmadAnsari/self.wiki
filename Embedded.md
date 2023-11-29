@@ -6,3 +6,46 @@
 * EOC selection
 * ADC conversion on/off
 
+# UART
+* No clock is needed but 1 Rx, 1 Tx and 1 Gnd is needed
+* fully asynchronous 
+
+# I2C
+* SDA 
+* SCL
+* invented by Philips
+* one for clock and one for data(half duplex)
+* Master, slave concept. Master should know the address to communicate with slave
+* Address may be 7 bit or 10 bit
+* SDA and SCL should be connected to pull operation. without it no communication will happen bw master and slave
+* Master only generate the clock
+* multi master setup is possible. if 2 master communicate with same slave then data inconsistency problem may occur(because bus is common) so its programmers responsibility to handle it
+* Master always generate start and stop condition towards slaves.
+* every slave is in alert mode. Its programmer responsibility to connect with specific slave. With one master slave connectivity will be 1 by one.
+## communication
+* In UART, start is always 1 bit low and stop is 1 bit high(with or without parity)
+* In i2c, start condition is - 
+```
+
+       1___|___        |
+SDA        |    \      |
+       0   |     \_____|_
+           |           |
+       1___|___________|___
+SCL        |   Start   |
+       0
+```
+* In i2c, stop condition is - 
+```
+
+       1   |      _____|
+SDA        |     /     |
+       0___|____/      |_
+           |           |
+       1___|___________|___
+SCL        |   Stop    |
+       0
+```
+
+
+
