@@ -20,10 +20,16 @@
 * Contains TXE(Tx buffer empty) and RXNE(Rx not empty) to handle data transmission or receiving
 #### USART_DR
 * Composition of-
->  TDR(transmit data register)
+1. TDR(transmit data register)
+2. RDR(Receiver data register)
 
->  RDR(Receiver data register)
+#### USART_BRR
+* configure clock speed
+
+#### USART_GTPR
 #### USART_CR1
+* Control the data buffer
+
 #### USART_CR2
 #### USART_CR3
 
