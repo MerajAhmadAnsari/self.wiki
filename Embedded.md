@@ -5,10 +5,21 @@
 * Scan mode
 * EOC selection
 * ADC conversion on/off
+* If more than one ADC channels are selected then we need to configure channel data read sequence in ADC_SQR<x>
 
 # UART
+* Offers full duplex data exchange with external equipment compliant to NRZ asynchronous serial data protocol
+* Supports also LIN, SIR(smart card protocol and infra red data association) and modem applications(CTS/RTS).
+* Allows multiprocessor communication
 * No clock is needed but 1 Rx, 1 Tx and 1 Gnd is needed
-* fully asynchronous 
+* fully duplex and asynchronous 
+* programmable data word length(8 or 9 bits)
+* Parity control support and interrupt control
+## Registers
+* USART_SR(status register)
+* USART_DR(Data register)
+* USART_BRR(baud raet register)
+* USART_GTPR(gaurd time register)
 
 # I2C
 * SDA 
@@ -46,6 +57,7 @@ SDA        |     /     |
 SCL        |   Stop    |
        0
 ```
+
 
 
 
