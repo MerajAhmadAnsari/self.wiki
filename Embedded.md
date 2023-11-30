@@ -8,7 +8,7 @@
 * If more than one ADC channels are selected then we need to configure channel data read sequence in ADC_SQR<x>
 
 # UART
-* Offers full duplex data exchange with external equipment compliant to NRZ asynchronous serial data protocol
+* Offers full duplex data exchange with external equipment compliant to NRZ asynchronous serial data protocol. Developed by Intel
 * Supports also LIN, SIR(smart card protocol and infra red data association) and modem applications(CTS/RTS).
 * Allows multiprocessor communication
 * No clock is needed but 1 Rx, 1 Tx and 1 Gnd is needed
@@ -16,10 +16,14 @@
 * programmable data word length(8 or 9 bits)
 * Parity control support and interrupt control
 ## Registers
-* USART_SR(status register)
-* USART_DR(Data register)
-* USART_BRR(baud raet register)
-* USART_GTPR(gaurd time register)
+* SR(status register) - Contains TXE(Tx buffer empty) and RXNE(Rx not empty) to handle data transmission or receiving
+### USART_DR
+* Comoition of 
+(a) TDR(transmit data register)
+(b) RDR(Receiver data register)
+* CR1
+* CR2
+* CR3
 
 # I2C
 * SDA 
