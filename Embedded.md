@@ -16,14 +16,16 @@
 * programmable data word length(8 or 9 bits)
 * Parity control support and interrupt control
 ## Registers
-* SR(status register) - Contains TXE(Tx buffer empty) and RXNE(Rx not empty) to handle data transmission or receiving
-### USART_DR
-* Comoition of 
-(a) TDR(transmit data register)
-(b) RDR(Receiver data register)
-* CR1
-* CR2
-* CR3
+#### USART_SR(status register) 
+* Contains TXE(Tx buffer empty) and RXNE(Rx not empty) to handle data transmission or receiving
+#### USART_DR
+* Composition of-
+>  TDR(transmit data register)
+
+>  RDR(Receiver data register)
+#### USART_CR1
+#### USART_CR2
+#### USART_CR3
 
 # I2C
 * SDA 
