@@ -34,17 +34,17 @@
 #### USART_CR3
 
 # I2C
-* SDA 
-* SCL
+* Two lines are needed for communication. One for clock and one for data(half duplex)-
+1. SDA - Data line 
+2. SCL - clock line
 * invented by Philips
-* one for clock and one for data(half duplex)
 * Master, slave concept. Master should know the address to communicate with slave
 * Address may be 7 bit or 10 bit
-* SDA and SCL should be connected to pull operation. without it no communication will happen bw master and slave
+* SDA and SCL should be connected to **pull ** operation. without it no communication will happen between master and slave
 * Master only generate the clock
 * multi master setup is possible. if 2 master communicate with same slave then data inconsistency problem may occur(because bus is common) so its programmers responsibility to handle it
 * Master always generate start and stop condition towards slaves.
-* every slave is in alert mode. Its programmer responsibility to connect with specific slave. With one master slave connectivity will be 1 by one.
+* On startup, every slave is in alert mode. Its programmer responsibility to connect with specific slave. With one master slave connectivity will be 1 by one.
 ## communication
 * In UART, start is always 1 bit low and stop is 1 bit high(with or without parity)
 * In i2c, start condition is - 
@@ -69,6 +69,8 @@ SDA        |     /     |
 SCL        |   Stop    |
        0
 ```
+### Data Validation
+* 
 
 
 
