@@ -1,3 +1,48 @@
+# 16x2 LCD(Hitachi HD4478 controller)
+## Pins description
+* Ground(0V)
+* Supply(4.7-5.3V)
+* Contrast adjustment
+* RS - Command Register - Low, Data register - high
+* RW Write(Low)/Read(hisgh)
+* EN - (en = 0 to execute instruction and then en = 1 for some milli sec and then again en = 0)
+* D0 to D7 eight data pins
+* A - Backlight VCC(5V)
+* K - Backlight Ground(0V)
+
+## Command Register
+* stores the command given to LCD like clear screen, move cursor etc.
+* Important command
+```
+Sr.No.    Hex Code            Command to LCD instruction Register
+1          01                  Clear display screen
+2          02                  Return home
+3          04                  Decrement cursor (shift cursor to left)
+4          06                  Increment cursor (shift cursor to right)
+5          05                  Shift display right
+6          07                  Shift display left
+7          08                  Display off, cursor off
+8          0A                  Display off, cursor on
+9          0C                  Display on, cursor off
+10         0E                  Display on, cursor blinking
+11         0F                  Display on, cursor blinking
+12         10                  Shift cursor position to left
+13         14                  Shift cursor position to right
+14         18                  Shift the entire display to the left
+15         1C                  Shift the entire display to the right
+16         80                  Force cursor to beginning ( 1st line)
+17         C0                  Force cursor to beginning ( 2nd line)
+18         38                  2 lines and 5×7 matrix
+```
+
+## Data Register
+* Stores the data(ASCII values) displayed on screen
+* Write data to data register where it is processed and then displayed on screen
+* CG-RAM  size  is  64  byte  providing  the  option  of  creating
+eight characters at a time. Each character is eight byte in size.
+* CG-RAM  address  starts  from  0x40(Hexadecimal)  or  64  in  decimal. Write custom characters staring from that address
+
+
 # ADC
 * Few things we need to keep in mind-
 * Sampling time
