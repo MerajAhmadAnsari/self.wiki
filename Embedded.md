@@ -22,7 +22,7 @@
 * Supply(4.7-5.3V)
 * Contrast adjustment
 * RS - Command Register - Low, Data register - high
-* RW Write(Low)/Read(hisgh)
+* RW Write(Low)/Read(high)
 * EN - (en = 0 to execute instruction and then en = 1 for some milli sec and then again en = 0)
 * D0 to D7 eight data pins
 * A - Backlight VCC(5V)
@@ -60,7 +60,17 @@ Sr.No.    Hex Code            Command to LCD instruction Register
 eight characters at a time. Each character is eight byte in size.
 * CG-RAM  address  starts  from  0x40(Hexadecimal)  or  64  in  decimal. Write custom characters staring from that address
 
-###
+### RM board specific LCD interfacing
+```
+GPIO Pin  Pin function  Device
+PB0        GPIO  LCD_DATA_4
+PB1        GPIO  LCD_DATA_5
+PB2        GPIO  LCD_DATA_6
+PB3        GPIO  LCD_DATA_7
+PB4        GPIO  LCD_RS
+PB5        GPIO  LCD_RW
+PB8        GPIO  LCD_EN
+```
 
 ## ADC
 * Few things we need to keep in mind-
