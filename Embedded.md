@@ -1,5 +1,23 @@
-# 16x2 LCD(Hitachi HD4478 controller)
-## Pins description
+# STM32F401RBTx 
+
+## Systik(RCC)
+* Arm processor core peripherals so no Clock configuration is needed
+* 24 bit timer
+
+### Registers
+* STK_CTRL(0xE000E010)
+* STK_LOAD(0xE000E014)
+* STK_VAL(0xE000E018)
+* STK_CALIB(0xE000E01C)
+
+### Register config Seq
+* Program reload value
+* Clear current counter
+* Status register
+
+
+## 16x2 LCD(Hitachi HD4478 controller)
+### Pins description
 * Ground(0V)
 * Supply(4.7-5.3V)
 * Contrast adjustment
@@ -10,7 +28,7 @@
 * A - Backlight VCC(5V)
 * K - Backlight Ground(0V)
 
-## Command Register
+### Command Register
 * stores the command given to LCD like clear screen, move cursor etc.
 * Important command
 ```
@@ -35,15 +53,16 @@ Sr.No.    Hex Code            Command to LCD instruction Register
 18         38                  2 lines and 5×7 matrix
 ```
 
-## Data Register
+### Data Register
 * Stores the data(ASCII values) displayed on screen
 * Write data to data register where it is processed and then displayed on screen
 * CG-RAM  size  is  64  byte  providing  the  option  of  creating
 eight characters at a time. Each character is eight byte in size.
 * CG-RAM  address  starts  from  0x40(Hexadecimal)  or  64  in  decimal. Write custom characters staring from that address
 
+###
 
-# ADC
+## ADC
 * Few things we need to keep in mind-
 * Sampling time
 * Resolution of the conversion - Bit conversion bit selection
@@ -52,7 +71,7 @@ eight characters at a time. Each character is eight byte in size.
 * ADC conversion on/off
 * If more than one ADC channels are selected then we need to configure channel data read sequence in ADC_SQR<x>
 
-# UART
+## UART
 * Offers full duplex data exchange with external equipment compliant to NRZ asynchronous serial data protocol. Developed by Intel
 * Supports also LIN, SIR(smart card protocol and infra red data association) and modem applications(CTS/RTS).
 * Allows multiprocessor communication
@@ -60,7 +79,8 @@ eight characters at a time. Each character is eight byte in size.
 * fully duplex and asynchronous 
 * programmable data word length(8 or 9 bits)
 * Parity control support and interrupt control
-## Registers
+
+### Registers
 #### USART_SR(status register) 
 * Contains TXE(Tx buffer empty) and RXNE(Rx not empty) to handle data transmission or receiving
 #### USART_DR
@@ -78,7 +98,7 @@ eight characters at a time. Each character is eight byte in size.
 #### USART_CR2
 #### USART_CR3
 
-# I2C
+## I2C
 * Two lines are needed for communication. One for clock and one for data(half duplex)-
 1. SDA - Data line 
 2. SCL - clock line
@@ -90,7 +110,7 @@ eight characters at a time. Each character is eight byte in size.
 * multi master setup is possible. if 2 master communicate with same slave then data inconsistency problem may occur(because bus is common) so its programmers responsibility to handle it
 * Master always generate start and stop condition towards slaves.
 * On startup, every slave is in alert mode. Its programmer responsibility to connect with specific slave. With one master slave connectivity will be 1 by one.
-## communication
+### communication
 * In UART, start is always 1 bit low and stop is 1 bit high(with or without parity)
 * In i2c, start condition is - 
 ```
@@ -114,7 +134,7 @@ SDA        |     /     |
 SCL        |   Stop    |
        0
 ```
-### Data Validation
+#### Data Validation
 * 
 
 
