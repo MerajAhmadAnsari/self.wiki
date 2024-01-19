@@ -81,7 +81,8 @@ PB8        GPIO  LCD_EN
 * ADC conversion on/off
 * If more than one ADC channels are selected then we need to configure channel data read sequence in ADC_SQR<x>
 
-## UART
+## USART
+* Supports synchronous 1-way communication and half duplex single wire communication
 * Offers full duplex data exchange with external equipment compliant to NRZ asynchronous serial data protocol. Developed by Intel
 * Supports also LIN, SIR(smart card protocol and infra red data association) and modem applications(CTS/RTS).
 * Allows multiprocessor communication
