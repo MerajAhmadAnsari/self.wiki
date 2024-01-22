@@ -110,16 +110,16 @@ PB8        GPIO  LCD_EN
 #### USART_CR3
 
 ### Algo
-'''
-Enable RCC for usat
-Enable °alternate function" gpio pins responsible for usart
-Enable alternate function in gpio alternate function register
-Set usart BRR
-Set usart CR1
-Set usart 
-send data
-Receive data
-'''
+
+1. Enable RCC for usat
+2. Enable °alternate function" gpio pins responsible for usart
+3. Enable alternate function in gpio alternate function register
+4. Set usart BRR
+5. Set usart CR1
+6. Set usart 
+7. Send data
+8. Receive data
+
 
 ## I2C
 * Two lines are needed for communication. One for clock and one for data(half duplex)-
