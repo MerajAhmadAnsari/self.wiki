@@ -121,8 +121,30 @@ PB8        GPIO  LCD_EN
 1. Enable RCC for usat
 2. Enable °alternate function" gpio pins responsible for usart
 3. Enable alternate function in gpio alternate function register
-4. Set usart BRR
-5. Set usart CR1
+4. Set usart BRR by calculating mantissa and fraction-
+```
+USARTDIV = fck/(8 * (2 - SAMPLING_VALUE) * Tx/Rx baud)
+
+                 ____________________________
+                 |
+                 | 1 if sampling is 8
+Sampling value = |
+                 | 0 if sampling is 16
+                 |____________________________
+```
+5. USARTDIV will be floating point result - x.y (e.g. - 104.28). Compute mantissa(12 bit) and fraction (4 bits).
+6. For mantissa(12 bits), pick the "x" part(e.g. 104)
+7. Compute fraction(4 bits) by using "y" part and below formula-
+```
+                 ____________________________________________________________________________________
+                 |
+                 | round off(y * 8)    if sampling is 8.  If result is 2.88 then use 3
+Fraction value = |
+                 | round off(y * 16)   if sampling is 16. If result is 4.2 then use 4
+                 |____________________________________________________________________________________
+
+```
+Set usart CR1
 6. Set usart 
 7. Send data
 8. Receive data
