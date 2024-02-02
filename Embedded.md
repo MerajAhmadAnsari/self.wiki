@@ -166,13 +166,15 @@ SCL        |   Stop    |
        0
 ```
 * How communication happens -
-1. Initially controller will send start or start bit
-2. then controller will send 7 or 10 bit slave address
-3. then controller will send receiving issue Read(1) or Write(0) command 
-4. After this receiving slave will take control and 
+1. [START CONDITION] Initially controller will send start condition(SCL high and SDA high to low)
+2. [ADDRESS FRAME] then controller will send 7 or 10 bit slave address
+3. [ADDRESS FRAME] then controller will send receiving issue Read(1) or Write(0) command 
+4. [ACK/NACK FRAMES] After this receiving slave will take control and 
 >  send  ACK by pulling SDA line to LOW. 
 
 > If no slave is responding then SDA line will be HIGH(1) and exchange will be halted. This is NACK case. 
+5. [DATA FRAMES] Clock pulses will be continuously by controller and either controller or slave will send data based on R/W bit
+6. [STOP CONDITION] Controller will send stop condition(SCL high and SDA low to high)
 
 #### Data Validation
 * TBD
