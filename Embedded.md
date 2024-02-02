@@ -1,5 +1,11 @@
 # STM32F401RBTx 
 
+## Pull Up Register
+* Pull-up resistors are resistors which are used to ensure that a wire is pulled to a high logical level in the absence of an input signal.
+
+## Pull Down Register
+* Pull-down resistors work in the same manner as pull-up resistors, except that they pull the pin to a logical low value.
+
 ## Systik(RCC)
 * Arm processor core peripherals so no Clock configuration is needed
 * 24 bit timer
@@ -124,8 +130,8 @@ PB8        GPIO  LCD_EN
 
 ## I2C
 * Two lines are needed for communication. One for clock and one for data(half duplex)-
-1. SDA - Data line 
-2. SCL - clock line
+1. SDA - Serial data line 
+2. SCL - Serial clock line
 * invented by Philips
 * Master, slave concept. Master should know the address to communicate with slave
 * Address may be 7 bit or 10 bit
@@ -134,6 +140,7 @@ PB8        GPIO  LCD_EN
 * multi master setup is possible. if 2 master communicate with same slave then data inconsistency problem may occur(because bus is common) so its programmers responsibility to handle it
 * Master always generate start and stop condition towards slaves.
 * On startup, every slave is in alert mode. Its programmer responsibility to connect with specific slave. With one master slave connectivity will be 1 by one.
+
 ### communication
 * In UART, start is always 1 bit low and stop is 1 bit high(with or without parity)
 * In i2c, start condition is - 
@@ -159,7 +166,15 @@ SCL        |   Stop    |
        0
 ```
 #### Data Validation
-* 
+* TBD
+
+### Data Speed Mode
+1. Normal Mode at 100KHz
+2. Fast Mode at 400KHz
+3. Fast-mode plus, at 1MHz
+4. High-speed mode, at 3.4MHz
+5. Ultra-fast mode, at 5MHz
+
 
 ## Flashing board from command line
 * https://kleinembedded.com/stm32-without-cubeide-part-1-the-bare-necessities/
