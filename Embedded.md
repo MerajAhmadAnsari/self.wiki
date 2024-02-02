@@ -129,7 +129,7 @@ PB8        GPIO  LCD_EN
 * invented by Philips
 * Master, slave concept. Master should know the address to communicate with slave
 * Address may be 7 bit or 10 bit
-* SDA and SCL should be connected to **pull ** operation. without it no communication will happen between master and slave
+* SDA and SCL should be connected to _pull _operation. without it no communication will happen between master and slave
 * Master only generate the clock
 * multi master setup is possible. if 2 master communicate with same slave then data inconsistency problem may occur(because bus is common) so its programmers responsibility to handle it
 * Master always generate start and stop condition towards slaves.
