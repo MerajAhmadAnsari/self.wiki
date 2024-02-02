@@ -74,11 +74,12 @@ PB8        GPIO  LCD_EN
 
 ## ADC
 * Few things we need to keep in mind-
-* Sampling time
-* Resolution of the conversion - Bit conversion bit selection
-* Scan mode
-* EOC selection
-* ADC conversion on/off
+1. Sampling time
+2. Resolution of the conversion - Bit conversion bit selection
+3. Scan mode
+4. EOC selection
+5. ADC conversion on/off
+
 * If more than one ADC channels are selected then we need to configure channel data read sequence in ADC_SQR<x>
 
 ## USART
