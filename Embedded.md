@@ -137,7 +137,7 @@ PB8        GPIO  LCD_EN
 * Address may be 7 bit or 10 bit
 * SDA and SCL should be connected to "pull" operation. without it no communication will happen between master and slave
 * Master only generate the clock
-* multi master setup is possible. if 2 master communicate with same slave then data inconsistency problem may occur(because bus is common) so its programmers responsibility to handle it
+* multi master setup is possible. if 2 master communicate with same slave then data inconsistency problem may occur(because bus is common). If two controllers wish to take ownership of the bus at one time, whichever device pulls SDA low first wins the race and gains control of the bus. 
 * Master always generate start and stop condition towards slaves.
 * On startup, every slave is in alert mode. Its programmer responsibility to connect with specific slave. With one master slave connectivity will be 1 by one.
 
@@ -165,6 +165,14 @@ SDA        |     /     |
 SCL        |   Stop    |
        0
 ```
+* How communication happens -
+1. Initially controller will send start or start bit
+2. then controller will send 7 or 10 bit slave address
+3. then controller will send receiving issue Read(1) or Write(0) command 
+4. After this receiving slave will take control and 
+> send  ACK by pulling SDA line to LOW. 
+> If no slave is responding then SDA line will be HIGH(1) and exchange will be halted. This is NACK case. 
+
 #### Data Validation
 * TBD
 
