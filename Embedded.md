@@ -170,7 +170,8 @@ SCL        |   Stop    |
 2. then controller will send 7 or 10 bit slave address
 3. then controller will send receiving issue Read(1) or Write(0) command 
 4. After this receiving slave will take control and 
-> send  ACK by pulling SDA line to LOW. 
+>  send  ACK by pulling SDA line to LOW. 
+
 > If no slave is responding then SDA line will be HIGH(1) and exchange will be halted. This is NACK case. 
 
 #### Data Validation
