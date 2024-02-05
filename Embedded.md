@@ -79,8 +79,17 @@ PB8        GPIO  LCD_EN
 ```
 
 ## ADC
+* ADC2 and ADC3 are not available on STM32F401xB/C and STM32F401xD/E
+* 12 bit ADC. It has 19 multiplexed channel allowing to measure Fromm 16 external sources, 3 are used in board(temp sensor, pot and VBat)
+* Configurable resolution - 12 bit, 10 bit, 8 bit, 6bit
+* single and continuous conversion mode
+* channel wise configurable sampling time
+* A/D channel conversion can be done in scan, continuous or discontinuous  mode
+* 4 injected(priority) and 16 regular channels 
+
+
 * Few things we need to keep in mind-
-1. Sampling time
+1. Sampling cycles
 2. Resolution of the conversion - Bit conversion bit selection
 3. Scan mode
 4. EOC selection
