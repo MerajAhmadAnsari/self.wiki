@@ -5,6 +5,18 @@ mvn archetype:generate -DgroupId=com.mycompany.app -DartifactId=my-app -Darchety
 ```
 
 # Gradle
+## Creating gradle project from scratch
+```
+mkdir testproject
+cd testproject
+gradle init
+```
+## settings.gradle file
+```
+rootProjectName: 'testproject'
+includes ('project1', 'project2')
+```
+
 ## Project structure
 ```
 testproject
@@ -43,7 +55,7 @@ Project with 2 inbuilt project
 ## Gradle build commands
 * gradle build
 * gradle test
-* gradle test -p <project name> 
+* gradle test -p < project name > 
 
 ## gradle.build structure
 ```
@@ -55,7 +67,7 @@ plugins {
 
 group : 'com.example
 version : '0.0.1.snapshot'
-sourceCompatibility : '1.8'
+sourceCompatibility : '1.8'-----> which java compiler to use
 
 # dependency repo declaration
 repositories {
