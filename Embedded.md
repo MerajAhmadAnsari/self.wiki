@@ -167,10 +167,11 @@ Set usart CR1
 * Master, slave concept. Master should know the address to communicate with slave
 * Address may be 7 bit or 10 bit
 * SDA and SCL should be connected to "pull" operation. without it no communication will happen between master and slave
-* Master only generate the clock
+* Master only generate the clock. On some MCU there are no dedicated master slave but roles can be dynamically change and on some MCU some peripherals will always be slave(like sensors)
 * multi master setup is possible. if 2 master communicate with same slave then data inconsistency problem may occur(because bus is common). If two controllers wish to take ownership of the bus at one time, whichever device pulls SDA low first wins the race and gains control of the bus. 
-* Master always generate start and stop condition towards slaves.
+* Master always generate start and stop condition towards slaves and they can only generate start/stop signal when line is free.
 * On startup, every slave is in alert mode. Its programmer responsibility to connect with specific slave. With one master slave connectivity will be 1 by one.
+* Data must be stable when SCL is high and transition can only happen when SCL is low.
 
 ### communication
 * In UART, start is always 1 bit low and stop is 1 bit high(with or without parity)
