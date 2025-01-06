@@ -6,21 +6,27 @@
 ## Pull Down Register
 * Pull-down resistors work in the same manner as pull-up resistors, except that they pull the pin to a logical low value.
 
-## Systik(RCC)
+## Systik
 * Arm processor core peripherals so no Clock configuration is needed
-* 24 bit timer
+* 24 bit(2^24 = 16777218. from 0x000000 to 0xFFFFFF) down timer used mostly by RTOS
 
 ### Registers
-* STK_CTRL(0xE000E010)
-* STK_LOAD(0xE000E014)
-* STK_VAL(0xE000E018)
-* STK_CALIB(0xE000E01C)
+* STK_CTRL
+* STK_LOAD
+* STK_VAL
+* STK_CALIB
 
-### Register config Seq
+### Register configuration Sequence
 * Program reload value
 * Clear current counter
 * Status register
-
+### delay comuptation
+```
+for 16 MHz mcu,
+16000000 cycles in 1 second
+1 cycle in 1/16000000 = 62.5ns = 62.5x10^9 sec
+if we want delay for 10 cycles then we will load 9 in register then total delay will be 10x62.5x10^9 sec = 625ns
+```
 
 ## 16x2 LCD(Hitachi HD4478 controller)
 ### Pins description
