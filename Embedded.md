@@ -77,6 +77,23 @@ PB4        GPIO  LCD_RS
 PB5        GPIO  LCD_RW
 PB8        GPIO  LCD_EN
 ```
+#Timer
+* known as Timer when internal clock is used
+* known as counter when external clock is used
+
+## Important registers
+1. TIMx_CNT - 32/16 bit. current counter value. Counter is up by default but can be configured on down mode also
+2. TIMx_ARR - timer raises a flag and restart counter when counter value matches value in ARR reg
+3. TIMx_PSC - slows down the counting speed
+```
+                                                         _____ APB1 Prescaler---------------->TIMx_PSC----------------->TIMx_CNT
+                                                        |      (divider-1,2,...16)       (divider-1,2,...65535)
+                                                        |
+SYSCLK-----> AHB Prescaler-------------->HCLK----------->
+            (divider-1,2,...512)  (divider-1,2,...256)  |
+                                                        |_____ APB2 Prescaler-------------------->TIMx_PSC------------>TIMx_CNT
+                                                             (divider-1,2,...16)               (divider-1,2,...65535)
+```
 
 ## ADC
 * ADC2 and ADC3 are not available on STM32F401xB/C and STM32F401xD/E
