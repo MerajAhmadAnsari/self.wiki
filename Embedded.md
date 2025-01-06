@@ -7,7 +7,7 @@
 * Pull-down resistors work in the same manner as pull-up resistors, except that they pull the pin to a logical low value.
 
 ## Systik
-* Arm processor core peripherals so no Clock configuration is needed
+* Arm processor core peripherals so no Clock configuration is needed. Always SYSCLK is used
 * 24 bit(2^24 = 16777218. from 0x000000 to 0xFFFFFF) down timer used mostly by RTOS
 
 ### Registers
@@ -16,17 +16,30 @@
 * STK_VAL
 * STK_CALIB
 
-### Register configuration Sequence
-* Program reload value
-* Clear current counter
-* Status register
-### delay comuptation
+### delay computation when you have load value
 ```
 for 16 MHz mcu,
 16000000 cycles in 1 second
 1 cycle in 1/16000000 = 62.5ns = 62.5x10^9 sec
 if we want delay for 10 cycles then we will load 9 in register then total delay will be 10x62.5x10^9 sec = 625ns
 ```
+
+### load register value computation when you have delay
+```
+Delay = N/SYSCLK
+
+for 1ms(0.001sec) delay,
+N =  0.001x16000000 = 16000
+```
+## Helper API to config SYSTICK
+* Low level API
+```
+Register configuration Sequence
+ Program reload value--> Clear current counter---> Status register
+```
+* SysTick_Config(N) eg  SysTick_Config(16000) will generate 1 msec delay
+* LL_InitTick()
+* void Systick_Handler(void) is Interrupt handler
 
 ## 16x2 LCD(Hitachi HD4478 controller)
 ### Pins description
@@ -100,10 +113,16 @@ SYSCLK-----> AHB Prescaler-------------->HCLK----------->
                                                         |_____ APB2 Prescaler-------------------->TIMx_PSC------------>TIMx_CNT
                                                              (divider-1,2,...16)               (divider-1,2,...65535)
 ```
-# Update event time
+## Update event(counter expiry) time
 ```
    update event or when counter flag will be raised = (Timer or APBX clk)/[(Prescaler or TIM_PSC +1)* (Period or TIM_ARR + 1)]
 ```
+## Steps to config Timer
+1. enable clock access to timer perph
+2. set the pre scaler
+3. set ARR value
+4. enable timer module
+
 ## ADC
 * ADC2 and ADC3 are not available on STM32F401xB/C and STM32F401xD/E
 * 12 bit ADC. It has 19 multiplexed channel allowing to measure Fromm 16 external sources, 3 are used in board(temp sensor, pot and VBat)
