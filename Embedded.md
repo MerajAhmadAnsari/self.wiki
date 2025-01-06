@@ -77,7 +77,7 @@ PB4        GPIO  LCD_RS
 PB5        GPIO  LCD_RW
 PB8        GPIO  LCD_EN
 ```
-#Timer
+# Timer
 * known as Timer when internal clock is used
 * known as counter when external clock is used
 
@@ -94,7 +94,10 @@ SYSCLK-----> AHB Prescaler-------------->HCLK----------->
                                                         |_____ APB2 Prescaler-------------------->TIMx_PSC------------>TIMx_CNT
                                                              (divider-1,2,...16)               (divider-1,2,...65535)
 ```
-
+# Update event time
+```
+   update event or when counter flag will be raised = (Timer or APBX clk)/[(Prescaler or TIM_PSC +1)* (Period or TIM_ARR + 1)]
+```
 ## ADC
 * ADC2 and ADC3 are not available on STM32F401xB/C and STM32F401xD/E
 * 12 bit ADC. It has 19 multiplexed channel allowing to measure Fromm 16 external sources, 3 are used in board(temp sensor, pot and VBat)
