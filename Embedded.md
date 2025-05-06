@@ -152,7 +152,7 @@ SYSCLK-----> AHB Prescaler-------------->HCLK----------->
 * programmable data word length(8 or 9 bits)
 * Parity control support and interrupt control
 
-### Registers
+### Bare Metal Registers
 #### USART_SR(status register) 
 * Contains TXE(Tx buffer empty) and RXNE(Rx not empty) to handle data transmission or receiving
 #### USART_DR
@@ -203,6 +203,9 @@ Set usart CR1
 7. Send data
 8. Receive data
 
+### HAL based customization
+* HAL_UART_Init() internally called ----> HAL_UART_MspInit() to configure corresponding GPIO and de-initialization is manged by HAL_UART_DeInit()----> HAL_UART_MspDeInit(). This is HAL convention and best practice and can be ignored by developers.
+* Some STM32 MCU need clock source configuration also.
 
 ## I2C
 * Two lines are needed for communication. One for clock and one for data(half duplex)-
