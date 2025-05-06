@@ -207,6 +207,37 @@ Set usart CR1
 * HAL_UART_Init() internally called ----> HAL_UART_MspInit() to configure corresponding GPIO and de-initialization is manged by HAL_UART_DeInit()----> HAL_UART_MspDeInit(). This is HAL convention and best practice and can be ignored by developers.
 * Some STM32 MCU need clock source configuration also.
 
+#### HAL polling mode
+* For polling Mode, HAL_UART_Transmit()  and HAL_UART_Receive() are API to manage data transfer. These API support timeout and timeout will only work if HAL_IncTick() is called every 1ms from SysTick timer ISR.
+
+### HAL interrupt mode
+* For interrupt mode, enable USARTx_IRQn interrupt and implement corresponding USARTx_IRQHandler()-
+```
+HAL_NVIC_SetPriority(USART2_IRQn, 0, 0);
+HAL_NVIC_EnableIRQ(USART2_IRQn);
+```
+* Call HAL_UART_IRQHandler() inside the USARTx_IRQHandler() to manage interrupt activities automatically(HAL way!!).  
+* Use HAL_UART_Transmit_IT() to exchange data in interrupt way and good way is to write code like this to make sure that transmission is successfull before sending another data-
+```
+while(large buffer) {
+  buffer_portion = pick a portion from large buffer
+  HAL_UART_Transmit_IT(..., buffer_portion) 
+  while( (HAL_UART_GetState(&huartHdle) == HAL_UART_STATE_BUSY_TX) || (HAL_UART_GetState(&huartHdle) == HAL_UART_STATE_BUSY_TX_RX) );
+}
+```
+* HAL_UART_TxCpltCallback() ic cbk for tx completion
+* For data transmission, keep an eye on Data Register Empty(TXE) and for data reception, consider RXNE is not asserted true.
+* HAL_UART_Receive_IT()  is used to receive data in interrupt mode. HAL_UART_RxCpltCallback() called by HAL to notify data is received
+* HAL_UART_ErrorCallback() is used by HAL specifically HAL_UART_IRQHandler() to report error
+```
+HAL_UART_ERROR_NONE       No error occurred
+HAL_UART_ERROR_PE         Parity check error
+HAL_UART_ERROR_NE         Noise error
+HAL_UART_ERROR_FE         Framing error
+HAL_UART_ERROR_ORE        Overrun error
+HAL_UART_ERROR_DMA        DMA Transfer error
+```
+
 ## I2C
 * Two lines are needed for communication. One for clock and one for data(half duplex)-
 1. SDA - Serial data line 
