@@ -118,10 +118,14 @@ SYSCLK-----> AHB Prescaler-------------->HCLK----------->
    update event or when counter flag will be raised = (Timer or APBX clk)/[(Prescaler or TIM_PSC +1)* (Period or TIM_ARR + 1)]
 ```
 ## Steps to config Timer
-1. enable clock access to timer perph
-2. set the pre scaler
+### LL API-
+1. enable clock access to timer peripheral
+2. set the pre-scaler
 3. set ARR value
 4. enable timer module
+5. check timer expiry flag
+6. clear expiry flag so that timer can run again
+
 
 ## ADC
 * ADC2 and ADC3 are not available on STM32F401xB/C and STM32F401xD/E
