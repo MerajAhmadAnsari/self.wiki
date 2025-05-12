@@ -129,9 +129,9 @@ SYSCLK-----> AHB Prescaler-------------->HCLK----------->
 5. check timer expiry flag
 6. clear expiry flag so that timer can run again
 
-## DMA
+# DMA
 
-## ADC
+# ADC
 * ADC2 and ADC3 are not available on STM32F401xB/C and STM32F401xD/E
 * 12 bit ADC. It has 19 multiplexed channel allowing to measure Fromm 16 external sources, 3 are used in board(temp sensor, pot and VBat)
 * Configurable resolution - 12 bit, 10 bit, 8 bit, 6bit
@@ -150,7 +150,7 @@ SYSCLK-----> AHB Prescaler-------------->HCLK----------->
 
 * If more than one ADC channels are selected then we need to configure channel data read sequence in ADC_SQR<x>
 
-## USART
+# USART
 * Supports synchronous 1-way communication and half duplex single wire communication
 * Offers full duplex data exchange with external equipment compliant to NRZ asynchronous serial data protocol. Developed by Intel
 * Supports also LIN, SIR(smart card protocol and infra red data association) and modem applications(CTS/RTS).
@@ -160,23 +160,23 @@ SYSCLK-----> AHB Prescaler-------------->HCLK----------->
 * programmable data word length(8 or 9 bits)
 * Parity control support and interrupt control
 
-### Bare Metal Registers
-#### USART_SR(status register) 
+## Bare Metal Registers
+### USART_SR(status register) 
 * Contains TXE(Tx buffer empty) and RXNE(Rx not empty) to handle data transmission or receiving
-#### USART_DR
+### USART_DR
 * Composition of-
 1. TDR(transmit data register)
 2. RDR(Receiver data register)
 
-#### USART_BRR
+### USART_BRR
 * configure clock speed
 
-#### USART_GTPR
-#### USART_CR1
+### USART_GTPR
+### USART_CR1
 * Control the data buffer
 
-#### USART_CR2
-#### USART_CR3
+### USART_CR2
+### USART_CR3
 
 ### Algo
 
@@ -211,11 +211,11 @@ Set usart CR1
 7. Send data
 8. Receive data
 
-### HAL based customization
+## HAL based customization
 * HAL_UART_Init() internally called ----> HAL_UART_MspInit() to configure corresponding GPIO and de-initialization is manged by HAL_UART_DeInit()----> HAL_UART_MspDeInit(). This is HAL convention and best practice and can be ignored by developers.
 * Some STM32 MCU need clock source configuration also.
 
-#### HAL polling mode
+### HAL polling mode
 * For polling Mode, HAL_UART_Transmit()  and HAL_UART_Receive() are API to manage data transfer. These API support timeout and timeout will only work if HAL_IncTick() is called every 1ms from SysTick timer ISR.
 
 ### HAL interrupt mode
@@ -246,7 +246,7 @@ HAL_UART_ERROR_ORE        Overrun error
 HAL_UART_ERROR_DMA        DMA Transfer error
 ```
 
-## I2C
+# I2C
 * Two lines are needed for communication. One for clock and one for data(half duplex)-
 1. SDA - Serial data line 
 2. SCL - Serial clock line
