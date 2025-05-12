@@ -6,17 +6,17 @@
 ## Pull Down Register
 * Pull-down resistors work in the same manner as pull-up resistors, except that they pull the pin to a logical low value.
 
-## Systik
+# Systik
 * Arm processor core peripherals so no Clock configuration is needed. Always SYSCLK is used
 * 24 bit(2^24 = 16777218. from 0x000000 to 0xFFFFFF) down timer used mostly by RTOS
 
-### Registers
+## Registers
 * STK_CTRL
 * STK_LOAD
 * STK_VAL
 * STK_CALIB
 
-### delay computation when you have load value
+## delay computation when you have load value
 ```
 for 16 MHz mcu,
 16000000 cycles in 1 second
@@ -24,7 +24,7 @@ for 16 MHz mcu,
 if we want delay for 10 cycles then we will load 9 in register then total delay will be 10x62.5x10^9 sec = 625ns
 ```
 
-### load register value computation when you have delay
+## load register value computation when you have delay
 ```
 Delay = N/SYSCLK
 
@@ -41,8 +41,8 @@ Register configuration Sequence
 * LL_InitTick()
 * void Systick_Handler(void) is Interrupt handler
 
-## 16x2 LCD(Hitachi HD4478 controller)
-### Pins description
+# 16x2 LCD(Hitachi HD4478 controller)
+## Pins description
 * Ground(0V)
 * Supply(4.7-5.3V)
 * Contrast adjustment
@@ -53,7 +53,7 @@ Register configuration Sequence
 * A - Backlight VCC(5V)
 * K - Backlight Ground(0V)
 
-### Command Register
+## Command Register
 * stores the command given to LCD like clear screen, move cursor etc.
 * Important command
 ```
@@ -78,14 +78,14 @@ Sr.No.    Hex Code            Command to LCD instruction Register
 18         38                  2 lines and 5×7 matrix
 ```
 
-### Data Register
+## Data Register
 * Stores the data(ASCII values) displayed on screen
 * Write data to data register where it is processed and then displayed on screen
 * CG-RAM  size  is  64  byte  providing  the  option  of  creating
 eight characters at a time. Each character is eight byte in size.
 * CG-RAM  address  starts  from  0x40(Hexadecimal)  or  64  in  decimal. Write custom characters staring from that address
 
-### RM board specific LCD interfacing
+## RM board specific LCD interfacing
 ```
 GPIO Pin  Pin function  Device
 PB0        GPIO  LCD_DATA_4
@@ -260,7 +260,7 @@ HAL_UART_ERROR_DMA        DMA Transfer error
 * On startup, every slave is in alert mode. Its programmer responsibility to connect with specific slave. With one master slave connectivity will be 1 by one.
 * Data must be stable when SCL is high and transition can only happen when SCL is low.
 
-### communication
+## communication
 * In UART, start is always 1 bit low and stop is 1 bit high(with or without parity)
 * In i2c, start condition is - 
 ```
@@ -295,10 +295,10 @@ SCL        |   Stop    |
 5. [DATA FRAMES] Clock pulses will be continuously by controller and either controller or slave will send data based on R/W bit
 6. [STOP CONDITION] Controller will send stop condition(SCL high and SDA low to high)
 
-#### Data Validation
+### Data Validation
 * TBD
 
-### Data Speed Mode
+## Data Speed Mode
 1. Normal Mode at 100KHz
 2. Fast Mode at 400KHz
 3. Fast-mode plus, at 1MHz
@@ -306,8 +306,9 @@ SCL        |   Stop    |
 5. Ultra-fast mode, at 5MHz
 
 
-## Flashing board from command line
-* https://kleinembedded.com/stm32-without-cubeide-part-1-the-bare-necessities/
+# Readings
+* Flashing board from command line - https://kleinembedded.com/stm32-without-cubeide-part-1-the-bare-necessities/
+* Linker script - https://medium.com/@mkklyci/an-introduction-to-linker-files-crafting-your-own-for-embedded-projects-60ad17193229
 
 
 
