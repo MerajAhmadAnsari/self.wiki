@@ -130,11 +130,50 @@ SYSCLK-----> AHB Prescaler-------------->HCLK----------->
 6. clear expiry flag so that timer can run again
 
 # DMA
-* DMA works as master-
-1. has 2 master connected to AHB, one for memory and one for peripherals
-2. as well as slave(AHB connection used to program DMA by other master like CPU)
+* Why DMA - Without DMA for every data transfer(from peripherals to memory) MCU Core need to be involved causing unnecessary slowness.
+* DMA works -
+1. as master. It has 2 master interface connected to AHB, one for memory and one for peripherals
+2. as slave(AHB connection used to program DMA by other master like CPU)
+* To manage access of same peripheral between DMA and MCU Core(remember both works as master), BusMatrix is used.
 * 2 way data transfer from peripheral<---->Memory
-* each channel is associated with fix number of peripherals but only one peripherals will be active at a time
+## channels
+* independent and programmable channels(request source) allowing bi-directional data flow. Request source adn channel has 1-1 mapping generally
+* each channel is associated with fix number of peripherals(UART, TIM etc) but only one peripherals will be active at a time
+```
+                                --------------------AHB  BUS-------------------
+                                                  |
+                                               Bi-|Directional comm
+                                                  |                
+                               _________________SLAVE PORT______________________
+     _______________________    |                                                |                         .
+       Req source_1  ------>|   |                                                |   Bi-Directional comm   .
+       Req source_2  ------>|   |      REQ_Line_1|---->   channel_1------->  PER | ----------------------  .
+                            |   |                |                |------->  MEM | ----------------------  .                       .
+          .....             |   |                |-----> channel_2------->  PER  |                         .
+       Req source_n  ------>|   |                |----->          |-------> MEM  |                         A
+       SW_REQ  ------>      |   |                |------>channel_n               |                         H
+       _____________________|   |                                                |                         B
+                                |                                                |                         B
+     _______________________    |                                                |                         u
+       Req source_1  ------>|   |                                                |                         s
+       Req source_2  ------>|   |      REQ_Line_2|---->   channel_1------->  PER |                         .
+                            |   |                |                |------->  MEM |                         .
+          .....             |   |                |-----> channel_2               |                         .
+       Req source_n  ------>|   |                |----->                         |                         .                          
+       SW_REQ  ------>      |   |                |------>channel_n               |                         .
+       _____________________|   |                                                |                         .
+     _______________________    |                                                |                         .
+       Req source_1  ------>|   |                                                |
+       Req source_2  ------>|   |      REQ_Line_N|---->   channel_1------->  PER |
+                            |   |                |                |------->  MEM |
+          .....             |   |                |-----> channel_2               |
+       Req source_n  ------>|   |                |----->                         |                            
+       SW_REQ  ------>      |   |                |------>channel_n               |
+       _____________________|   |                                                |
+                                ________________________________________________
+
+
+```
 
 # ADC
 * ADC2 and ADC3 are not available on STM32F401xB/C and STM32F401xD/E
