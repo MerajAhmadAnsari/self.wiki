@@ -129,7 +129,7 @@ SYSCLK-----> AHB Prescaler-------------->HCLK----------->
 5. check timer expiry flag
 6. clear expiry flag so that timer can run again
 
-# DMA
+# DMA(Generic info, vary based on board)
 * Why DMA - Without DMA for every data transfer(from peripherals to memory) MCU Core need to be involved causing unnecessary slowness.
 * DMA works -
 1. as master. It has 2 master interface connected to AHB, one for memory and one for peripherals
@@ -137,8 +137,9 @@ SYSCLK-----> AHB Prescaler-------------->HCLK----------->
 * To manage access of same peripheral between DMA and MCU Core(remember both works as master), BusMatrix is used.
 * 2 way data transfer from peripheral<---->Memory
 ## channels
-* independent and programmable channels(request source) allowing bi-directional data flow. Request source adn channel has 1-1 mapping generally
-* each channel is associated with fix number of peripherals(UART, TIM etc) but only one peripherals will be active at a time
+* independent and programmable channels(request source) allowing bi-directional data flow. Request source and channel has 1-1 mapping generally
+* each channel is associated with fix number of peripherals(UART, TIM etc) but only one peripherals will be active at a time. 
+* check data sheet to know about peripherals and channel mapping
 ```
                                 --------------------AHB  BUS-------------------
                                                   |
@@ -172,8 +173,12 @@ SYSCLK-----> AHB Prescaler-------------->HCLK----------->
        _____________________|   |                                                |
                                 ________________________________________________
 
-
 ```
+## data structure
+* struct - DMA_HandleTypeDef
+* HAL_StatusTypeDef HAL_DMA_Start(DMA_HandleTypeDef *hdma, uint32_t SrcAddress, uint32_t DstAddress, uint32_t DataLength)
+
+
 
 # ADC
 * ADC2 and ADC3 are not available on STM32F401xB/C and STM32F401xD/E
