@@ -130,6 +130,11 @@ SYSCLK-----> AHB Prescaler-------------->HCLK----------->
 6. clear expiry flag so that timer can run again
 
 # DMA
+* DMA works as master-
+1. has 2 master connected to AHB, one for memory and one for peripherals
+2. as well as slave(AHB connection used to program DMA by other master like CPU)
+* 2 way data transfer from peripheral<---->Memory
+* each channel is associated with fix number of peripherals but only one peripherals will be active at a time
 
 # ADC
 * ADC2 and ADC3 are not available on STM32F401xB/C and STM32F401xD/E
