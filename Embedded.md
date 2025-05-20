@@ -178,6 +178,13 @@ SYSCLK-----> AHB Prescaler-------------->HCLK----------->
 * struct - DMA_HandleTypeDef
 * HAL_StatusTypeDef HAL_DMA_Start(DMA_HandleTypeDef *hdma, uint32_t SrcAddress, uint32_t DstAddress, uint32_t DataLength)
 
+## Data transfer
+### Data transfer in polling mode-
+* (a)setup memory and peripheral address + (b)specify amount of data to be transfer + (c)arm DMA + (d)enable DMA mode on peripherals
+* HAL_DMA_Start API will handle above 3 points but user need to enable DMA mode in peripherals
+
+### Data transfer in interrupt mode-
+
 
 
 # ADC
