@@ -96,6 +96,11 @@ PB4        GPIO  LCD_RS
 PB5        GPIO  LCD_RW
 PB8        GPIO  LCD_EN
 ```
+
+# Clock
+*  The low-speed oscillator(mostly LSE) is used to drive the Real Time Clock (RTC) and the Independent Watchdog (IWDT) peripheral
+* clocks uses Phase-Locked Loops (PLL for increase) and prescalers(for decrease) to increase/decrease the source frequency as per need
+
 # Timer
 * known as Timer when internal clock is used
 * known as counter when external clock is used
