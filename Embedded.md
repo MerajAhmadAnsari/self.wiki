@@ -1,3 +1,9 @@
+# CubeMx
+## Pinout view indication
+* Green:A pin is selected for use with a specific peripheral and the peripheral is enabled.
+* Yellow: A pin is available for a peripheral, but the peripheral itself is not enabled, meaning it's not currently active.
+* Red: The pin is not available for the selected peripheral function due to conflicts or limitations. It cannot be configured in that way.
+
 # STM32F401RBTx 
 
 ## Pull Up Register
@@ -97,9 +103,16 @@ PB5        GPIO  LCD_RW
 PB8        GPIO  LCD_EN
 ```
 
-# Clock
-*  The low-speed oscillator(mostly LSE) is used to drive the Real Time Clock (RTC) and the Independent Watchdog (IWDT) peripheral
+# Clock tree and RCC
+* The low-speed oscillator(mostly LSE) is used to drive the Real Time Clock (RTC) and the Independent Watchdog (IWDT) peripheral
 * clocks uses Phase-Locked Loops (PLL for increase) and prescalers(for decrease) to increase/decrease the source frequency as per need
+* Not necessarily but mostly on stm32 boards,  MCO pin of stlink is used as external clock source
+* RCC peripheral is responsible for mcu clock configuration
+# HAL_RCC
+* HAL_RCC module provide API and configure them by using -
+> RCC_OscInitTypeDef/HAL_RCC_OscConfig() - configure oscillator source from the clock LSE/LSI/HSE/HSI
+> RCC_ClkInitTypeDef/HAL_RCC_ClockConfig() - configure clock source for System Clock Switch(SWCLK), AHB and APB
+* HAL_RCC_GetSysClockFreq() used to get SYSCLK frequency but return frequency based on selected oscilator
 
 # Timer
 * known as Timer when internal clock is used
