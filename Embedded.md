@@ -112,7 +112,7 @@ PB8        GPIO  LCD_EN
 * HAL_RCC module provide API and configure them by using -
 > RCC_OscInitTypeDef/HAL_RCC_OscConfig() - configure oscillator source from the clock LSE/LSI/HSE/HSI
 > RCC_ClkInitTypeDef/HAL_RCC_ClockConfig() - configure clock source for System Clock Switch(SWCLK), AHB and APB
-* HAL_RCC_GetSysClockFreq() used to get SYSCLK frequency but return frequency based on selected oscilator
+* HAL_RCC_GetSysClockFreq() used to get SYSCLK frequency but return frequency based on selected oscillator and may be wrong if external oscillator is being used
 
 # Timer
 * known as Timer when internal clock is used
