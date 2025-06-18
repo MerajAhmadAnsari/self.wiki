@@ -104,15 +104,49 @@ PB8        GPIO  LCD_EN
 ```
 
 # Clock tree and RCC
+* RCC manages the different kind of reset, and generates all clocks for the bus and peripherals.
 * The low-speed oscillator(mostly LSE) is used to drive the Real Time Clock (RTC) and the Independent Watchdog (IWDT) peripheral
 * clocks uses Phase-Locked Loops (PLL for increase) and prescalers(for decrease) to increase/decrease the source frequency as per need
 * Not necessarily but mostly on stm32 boards,  MCO pin of stlink is used as external clock source
 * RCC peripheral is responsible for mcu clock configuration
-# HAL_RCC
+
+## HAL_RCC
 * HAL_RCC module provide API and configure them by using -
 > RCC_OscInitTypeDef/HAL_RCC_OscConfig() - configure oscillator source from the clock LSE/LSI/HSE/HSI
 > RCC_ClkInitTypeDef/HAL_RCC_ClockConfig() - configure clock source for System Clock Switch(SWCLK), AHB and APB
 * HAL_RCC_GetSysClockFreq() used to get SYSCLK frequency but return frequency based on selected oscillator and may be wrong if external oscillator is being used
+* SystemCoreClock CMSIS global variable is also used to get core clock frequency.
+* SYSCLK is the output of the clock multiplexer, which is clocked by clock sources such as HSI, HSE or PLLCLK. HCLK is then derived from SYSCLK, but by a prescaler of 1:1...1:512.
+
+## Reset
+### System reset
+* sets all registers to their reset values except the reset flags in RCC_CSR, and the registers in the backup domain
+### Power Reset 
+* happens when - BOR + exiting Standby mode +exiting Shutdown mode
+* no backup domain register reset
+### Backup domain reset
+* a VDD or VBAT power fresh turn on
+* a software reset, triggered by setting BDRST bit RCC_BDCR
+
+## Clock Security System (CSS)
+* use to detect external HSE malfunction and noticed through the cortex-M NMI exception(no one can disable it)
+* enable CSS by calling
+```
+ HAL_RCC_EnableCSS();
+
+ and providing NMI  exception handler 
+
+ void NMI_Handler(void) {
+           HAL_RCC_NMI_IRQHandler();
+ }
+```
+* handle HSE failure in callback 
+```
+void HAL_RCC_CSSCallback(void) {
+//HSE failed, now take proper actions
+}
+```
+* when HSE malfunctioned------> MCU-----> select HSI automatically
 
 # Timer
 * known as Timer when internal clock is used
