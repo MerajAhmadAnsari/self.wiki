@@ -111,12 +111,19 @@ PB8        GPIO  LCD_EN
 * RCC peripheral is responsible for mcu clock configuration
 
 ## HAL_RCC
-* HAL_RCC module provide API and configure them by using -
+* HAL_RCC module provide API and configure them by using(CubeMx generates "void SystemClock_Config(void){.....}") -
 > RCC_OscInitTypeDef/HAL_RCC_OscConfig() - configure oscillator source from the clock LSE/LSI/HSE/HSI
 > RCC_ClkInitTypeDef/HAL_RCC_ClockConfig() - configure clock source for System Clock Switch(SWCLK), AHB and APB
 * HAL_RCC_GetSysClockFreq() used to get SYSCLK frequency but return frequency based on selected oscillator and may be wrong if external oscillator is being used
 * SystemCoreClock CMSIS global variable is also used to get core clock frequency.
 * SYSCLK is the output of the clock multiplexer, which is clocked by clock sources such as HSI, HSE or PLLCLK. HCLK is then derived from SYSCLK, but by a prescaler of 1:1...1:512.
+* to configure SYSTIK, RCC configure following-
+```
+HAL_SYSTICK_Config(HAL_RCC_GetHCLKFreq()/1000);
+HAL_SYSTICK_CLKSourceConfig(SYSTICK_CLKSOURCE_HCLK);
+/* SysTick_IRQn interrupt configuration */
+HAL_NVIC_SetPriority(SysTick_IRQn, 0, 0);
+```
 
 ## Reset
 ### System reset
