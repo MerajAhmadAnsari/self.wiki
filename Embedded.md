@@ -158,6 +158,23 @@ void HAL_RCC_CSSCallback(void) {
 # Timer
 * known as Timer when internal clock is used
 * known as counter when external clock is used
+* can be driven by another "master" timer
+* counting speed can be reduced by pre-scaler
+* maximum clock speed depends on the bus it is connected
+
+## Timer can be used as 
+1. time base generator
+2. Input Capture Mode(ICM) to capture freq of external event
+3. Output Compare Mode(OCM) to control an output waveform or to indicate when then period of time has elapsed
+4. One Pulse Mode (OPM)
+5. To generate PWM
+
+## Timer categories
+1. Basic timer - 16 bit time base generator. do not have i/o pins and can be used as "master" timer for others. not available in all stm32 portfolio
+2. General purpose timer - 16/32 bit timers used in ICM, OCM, OPM etc. Can work as basic timer
+3. Advanced timer - like general purpose timer + some advance motor control and digital poer conversions application
+4. High resolution timer(HRTIM) - high accuracy timer
+5. Low power timer(LPTIM) - able to run in low power mode(except standby mode) and used as pulse counter. Can wake-up the system from low power modes.
 
 ## Important registers
 1. TIMx_CNT - 32/16 bit. current counter value. Counter is up by default but can be configured on down mode also
@@ -178,7 +195,7 @@ SYSCLK-----> AHB Prescaler-------------->HCLK----------->
 ```
 ## Steps to config Timer
 ### HAL API-
-* TBD
+* Simple timer is referenced by **TIM_HandleTypeDef** and **TIM_Base_InitTypeDef**
 
 ### LL API-
 1. enable clock access to timer peripheral
