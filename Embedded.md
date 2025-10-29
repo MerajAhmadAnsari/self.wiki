@@ -164,8 +164,8 @@ void HAL_RCC_CSSCallback(void) {
 
 ## Timer can be used as 
 1. time base generator
-2. Input Capture Mode(ICM) to capture freq of external event
-3. Output Compare Mode(OCM) to control an output waveform or to indicate when then period of time has elapsed
+2. Input Capture Mode(ICM) to capture freq of external event(connect external component output to timer input pin and when specfic event is received by timer input pin then timer will note the current timer value)
+3. Output Compare Mode(OCM) to control an output waveform or to indicate when then period of time has elapsed(set the count in timer and start the timer. When the timer value is reached to that saved value then do something)
 4. One Pulse Mode (OPM)
 5. To generate PWM
 
@@ -175,6 +175,11 @@ void HAL_RCC_CSSCallback(void) {
 3. Advanced timer - like general purpose timer + some advance motor control and digital poer conversions application
 4. High resolution timer(HRTIM) - high accuracy timer
 5. Low power timer(LPTIM) - able to run in low power mode(except standby mode) and used as pulse counter. Can wake-up the system from low power modes.
+
+## Timer Channels
+1. Independent timer sub unit inside a timer. each channel share the same timer base but can work independenlty
+2. A timer can have multiple channels => 1 timer can be used to control multiple timer operations independently
+3. Each channel will have its own CCR, mode configuration and outpin pin
 
 ## Important registers
 1. TIMx_CNT - 32/16 bit. current counter value. Counter is up by default but can be configured on down mode also
