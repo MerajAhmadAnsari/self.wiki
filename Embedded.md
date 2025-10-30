@@ -161,6 +161,7 @@ void HAL_RCC_CSSCallback(void) {
 * can be driven by another "master" timer
 * counting speed can be reduced by pre-scaler
 * maximum clock speed depends on the bus it is connected
+* Prescaler - divide the timer clock by range 1-65535(max 16 bit)
 
 ## Timer can be used as 
 1. time base generator
@@ -177,9 +178,9 @@ void HAL_RCC_CSSCallback(void) {
 5. Low power timer(LPTIM) - able to run in low power mode(except standby mode) and used as pulse counter. Can wake-up the system from low power modes.
 
 ## Timer Channels
-1. Independent timer sub unit inside a timer. each channel share the same timer base but can work independenlty
+1. Independent timer sub unit inside a timer. each channel share the same timer base but can work independently
 2. A timer can have multiple channels => 1 timer can be used to control multiple timer operations independently
-3. Each channel will have its own CCR, mode configuration and outpin pin
+3. Each channel will have its own CCR, mode configuration and output pin
 
 ## Important registers
 1. TIMx_CNT - 32/16 bit. current counter value. Counter is up by default but can be configured on down mode also
@@ -196,7 +197,8 @@ SYSCLK-----> AHB Prescaler-------------->HCLK----------->
 ```
 ## Update event(counter expiry) time
 ```
-   update event or when counter flag will be raised = (Timer or APBX clk)/[(Prescaler or TIM_PSC +1)* (Period or TIM_ARR + 1)]
+For base timer -  update event or when counter flag will be raised = (Timer or APBX clk)/[(Prescaler or TIM_PSC +1)* (Period or TIM_ARR + 1)]
+For Advanced timer -  update event or when counter flag will be raised = (Timer or APBX clk)/[(Prescaler or TIM_PSC +1)* (Period or TIM_ARR + 1)* (Repetition counter + 1)]
 ```
 ## Steps to config Timer
 ### HAL API-
@@ -317,7 +319,7 @@ SYSCLK-----> AHB Prescaler-------------->HCLK----------->
 
 ### Algo
 
-1. Enable RCC for usat
+1. Enable RCC for usart
 2. Enable °alternate function" gpio pins responsible for usart
 3. Enable alternate function in gpio alternate function register
 4. Set usart BRR by calculating mantissa and fraction-
