@@ -155,6 +155,17 @@ void HAL_RCC_CSSCallback(void) {
 ```
 * when HSE malfunctioned------> MCU-----> select HSI automatically
 
+# Interrupt Handling
+* Although vector table contains address of handler routines. By convention vector table start at 0x0000 0000 in all cortex-M MCU. Usually vector table is placed at internal flash which is started at address 0x0800 0000 and aliased to address 0x0000 0000 at the boot time.
+* Developer can choose any name of ISR(need to change in internally generated startup file too)
+*  At the time of boot up, Reset, NMI and Hardfault are enabled by default. Rest are disabled and need to enable based on the use case
+## HAL
+```
+void HAL_NVIC_EnableIRQ(IRQn_Type IRQn); //IRQn is defined in stm32<board identifier>xx.h(e.g - stm32u575xx.h)
+```
+## LL
+
+
 # Timer
 * known as Timer when internal clock is used
 * known as counter when external clock is used
