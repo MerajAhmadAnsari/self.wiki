@@ -160,11 +160,36 @@ void HAL_RCC_CSSCallback(void) {
 * Developer can choose any name of ISR(need to change in internally generated startup file too)
 *  At the time of boot up, Reset, NMI and Hardfault are enabled by default. Rest are disabled and need to enable based on the use case
 ## HAL
+* Following are the steps to enable and handle Interrupt coming on EXTI line-
+1. Enable the GPIO -
+```
+  /*Configure GPIO pin : USER_BUTTON_Pin */
+  GPIO_InitStruct.Pin = USER_BUTTON_Pin;
+  GPIO_InitStruct.Mode = GPIO_MODE_IT_RISING|GPIO_MODE_IT_FALLING;
+  GPIO_InitStruct.Pull = GPIO_NOPULL;
+  HAL_GPIO_Init(USER_BUTTON_GPIO_Port, &GPIO_InitStruct);
+```
+2. To enable the NVIC
 ```
 void HAL_NVIC_EnableIRQ(IRQn_Type IRQn); //IRQn is defined in stm32<board identifier>xx.h(e.g - stm32u575xx.h)
 ```
-## LL
 
+3. To handle the EXTI callback and clear the EXTI line-
+```
+void EXTI<IRQn>_IRQHandler(void)
+{
+   //handle use case
+   // check reference manual but better way is to call 
+   // HAL_GPIO_EXTI_IRQHandler(<GPIO_PIN_NUMBER>);
+   // and  HAL will clear the EXTI line and call user side callback
+   // based on the rising or falling edge
+   //void HAL_GPIO_EXTI_Rising_Callback(uint16_t GPIO_PIN_NUMBER) or 
+   //void HAL_GPIO_EXTI_Falling_Callback(uint16_t GPIO_PIN_NUMBER) 
+}
+```
+
+## LL
+* [TBD]
 
 # Timer
 * known as Timer when internal clock is used
