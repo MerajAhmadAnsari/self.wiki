@@ -400,7 +400,7 @@ HAL_NVIC_SetPriority(USART2_IRQn, 0, 0);
 HAL_NVIC_EnableIRQ(USART2_IRQn);
 ```
 * Call HAL_UART_IRQHandler() inside the USARTx_IRQHandler() to manage interrupt activities automatically(HAL way!!).  
-* Use HAL_UART_Transmit_IT() to exchange data in interrupt way and good way is to write code like this to make sure that transmission is successfull before sending another data-
+* Use HAL_UART_Transmit_IT() to exchange data in interrupt way and good way is to write code like this to make sure that transmission is successful before sending another data-
 ```
 while(large buffer) {
   buffer_portion = pick a portion from large buffer
