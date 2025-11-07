@@ -387,6 +387,25 @@ Set usart CR1
 8. Receive data
 
 ## HAL based customization
+* Configuration data structure is(It will be vary based on the mcu)-
+```
+typedef struct {
+       USART_TypeDef *Instance;                  /* UART registers base address */
+       UART_InitTypeDef Init;                    /* UART communication parameters */
+       UART_AdvFeatureInitTypeDef AdvancedInit;  /* UART Advanced Features initialization parameters */
+       uint8_t *pTxBuffPtr;                      /* Pointer to UART Tx transfer Buffer */
+       uint16_t TxXferSize;                      /* UART Tx Transfer size */
+       uint16_t TxXferCount;                     /* UART Tx Transfer Counter */
+       uint8_t *pRxBuffPtr;                      /* Pointer to UART Rx transfer Buffer */
+       uint16_t RxXferSize;                      /* UART Rx Transfer size */
+       uint16_t RxXferCount;                     /* UART Rx Transfer Counter */
+       DMA_HandleTypeDef *hdmatx;                /* UART Tx DMA Handle parameters */
+       DMA_HandleTypeDef *hdmarx;                /* UART Rx DMA Handle parameters */
+       HAL_LockTypeDef Lock;                     /* Locking object */
+       __IO HAL_UART_StateTypeDef State;         /* UART communication state */
+       __IO HAL_UART_ErrorTypeDef ErrorCode;     /* UART Error code */
+} UART_HandleTypeDef;
+```
 * HAL_UART_Init() internally called ----> HAL_UART_MspInit() to configure corresponding GPIO and de-initialization is manged by HAL_UART_DeInit()----> HAL_UART_MspDeInit(). This is HAL convention and best practice and can be ignored by developers.
 * Some STM32 MCU need clock source configuration also.
 
