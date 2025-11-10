@@ -432,6 +432,14 @@ while(large buffer) {
 * HAL_UART_Receive_IT()  is used to receive data in interrupt mode. HAL_UART_RxCpltCallback() called by HAL to notify data is received
 * HAL_UART_ErrorCallback() is used by HAL specifically HAL_UART_IRQHandler() to report error
 ```
+void HAL_UART_ErrorCallback(UART_HandleTypeDef *huart) {
+     if(huart->ErrorCode == HAL_UART_ERROR_ORE) {
+          HAL_UART_Receive_IT(huart, readBuf, 1);
+      }
+}
+
+Error codes are defined below-
+
 HAL_UART_ERROR_NONE       No error occurred
 HAL_UART_ERROR_PE         Parity check error
 HAL_UART_ERROR_NE         Noise error
