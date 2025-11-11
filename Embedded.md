@@ -144,7 +144,7 @@ HAL_NVIC_SetPriority(SysTick_IRQn, 0, 0);
  and providing NMI  exception handler 
 
  void NMI_Handler(void) {
-           HAL_RCC_NMI_IRQHandler();
+   HAL_RCC_NMI_IRQHandler();
  }
 ```
 * handle HSE failure in callback 
