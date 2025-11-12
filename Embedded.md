@@ -48,13 +48,24 @@ Register configuration Sequence
 * void Systick_Handler(void) is Interrupt handler
 
 ### HAL
-* To configure SYSTIK, configure following(keep in mind that systik is exception and there is no need to enable it with NVIC_EnableIRQ(...) API-
+* To configure Systick, configure following(keep in mind that systick is exception and there is no need to enable it with NVIC_EnableIRQ(...) API-
 ```
 HAL_SYSTICK_Config(HAL_RCC_GetHCLKFreq()/1000);
 HAL_SYSTICK_CLKSourceConfig(SYSTICK_CLKSOURCE_HCLK);
 /* SysTick_IRQn exceptionconfiguration */
 HAL_NVIC_SetPriority(SysTick_IRQn, 0, 0);
 ```
+* When the systick timer is expired then following exception handler is called by MCU-
+```
+void SysTick_Handler(void) {
+HAL_IncTick();                            ------> Enable global systick counter
+HAL_SYSTICK_IRQHandler();                 -------> HAL way!! It will automatically call HAL_SYSTICK_Callback()
+}
+```
+* Systick is mandatory for RTOS and other HAL modules(usually 1 millisecond) so avoid putting code which will take too much time to execute(otherwise other modules will not work properly)
+* HAL_Delay() is also systick dependent
+* To suspend the system time base generation use HAL_SuspendTick() and to resume use HAL_ResumeTick()
+* It is better to use LPTIM as a system time generator other than Systick
 
 # 16x2 LCD(Hitachi HD4478 controller)
 ## Pins description
