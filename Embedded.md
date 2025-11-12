@@ -38,7 +38,7 @@ for 1ms(0.001sec) delay,
 N =  0.001x16000000 = 16000
 ```
 ## Helper API to config SYSTICK
-* Low level API
+### Low level API
 ```
 Register configuration Sequence
  Program reload value--> Clear current counter---> Status register
@@ -46,6 +46,15 @@ Register configuration Sequence
 * SysTick_Config(N) eg  SysTick_Config(16000) will generate 1 msec delay
 * LL_InitTick()
 * void Systick_Handler(void) is Interrupt handler
+
+### HAL
+* To configure SYSTIK, configure following(keep in mind that systik is exception and there is no need to enable it with NVIC_EnableIRQ(...) API-
+```
+HAL_SYSTICK_Config(HAL_RCC_GetHCLKFreq()/1000);
+HAL_SYSTICK_CLKSourceConfig(SYSTICK_CLKSOURCE_HCLK);
+/* SysTick_IRQn exceptionconfiguration */
+HAL_NVIC_SetPriority(SysTick_IRQn, 0, 0);
+```
 
 # 16x2 LCD(Hitachi HD4478 controller)
 ## Pins description
@@ -117,13 +126,7 @@ PB8        GPIO  LCD_EN
 * HAL_RCC_GetSysClockFreq() used to get SYSCLK frequency but return frequency based on selected oscillator and may be wrong if external oscillator is being used
 * SystemCoreClock CMSIS global variable is also used to get core clock frequency.
 * SYSCLK is the output of the clock multiplexer, which is clocked by clock sources such as HSI, HSE or PLLCLK. HCLK is then derived from SYSCLK, but by a prescaler of 1:1...1:512.
-* to configure SYSTIK, RCC configure following-
-```
-HAL_SYSTICK_Config(HAL_RCC_GetHCLKFreq()/1000);
-HAL_SYSTICK_CLKSourceConfig(SYSTICK_CLKSOURCE_HCLK);
-/* SysTick_IRQn interrupt configuration */
-HAL_NVIC_SetPriority(SysTick_IRQn, 0, 0);
-```
+
 
 ## Reset
 ### System reset
