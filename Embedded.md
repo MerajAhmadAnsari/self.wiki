@@ -507,6 +507,7 @@ SCL        |   Stop    |
 3. [ADDRESS FRAME] then controller will send receiving issue Read(1) or Write(0) command 
 4. [ACK/NACK FRAMES] After this receiving slave will take control and 
 >  send  ACK by pulling SDA line to LOW. 
+* 
 
 > If no slave is responding then SDA line will be HIGH(1) and exchange will be halted. This is NACK case. 
 5. [DATA FRAMES] Clock pulses will be continuously by controller and either controller or slave will send data based on R/W bit
