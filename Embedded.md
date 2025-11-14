@@ -4,12 +4,9 @@
 * Yellow: A pin is available for a peripheral, but the peripheral itself is not enabled, meaning it's not currently active.
 * Red: The pin is not available for the selected peripheral function due to conflicts or limitations. It cannot be configured in that way.
 
-# STM32F401RBTx 
-
-## Pull Up Register
+# Pull Up/down Register
+* Use these registers to ensure that pin is not in floating mode 
 * Pull-up resistors are resistors which are used to ensure that a wire is pulled to a high logical level in the absence of an input signal.
-
-## Pull Down Register
 * Pull-down resistors work in the same manner as pull-up resistors, except that they pull the pin to a logical low value.
 
 # Systik
