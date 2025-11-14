@@ -9,6 +9,10 @@
 * Pull-up resistors are resistors which are used to ensure that a wire is pulled to a high logical level in the absence of an input signal.
 * Pull-down resistors work in the same manner as pull-up resistors, except that they pull the pin to a logical low value.
 
+# Open drain
+* Pin can be pulled down to LOW and not high. 
+* If pin is not low then it main be floating high. To make it high use pull up register
+
 # Systik
 * Arm processor core peripherals so no Clock configuration is needed. Always SYSCLK is used
 * 24 bit(2^24 = 16777218. from 0x000000 to 0xFFFFFF) down timer used mostly by RTOS
@@ -460,18 +464,18 @@ HAL_UART_ERROR_DMA        DMA Transfer error
 ```
 
 # I2C
-* Two lines are needed for communication. One for clock and one for data(half duplex)-
+* Two lines are needed for communication. One for clock and one for data(half duplex and in open drain)-
 1. SDA - Serial data line 
 2. SCL - Serial clock line
 * invented by Philips
 * Master, slave concept. Master should know the address to communicate with slave
 * Address may be 7 bit or 10 bit
-* SDA and SCL should be connected to "pull" operation. without it no communication will happen between master and slave
+* SDA and SCL should be  pulled up by using registers(usually 4.7KΩ but register value must be calculated). without it no communication will happen between master and slave. In STM32 MCU , usually developer use internal pull up register(have usually 20KΩ value) and then can sometime take more time to reach at HIGH state so suggested way is to use external registers.
 * Master only generate the clock. On some MCU there are no dedicated master slave but roles can be dynamically change and on some MCU some peripherals will always be slave(like sensors)
 * multi master setup is possible. if 2 master communicate with same slave then data inconsistency problem may occur(because bus is common). If two controllers wish to take ownership of the bus at one time, whichever device pulls SDA low first wins the race and gains control of the bus. 
 * Master always generate start and stop condition towards slaves and they can only generate start/stop signal when line is free.
 * On startup, every slave is in alert mode. Its programmer responsibility to connect with specific slave. With one master slave connectivity will be 1 by one.
-* Data must be stable when SCL is high and transition can only happen when SCL is low.
+* Data (8 bit frame)must be stable when SCL is high and transition can only happen when SCL is low.
 
 ## communication
 * In UART, start is always 1 bit low and stop is 1 bit high(with or without parity)
@@ -507,6 +511,16 @@ SCL        |   Stop    |
 > If no slave is responding then SDA line will be HIGH(1) and exchange will be halted. This is NACK case. 
 5. [DATA FRAMES] Clock pulses will be continuously by controller and either controller or slave will send data based on R/W bit
 6. [STOP CONDITION] Controller will send stop condition(SCL high and SDA low to high)
+
+## Frames
+*Basic  I2C message structure
+```
+ _____________________________________________________________________
+|       |               |        |        |         |       |         |
+| Start | Slave address |  R/W   |  ACK   |   Data  |   Ack |    Stop |
+|_______|_______________|________|________|_________|_______|_________|
+
+```
 
 ### Data Validation
 * TBD
