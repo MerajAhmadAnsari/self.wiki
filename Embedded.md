@@ -507,11 +507,15 @@ SCL        |   Stop    |
 3. [ADDRESS FRAME] then controller will send receiving issue Read(1) or Write(0) command 
 4. [ACK/NACK FRAMES] After this receiving slave will take control and 
 >  send  ACK by pulling SDA line to LOW. 
-* 
-
+> for ACK/NACK, master release the the sda and because of pull up register sda line will go to high but then slave can pull it down because of open-drain configuration
+> ACK will be sent after every byte of data transfer
 > If no slave is responding then SDA line will be HIGH(1) and exchange will be halted. This is NACK case. 
 5. [DATA FRAMES] Clock pulses will be continuously by controller and either controller or slave will send data based on R/W bit
 6. [STOP CONDITION] Controller will send stop condition(SCL high and SDA low to high)
+
+# Clock Stretching
+* Slave device will pull scl line low to halt the data transmission(because they are processing data etc and they need more time to send data)
+* This is optional feature  and may not be available with every slave device
 
 ## Frames
 *Basic  I2C message structure
