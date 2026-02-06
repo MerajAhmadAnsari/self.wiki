@@ -247,6 +247,27 @@ void HAL_RCC_CSSCallback(void) {
 * when HSE malfunctioned------> MCU-----> select HSI automatically
 
 # RTC
+* default config sequence
+'''
+enable backup access
+choose clock probably LSE
+wait for clock ready
+enable rtc  pheripheral clock
+
+disable write protection
+ enter rtc init mode
+ wait for init done
+ configure asynch and sync prescalor based on the board
+
+ set time
+ set date
+ set weekday
+ disable init mode
+enable write protection
+
+
+
+'''
 
 
 # Interrupt Handling
