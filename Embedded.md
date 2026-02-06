@@ -102,7 +102,8 @@ e.g - HAL_Systick(SystemCoreClock/10000) -> 100 msec tick if system clock is 10M
 
 # LCD
 ## 128x32 LCD((Hitachi UC1701 controller))
-* How toupdate data-
+* How to update data-
+1.  compute global constants-
 ```
 define lcd width and height
 define lcd pages_row
@@ -114,8 +115,21 @@ define font_width
 define font_height
 define space 1
 compute char_advance =  font_width + space
+define font char array  - sample 'A' {0x7E, 0x11, 0x11, 0x7E}
 
-init_seq()
+define cursor structure with page and col
+```
+2, define API
+```
+I2C_SEND_CMD - HAL_I2C_Master_Transmit(<pI2cHandle>, cmd_addr, <pCmd>, 1, HAL_MAX_DELAY)
+I2C_SEND_DATA - HAL_I2C_Master_Transmit(<pI2cHandle>, data_addr , <pData>, 1, HAL_MAX_DELAY)
+SET_CURSOR(PAGE, COL) -  cursor.page = page, I2C_SEND_CMD(OxB0 | page), cursor.col = col, I2C_SEND_CMD(Ox10 | (col>>4)) and  I2C_SEND_CMD(Ox10 | (col * 0x0F))
+CLEAR_SCREEN - for all pages and column - set cursor and write 0x00 data 
+CLEAR_LINE - create API
+CLEAR_CHAR - create API. for text glyph pick the font array value and for all array elemnts,  send them as data
+```
+
+init_seq() - sen dcommand -
 	-system reset 0xE2
 	 adc normal 0xA0
 	 com output scan 0xC8
@@ -232,6 +246,9 @@ void HAL_RCC_CSSCallback(void) {
 ```
 * when HSE malfunctioned------> MCU-----> select HSI automatically
 
+# RTC
+
+
 # Interrupt Handling
 * Although vector table contains address of handler routines. By convention vector table start at 0x0000 0000 in all cortex-M MCU. Usually vector table is placed at internal flash which is started at address 0x0800 0000 and aliased to address 0x0000 0000 at the boot time.
 * Developer can choose any name of ISR(need to change in internally generated startup file too)
@@ -251,7 +268,8 @@ void HAL_RCC_CSSCallback(void) {
 void HAL_NVIC_EnableIRQ(IRQn_Type IRQn); //IRQn is defined in stm32<board identifier>xx.h(e.g - stm32u575xx.h)
 ```
 
-3. To handle the EXTI callback and clear the EXTI line-
+3. Enable the corresponding EXTI line
+4. To handle the EXTI callback and clear the EXTI line-
 ```
 void EXTI<IRQn>_IRQHandler(void)
 {
