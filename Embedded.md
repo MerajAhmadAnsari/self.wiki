@@ -13,9 +13,16 @@
 * Pin can be pulled down to LOW and not high. 
 * If pin is not low then it main be floating high. To make it high use pull up register
 
-# Systik
+# difference between oscillator and crystal
+* external clocks(like LSE) is powered by external crystal but internal clock(like LSI) is powered by RC oscillator
+* External crystal is precise(very less deviation because of temperature, aging etc...) and costly but RC oscillator is not so much precise but cheap
+* putting external crystal inside silicon wafer is impossible so that is why OEM put RC oscillator 
+ 
+
+# Systick
 * Arm processor core peripherals so no Clock configuration is needed. Always SYSCLK is used
 * 24 bit(2^24 = 16777218. from 0x000000 to 0xFFFFFF) down timer used mostly by RTOS
+* No need to enable interrupt because systick is exception not interrupt(user can set the priority)
 
 ## Registers
 * STK_CTRL
@@ -33,36 +40,61 @@ if we want delay for 10 cycles then we will load 9 in register then total delay 
 
 ## load register value computation when you have delay
 ```
-Delay = N/SYSCLK
+Delay(in Hz) = NumOfTick/SYSCLK
+Delay(in seconds) = SYSCLK/NumOfTick
 
 for 1ms(0.001sec) delay,
-N =  0.001x16000000 = 16000
+N(NumOfTick) =  0.001x16000000 = 16000
 ```
 ## Helper API to config SYSTICK
+### CMSIS API
+* Use default CMSIS API - SysTick_Config(N)
+```
+ eg  SysTick_Config(16000) // 16Mhz mcu speed/16000 = 1000 hz =  1 msec delay
+```
+* Also set NVIC_SetPriority(SYSTick_IRQn, <priority>) to enable interrupt priority
+* Handle interrupt it in-
+```
+ void Systick_Handler(void) {
+    // do whatever you want to do
+    // like increment counter etc
+ }
+```
 ### Low level API
 ```
 Register configuration Sequence
  Program reload value--> Clear current counter---> Status register
 ```
-* SysTick_Config(N) eg  SysTick_Config(16000) will generate 1 msec delay
-* LL_InitTick()
-* void Systick_Handler(void) is Interrupt handler
+* LL_InitTick(<system core clock freq>, <N>) - only configure systick
+* LL_SYSTICK_EnableIT() - enable systick interrupt(also set the NVIC_SetPriority(...))
+* LL_mDelay(<delay time>) - used in pollin gmode to halt the system for some time
 
 ### HAL
-* To configure Systick, configure following(keep in mind that systick is exception and there is no need to enable it with NVIC_EnableIRQ(...) API-
-```
-HAL_SYSTICK_Config(HAL_RCC_GetHCLKFreq()/1000);
-HAL_SYSTICK_CLKSourceConfig(SYSTICK_CLKSOURCE_HCLK);
-/* SysTick_IRQn exceptionconfiguration */
-HAL_NVIC_SetPriority(SysTick_IRQn, 0, 0);
-```
+* In case of systick, HAL maintains "uwTick" counter(time)
+* By default HAL configure systick by calling HAL_InitTick(<tick priority>) for 1 ms from HAL_Init()To configure Systick and its interrupt priority 
+* HAL_Delay(Delay) - block the execution for "Delay" duration in polling mode. Depends on Systick global counter increment inside interrupt handler
+* HAL_GetTick() - get the global counter
+* HAL_IncTick() - increment the global counter
+* HAL_SuspendTick()/Hal_ResumeTick() - enable/disable interrupt
 * When the systick timer is expired then following exception handler is called by MCU-
 ```
 void SysTick_Handler(void) {
-HAL_IncTick();                            ------> Enable global systick counter
+HAL_IncTick();                            ------> Increment global systick counter "uwTick"
 HAL_SYSTICK_IRQHandler();                 -------> HAL way!! It will automatically call HAL_SYSTICK_Callback()
 }
 ```
+### HAL low level(cortex m level api)
+* HAL_SYSTICK_Config(<tick number>) 
+> set the systick "RELOAD" value(SysTick->LOAD) and
+> enable systick interrupt by setting "TICKINT" bit and
+> start the systick counter
+```
+e.g - HAL_Systick(SystemCoreClock/10000) -> 100 msec tick if system clock is 10Mhz
+```
+
+* HAL_SYSTICK_CLKSourceConfig(SYSTICK_CLKSOURCE_HCLK or SYSTICK_CLKSOURCE_HCLK_DIV8) - HCLK is chosen to ensure high precision clock source set
+* SysTick_IRQn exception configuration  - HAL_NVIC_SetPriority(SysTick_IRQn, 0, 0)
+
 * Systick is mandatory for RTOS and other HAL modules(usually 1 millisecond) so avoid putting code which will take too much time to execute(otherwise other modules will not work properly)
 * HAL_Delay() is also systick dependent
 * To suspend the system time base generation use HAL_SuspendTick() and to resume use HAL_ResumeTick()
