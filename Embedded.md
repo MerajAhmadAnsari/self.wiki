@@ -100,8 +100,38 @@ e.g - HAL_Systick(SystemCoreClock/10000) -> 100 msec tick if system clock is 10M
 * To suspend the system time base generation use HAL_SuspendTick() and to resume use HAL_ResumeTick()
 * It is better to use LPTIM as a system time generator other than Systick
 
-# 16x2 LCD(Hitachi HD4478 controller)
-## Pins description
+# LCD
+## 128x32 LCD((Hitachi UC1701 controller))
+* How toupdate data-
+```
+define lcd width and height
+define lcd pages_row
+compute pages = height/pages_row
+compute cmd_addr = (0x3E << 1)
+compute data_addr = (0x3F << 1)
+ 
+define font_width
+define font_height
+define space 1
+compute char_advance =  font_width + space
+
+init_seq()
+	-system reset 0xE2
+	 adc normal 0xA0
+	 com output scan 0xC8
+	 lcd bias 0xA2 (1/9 bias)
+	 power - booster/regulator on
+	 set booster ratio(0xF8) with value 0x00 in next command
+	 set contrast 0x81 with any value (like 0x17) in next command
+	 turn display on 0xAF
+	 
+	-clear screen
+	-set cursor to 0, 0
+
+write data and command by using I2C API
+```
+## 16x2 LCD(Hitachi HD4478 controller)
+### Pins description
 * Ground(0V)
 * Supply(4.7-5.3V)
 * Contrast adjustment
@@ -112,7 +142,7 @@ e.g - HAL_Systick(SystemCoreClock/10000) -> 100 msec tick if system clock is 10M
 * A - Backlight VCC(5V)
 * K - Backlight Ground(0V)
 
-## Command Register
+### Command Register
 * stores the command given to LCD like clear screen, move cursor etc.
 * Important command
 ```
@@ -137,14 +167,14 @@ Sr.No.    Hex Code            Command to LCD instruction Register
 18         38                  2 lines and 5×7 matrix
 ```
 
-## Data Register
+### Data Register
 * Stores the data(ASCII values) displayed on screen
 * Write data to data register where it is processed and then displayed on screen
 * CG-RAM  size  is  64  byte  providing  the  option  of  creating
 eight characters at a time. Each character is eight byte in size.
 * CG-RAM  address  starts  from  0x40(Hexadecimal)  or  64  in  decimal. Write custom characters staring from that address
 
-## RM board specific LCD interfacing
+### RM board specific LCD interfacing
 ```
 GPIO Pin  Pin function  Device
 PB0        GPIO  LCD_DATA_4
