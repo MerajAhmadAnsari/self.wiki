@@ -248,7 +248,7 @@ void HAL_RCC_CSSCallback(void) {
 
 # RTC
 * default config sequence
-'''
+```
 enable backup access
 choose clock probably LSE
 wait for clock ready
@@ -264,11 +264,7 @@ disable write protection
  set weekday
  disable init mode
 enable write protection
-
-
-
-'''
-
+```
 
 # Interrupt Handling
 * Although vector table contains address of handler routines. By convention vector table start at 0x0000 0000 in all cortex-M MCU. Usually vector table is placed at internal flash which is started at address 0x0800 0000 and aliased to address 0x0000 0000 at the boot time.
