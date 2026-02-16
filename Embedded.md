@@ -103,7 +103,7 @@ e.g - HAL_Systick(SystemCoreClock/10000) -> 100 msec tick if system clock is 10M
 # LCD
 ## 128x32 LCD((Hitachi UC1701 controller))
 * How to update data-
-1.  compute global constants-
+1. Compute global constants-
 ```
 define lcd width and height
 define lcd pages_row
@@ -119,7 +119,7 @@ define font char array  - sample 'A' {0x7E, 0x11, 0x11, 0x7E}
 
 define cursor structure with page and col
 ```
-2, define API
+2. define API
 ```
 I2C_SEND_CMD - HAL_I2C_Master_Transmit(<pI2cHandle>, cmd_addr, <pCmd>, 1, HAL_MAX_DELAY)
 I2C_SEND_DATA - HAL_I2C_Master_Transmit(<pI2cHandle>, data_addr , <pData>, 1, HAL_MAX_DELAY)
@@ -128,7 +128,8 @@ CLEAR_SCREEN - for all pages and column - set cursor and write 0x00 data
 CLEAR_LINE - create API
 CLEAR_CHAR - create API. for text glyph pick the font array value and for all array elemnts,  send them as data
 ```
-
+3. Init seq
+```
 init_seq() - sen dcommand -
 	-system reset 0xE2
 	 adc normal 0xA0
