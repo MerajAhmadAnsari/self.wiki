@@ -266,8 +266,8 @@ choose clock source probably LSE    | fill PeriphClkInitStruct                  
 enable rtc  clock                   | __HAL_RCC_RTC_ENABLE();                           | LL_RCC_EnableRTC();                                 |
 -----------------------------------------------------------------------------------------------------------------------------------------------
  disable write protection          |                    NA                              | LL_RTC_DisableWriteProtection(RTC);                 | 
- enter/wait  rtc init mode         |                    NA                              | LL_RTC_EnableInitMode(RTC);  
-                                   |                                                    | while (LL_RTC_IsActiveFlag_INIT(RTC) == 0);         |
+ enter/wait  rtc init mode         |                    NA                              | LL_RTC_EnableInitMode(RTC);                         |
+                                   |                                                    | & while (LL_RTC_IsActiveFlag_INIT(RTC) == 0);       |
  configure asynch and sync         |                                                    | LL_RTC_SetAsynchPrescaler(RTC, 127)                 |
  prescalor based on the board      |                                                    | LL_RTC_SetSynchPrescaler(RTC, 255);                 |
  set time format                   |                    NA                              | LL_RTC_SetHourFormat(RTC, LL_RTC_HOURFORMAT_24HOUR);|       
@@ -277,7 +277,7 @@ enable rtc  clock                   | __HAL_RCC_RTC_ENABLE();                   
 -----------------------------------------------------------------------------------------------------------------------------------------------
  disable write protection          |                    NA                              | LL_RTC_DisableWriteProtection(RTC);                 |
  enter/wait  rtc init mode         |                    NA                              | LL_RTC_EnableInitMode(RTC);                         |
-                                   |                                                    | while (LL_RTC_IsActiveFlag_INIT(RTC) == 0);         |
+                                   |                                                    | & while (LL_RTC_IsActiveFlag_INIT(RTC) == 0);       |
  set time                          |  fill RTC_TimeTypeDef & HAL_RTC_SetTime()          |LL_RTC_TIME_Config(RTC, LL_RTC_TIME_FORMAT_AM_OR_24, |
                                    |                                                    |                        LL_RTC_CONVERT_BIN2BCD(12),  |
                                    |                                                    |                        LL_RTC_CONVERT_BIN2BCD(0),   |
