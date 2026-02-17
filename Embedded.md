@@ -1,3 +1,5 @@
+
+***
 # CubeMx
 ## Pinout view indication
 * Green:A pin is selected for use with a specific peripheral and the peripheral is enabled.
@@ -250,23 +252,45 @@ void HAL_RCC_CSSCallback(void) {
 # RTC
 * default config sequence
 ```
-enable backup access
-choose clock probably LSE
-wait for clock ready
-enable rtc  pheripheral clock
+                                    |                HAL                                |              LL                                     |
+-----------------------------------------------------------------------------------------------------------------------------------------------
+enable rtc  pheripheral clock       | __HAL_RCC_PWR_CLK_ENABLE();                       |                                                     |
+enable backup access                | HAL_PWR_EnableBkUpAccess                          |   LL_PWR_EnableBkUpAccess();                        |
+-----------------------------------------------------------------------------------------------------------------------------------------------
+select osscialtor  probably LSE     | fill RCC_OscInitStruct                            | LL_RCC_LSE_Enable();                                |
+                                    |& HAL_RCC_OscConfig(&RCC_OscInitStruct)            | & while (LL_RCC_LSE_IsReady() != 1)                 |  -----------------------------------------------------------------------------------------------------------------------------------------------
+choose clock source probably LSE    | fill PeriphClkInitStruct                          | LL_RCC_SetRTCClockSource(LL_RCC_RTC_CLKSOURCE_LSE); |
+                                    | & HAL_RCCEx_PeriphCLKConfig(&PeriphClkInitStruct) |                                                     |
+-----------------------------------------------------------------------------------------------------------------------------------------------
+enable rtc  clock                   | __HAL_RCC_RTC_ENABLE();                           | LL_RCC_EnableRTC();                                 |
+-----------------------------------------------------------------------------------------------------------------------------------------------
+ disable write protection          |                    NA                              | LL_RTC_DisableWriteProtection(RTC);                 | 
+ enter/wait  rtc init mode         |                    NA                              | LL_RTC_EnableInitMode(RTC);  while (LL_RTC_IsActiveFlag_INIT(RTC) == 0);
+ configure asynch and sync         |                                                    | LL_RTC_SetAsynchPrescaler(RTC, 127)                 |
+ prescalor based on the board      |                                                    | LL_RTC_SetSynchPrescaler(RTC, 255);                 |
+ set time format                   |                    NA                              | LL_RTC_SetHourFormat(RTC, LL_RTC_HOURFORMAT_24HOUR);|       
+  initialize RTC                   | fill RTC_HandleTypeDef & HAL_RTC_Init(&hrtc)       |           NA                                        |
+  exit rtc init mode               |                    NA                              | LL_RTC_DisableInitMode(RTC);                        |
+  enable write protection          |                    NA                              | LL_RTC_EnableWriteProtection(RTC);                  |
+-----------------------------------------------------------------------------------------------------------------------------------------------
+ disable write protection          |                    NA                              | LL_RTC_DisableWriteProtection(RTC);
+ enter/wait  rtc init mode         |                    NA                              | LL_RTC_EnableInitMode(RTC);  while (LL_RTC_IsActiveFlag_INIT(RTC) == 0);
+ set time                          |  fill RTC_TimeTypeDef & HAL_RTC_SetTime()          |LL_RTC_TIME_Config(RTC, LL_RTC_TIME_FORMAT_AM_OR_24,
+                                   |                                                    |                        LL_RTC_CONVERT_BIN2BCD(12),
+                                   |                                                    |                        LL_RTC_CONVERT_BIN2BCD(0),
+                                   |                                                    |                        LL_RTC_CONVERT_BIN2BCD(0));
 
-disable write protection
- enter rtc init mode
- wait for init done
- configure asynch and sync prescalor based on the board
-
- set time
- set date
- set weekday
- disable init mode
-enable write protection
+ set date/weekday                  |  fill RTC_DateTypeDef & HAL_RTC_SetDate()          |LL_RTC_DATE_Config(RTC,
+                                   |                                                    |                   LL_RTC_CONVERT_BIN2BCD(1),   // Monday
+                                   |                                                    |                   LL_RTC_CONVERT_BIN2BCD(2),   // February
+                                   |                                                    |                   LL_RTC_CONVERT_BIN2BCD(9),   // Day
+                                   |                                                    |                   LL_RTC_CONVERT_BIN2BCD(26)); // Year
+ exit rtc  init mode               |                   NA                               | LL_RTC_DisableInitMode(RTC);    
+ enable write protection           |                   NA                               | LL_RTC_EnableWriteProtection(RTC);           
+-----------------------------------------------------------------------------------------------------------------------------------------------
 ```
 
+* It is critical to call HAL_RTC_GetTime()  after HAL_RTC_GetDate()
 # Interrupt Handling
 * Although vector table contains address of handler routines. By convention vector table start at 0x0000 0000 in all cortex-M MCU. Usually vector table is placed at internal flash which is started at address 0x0800 0000 and aliased to address 0x0000 0000 at the boot time.
 * Developer can choose any name of ISR(need to change in internally generated startup file too)
