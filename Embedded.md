@@ -254,7 +254,8 @@ void HAL_RCC_CSSCallback(void) {
 ```
                                     |                HAL                                |              LL                                     |
 -----------------------------------------------------------------------------------------------------------------------------------------------
-enable rtc  pheripheral clock       | __HAL_RCC_PWR_CLK_ENABLE();                       |                                                     |
+enable rtc  pheripheral clock       | __HAL_RCC_PWR_CLK_ENABLE();                       |LL_APB1_GRP1_EnableClock(LL_APB1_GRP1_PERIPH_PWR);   | 
+                                    |                                                   |& LL_APB1_GRP1_EnableClock(LL_APB1_GRP1_PERIPH_BKP); |                   
 enable backup access                | HAL_PWR_EnableBkUpAccess                          |   LL_PWR_EnableBkUpAccess();                        |
 -----------------------------------------------------------------------------------------------------------------------------------------------
 select osscialtor  probably LSE     | fill RCC_OscInitStruct                            | LL_RCC_LSE_Enable();                                |
