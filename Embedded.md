@@ -295,6 +295,7 @@ enable rtc  clock                   | __HAL_RCC_RTC_ENABLE();                   
 ```
 
 * It is critical to call HAL_RTC_GetTime()  after HAL_RTC_GetDate()
+
 # Interrupt Handling
 * Although vector table contains address of handler routines. By convention vector table start at 0x0000 0000 in all cortex-M MCU. Usually vector table is placed at internal flash which is started at address 0x0800 0000 and aliased to address 0x0000 0000 at the boot time.
 * Developer can choose any name of ISR(need to change in internally generated startup file too)
@@ -446,7 +447,6 @@ For Advanced timer -  update event or when counter flag will be raised = (Timer 
 ### Data transfer in interrupt mode-
 
 
-
 # ADC
 * ADC2 and ADC3 are not available on STM32F401xB/C and STM32F401xD/E
 * 12 bit ADC. It has 19 multiplexed channel allowing to measure Fromm 16 external sources, 3 are used in board(temp sensor, pot and VBat)
@@ -465,6 +465,29 @@ For Advanced timer -  update event or when counter flag will be raised = (Timer 
 5. ADC conversion on/off
 
 * If more than one ADC channels are selected then we need to configure channel data read sequence in ADC_SQR<x>
+
+## Calculation of minimum time to get accurate ADC reading
+* Minimum time to completely charge capicitor for computing ADC is defined by "RC Time constant"
+```
+R = 100 Kohm
+C = 5 pf
+minimum time to completly charge capicitor = 100 Kohm * 5 pf = 100,000 ohm * 0.000,000,000,005 f = 0.5 micro sec
+```
+
+* To get the time to accuratly do the 12 bit ADC conversion value use the formula = 9 * R<Sensor impedence> * C<Sampling capicitor>
+```
+R = 100 Kohm
+C = 5 pf
+time for conversion = 9*R*C = 0.5 micro sec * 9 = 4.5 micro second ~ 5 micro second(as safe value)
+```
+
+* ADC use cycle to convert signal not time so to calculate formula is, ADC conversion cycle count = 1 cycle count time * minimum 12 bit ADC conversion time
+```
+MCU speed = 80MHz
+so 1 cycle time = I/MCU speed = 1/80MHz = 1/80,000,000 = 12.5ns
+so 1 ns = 1/12.5 cycle
+so cycles needed for 5 micro sec<5000ns> = 5000/12.5 = 400 cycles ~= but ususally we put 640.5 cycle for better accuracy
+```
 
 # USART
 * Supports synchronous 1-way communication and half duplex single wire communication
