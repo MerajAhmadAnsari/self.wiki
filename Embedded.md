@@ -250,6 +250,20 @@ void HAL_RCC_CSSCallback(void) {
 * when HSE malfunctioned------> MCU-----> select HSI automatically
 
 # RTC
+* RTC timing calculation is decided by fck_apre and fck_spre-
+```
+fCK_APRE = fRTCCLK / (PREDIV_A  + 1)                            // PREDIV_A Range 0x00 to 0x7F(127)
+fCK_SPRE = fRTCCLK / ((PREDIV_A  + 1) * (PREDIV_S  + 1))        // PREDIV_S Range 0x00 to 0x7FFF(32767)
+```
+* for 1 Hz RTC use below formula
+```
+PREDIV_A = 0x7f(127)
+PREDIV_A = 0xff(255)
+LSE      = 32768
+
+fCK_SPRE = 32768/((127+1)*(255+1)) = 32768/32768 = 1 Hz(1 Sec)
+```
+
 * default config sequence
 ```
 category|                               |                HAL                                |              LL                                      |
