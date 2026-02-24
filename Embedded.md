@@ -15,6 +15,20 @@
 * Pin can be pulled down to LOW and not high. 
 * If pin is not low then it main be floating high. To make it high use pull up register
 
+# Vdd(Vd)
+* positive supply known as voltage at drain
+* usually logical high(1.8V, 3.3V, 5V)
+* poor vdd can create timing errors
+
+# Vss(Vs)
+* negative or ground supply known as voltage at source
+* usually logical low(GND 0V)
+* poor vss will create noise and data corruption
+
+# VBat
+* used to power peripherals on battery domain like RTC
+* if there is no battery then VBat pin is connected to Vdd
+
 # difference between oscillator and crystal
 * external clocks(like LSE) is powered by external crystal but internal clock(like LSI) is powered by RC oscillator
 * External crystal is precise(very less deviation because of temperature, aging etc...) and costly but RC oscillator is not so much precise but cheap
