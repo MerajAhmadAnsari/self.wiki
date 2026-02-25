@@ -324,15 +324,16 @@ category|                               |                HAL                    
 ## Very important point-
 * Before initializing or setting date/time in RTC, make sure to to follow below sequence(otherwise configuration will fail silently)-
 ```
- disable PWR bkp access
-     disable write protection
-            enter init mode
-                 // Do
-                 // your 
-                 // task
-            exit init mode
-     enaable write protection
- enable PWR bkp access
+** disable PWR bkp access**
+        **disable write protection**
+                    **enter init mode**
+                         **// Do**
+                         **// your **
+                         **// task**
+                    **exit init mode**
+        **enable write protection**
+ **wait for syncro**
+ **enable PWR bkp access**
 ```
 
 * It is critical to call HAL_RTC_GetDate() after HAL_RTC_GetTime()
