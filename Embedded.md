@@ -321,7 +321,11 @@ category|                               |                HAL                    
 --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 ```
 
-* It is critical to call HAL_RTC_GetTime()  after HAL_RTC_GetDate()
+* It is critical to call HAL_RTC_GetDate() after HAL_RTC_GetTime()
+```
+HAL_RTC_GetTime()  // might freeze register during midnight
+HAL_RTC_GetDate() // this call will unfreeze time registers
+```
 
 # Interrupt Handling
 * Although vector table contains address of handler routines. By convention vector table start at 0x0000 0000 in all cortex-M MCU. Usually vector table is placed at internal flash which is started at address 0x0800 0000 and aliased to address 0x0000 0000 at the boot time.
