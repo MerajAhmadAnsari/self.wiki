@@ -392,6 +392,23 @@ e.g. If PPM is +-20PPM then to calculate drift in a day, T= 86400 seconds
  So in short normal LSE crystal will anyways suffer some drift!!
 ```
 
+## how to calibrate by using API
+* API can accept pulses to correct the time and not PPM, so we need to change PPM error to pulses
+* for 32768 Hz crystal, total pulses in 32 second window will be 32 * 32768 =  1,048,576 pulses
+* In 1 pulse, API can correct 1/1,048,576 ~= 0.9536 PPM (this is also publised in stm32 reference document)
+* CALM - To reduce the RTC, LL API exposes CALM(calibration minus register). User can set the desired value of pulses to slow down the RTC inthis register. 
+* CALP - If clock is running slow then API can slow it down more by setting pulses in CALM so stm32 intriduce another register CALP(max range 0-511, 512  pulse ie 512 * 0.953 = 488.5 PPM, usually different mcu have range between -487.1 ppm to +488.5 ppm). API can first set the CALP to increase the RTC speed and then use CALM to reduce it as per need.
+
+```
+
+ use temperature and compute PPM Error
+                               +ve(clock too fast)--->RESET, CALM value = Target_PPM/0.9537
+ check whether PPM Error is
+                               -ve(clock too slow)--->SET,   CALM value = (488.5 - Target_PPM)/0.9537
+ 
+```
+
+
 ## Very important point-
 * Before initializing or setting date/time in RTC, make sure to to follow below sequence(otherwise configuration will fail silently)-
 ```
