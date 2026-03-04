@@ -340,6 +340,12 @@ e.g. at 40 degree celsius,
                            ~= -7.65 PPM
 ```
 
+* PPM Error will decide whether RTC is goin gslow or fast
+```
+         PPM Error is +ve ===> clock is fast 
+         PPM Error is -ve ===> clock is slow 
+```
+
 ## Time drift calculation for crystal
 * If PPM is less then drift will be less.
 * Usually normal quality LSE(32,768 Hz) have 20 PPM drift
