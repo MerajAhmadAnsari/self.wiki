@@ -326,6 +326,30 @@ category|                               |                HAL                    
 --------------------------------------------------------------------------------------------------------------------------------------------------------- |
 ```
 
+## Temperature and PPM error relationship
+* Theoritically, in best case at 25 degree celcius devivation will be 0 PPM
+* with temperature change PPM will also change and ppm error will b ecalculated as -
+```
+   PPM Error = k(T_current_temp - T_turnover_temp)**2
+   where T_turnover_temp is 25 degree celcius and k is stability coefficient usually is ~0.034ppm/C(always check crystal data sheet)
+```
+
+## Time drift calculation for crystal
+* If PPM is less then drift will be less.
+* Usually normal quality LSE(32,768 Hz) have 20 PPM drift
+* If you know ppm of crystal then by using below formula drift can be calculated-
+```
+ Drift(in time unit) = T( duration of time) * (PPM/1000000)
+
+e.g. If PPM is +-20PPM then to calculate drift in a day, T= 86400 seconds
+     Drift(in seconds in day) = 86400 * (20/1000000) = 86400 * 0.00002 ~= 1.728 second
+
+     so drift in month  will be 1.728 * 30 ~= 52.6 seconds
+
+ So in short normal LSE crystal will anyways suffer some drift!!
+```
+* Always check temperature and  frequency curve of crystal. For 32,768 Hz crystal, curve has peak at ~25 degree celcius and then curve goes for all temperature and this indicate that for any temperature frequency will go down and so is time. 
+
 ## Very important point-
 * Before initializing or setting date/time in RTC, make sure to to follow below sequence(otherwise configuration will fail silently)-
 ```
