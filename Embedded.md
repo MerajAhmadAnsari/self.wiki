@@ -34,6 +34,11 @@
 * External crystal is precise(very less deviation because of temperature, aging etc...) and costly but RC oscillator is not so much precise but cheap
 * putting external crystal inside silicon wafer is impossible so that is why OEM put RC oscillator 
  
+# IWDG
+* compute timeout
+```
+ timeout = ((prescaler) * (reload value + 1)) / LSI freq
+```
 
 # Systick
 * Arm processor core peripherals so no Clock configuration is needed. Always SYSCLK is used
