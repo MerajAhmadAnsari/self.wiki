@@ -490,9 +490,9 @@ void EXTI<IRQn>_IRQHandler(void)
 * Prescaler - divide the timer clock by range 1-65535(max 16 bit)
 
 ## Timer can be used as 
-1. time base generator
-2. Input Capture Mode(ICM) to capture freq of external event(connect external component output to timer input pin and when specfic event is received by timer input pin then timer will note the current timer value)
-3. Output Compare Mode(OCM) to control an output waveform or to indicate when then period of time has elapsed(set the count in timer and start the timer. When the timer value is reached to that saved value then do something)
+1. time base generator - Timer will run untill it reaches the value specified in ARR. very simple and it does not use any pin.
+2. Input Capture Mode(ICM-Measure signal) to capture freq of external event(connect external component output to timer input pin and when specific event is received by timer input pin then timer will note the current timer value). Once input event is occourred then timer will copy its current value in Capture/Compare Register(CCR)
+3. Output Compare Mode(OCM- Generate signal) to create/control external signal. Used value configured in CCR and once the timer value is exactly same as CCR value(even though ARR value is still not reached) then timer will change the output value of attached pin. It is subset of time base generator because user want to do anything when CCR value is reached but ARR is not
 4. One Pulse Mode (OPM)
 5. To generate PWM
 
