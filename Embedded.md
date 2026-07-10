@@ -61,8 +61,7 @@ if we want delay for 10 cycles then we will load 9 in register then total delay 
 
 ## load register value computation when you have delay
 ```
-Delay(in Hz) = NumOfTick/SYSCLK
-Delay(in seconds) = SYSCLK/NumOfTick
+Delay(in seconds) = NumOfTick/SYSCLK
 
 for 1ms(0.001sec) delay,
 N(NumOfTick) =  0.001x16000000 = 16000
