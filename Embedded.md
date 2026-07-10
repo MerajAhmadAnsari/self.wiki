@@ -1,5 +1,11 @@
 
 ***
+# Create LL API project in STM32IDE from scratch
+* create empty project
+* add following dependencies-
+`````
+
+
 # CubeMx
 ## Pinout view indication
 * Green:A pin is selected for use with a specific peripheral and the peripheral is enabled.
