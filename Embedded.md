@@ -2,9 +2,18 @@
 ***
 # Create LL API project in STM32IDE from scratch
 * create empty project
-* add following dependencies-
-`````
+* Add following dependencies in Properties -> C/C++General -> Includes ->Filesystem -
+```
+Drivers\CMSIS\Include
+Drivers\CMSIS\Device\ST\STM32L4xx\Include
+Drivers\STM32L4xx_HAL_Driver\Inc
+```
 
+* Include device specific syembols Properties -> C/C++General -> Symbols -
+```
+USE_FULL_LL_DRIVERS
+STM32<Series id><3 digit identifier>xE  // e.g - STM32F411xE
+```
 
 # CubeMx
 ## Pinout view indication
