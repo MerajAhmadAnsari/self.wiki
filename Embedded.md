@@ -523,7 +523,8 @@ SYSCLK-----> AHB Prescaler-------------->HCLK----------->
 ```
 ## Update event(counter expiry) time
 ```
-For base timer -  update event(in Hz) or when counter flag will be raised = (Timer or APBX clk)/[(Prescaler or TIM_PSC +1)* (Period or TIM_ARR + 1)]
+For base timer -  
+          update event(in sec) = (Timer or APBX clk)/[(Prescaler or TIM_PSC +1)* (Period or TIM_ARR + 1)]
 e.g. lets say-
 timer clock = APB1 clock    = 48MHZ
 Prescaler   = TIM_PSC value = 47999 + 1 
