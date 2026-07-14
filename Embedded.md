@@ -566,9 +566,9 @@ For Advanced timer -  update event or when counter flag will be raised = (Timer 
 ```
 1. enable clock access to timer peripheral
 2. set the pre-scaler
-3. set output comapre mode
-4. enable channel where do you want to redirect timer output
-5. set ARR value
+3. set ARR value
+4. set output comapre mode
+5. enable channel where do you want to redirect timer output
 6. reset counter
 7. enable timer
 ```
