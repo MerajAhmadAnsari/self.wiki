@@ -524,7 +524,7 @@ SYSCLK-----> AHB Prescaler-------------->HCLK----------->
 ## Update event(counter expiry) time
 ```
 For base timer -  
-          update event(in sec) = (Timer or APBX clk)/[(Prescaler or TIM_PSC +1)* (Period or TIM_ARR + 1)]
+          update event(in Hz) = (Timer or APBX clk)/[(Prescaler or TIM_PSC +1)* (Period or TIM_ARR + 1)]
 e.g. lets say-
 timer clock = APB1 clock    = 48MHZ
 Prescaler   = TIM_PSC value = 47999 + 1 
@@ -544,12 +544,43 @@ For Advanced timer -  update event or when counter flag will be raised = (Timer 
 * Simple timer is referenced by **TIM_HandleTypeDef** and **TIM_Base_InitTypeDef**
 
 ### LL API-
+#### Basic timer
+* timer config
+```
 1. enable clock access to timer peripheral
 2. set the pre-scaler
 3. set ARR value
-4. enable timer module
+4. enable timer
+```
+
+* timer expiry check
+```
 5. check timer expiry flag
 6. clear expiry flag so that timer can run again
+```
+
+#### Output compare mode timer
+* Idea is to connect give output to external channel whenever timer is getting invalidated
+* find the GPIO channel where timer output want to be redirected
+* timer config
+```
+1. enable clock access to timer peripheral
+2. set the pre-scaler
+3. set output comapre mode
+4. enable channel where do you want to redirect timer output
+5. set ARR value
+6. reset counter
+7. enable timer
+```
+
+* GPIO configuration to automatic receive timer expiry high output
+```
+1. Enable GPIO clock
+2. set GPIO mode alternate
+3. set Alternate function if GPIO support receiving of timer output
+```
+
+#### Input Capture compare mode timer
 
 # DMA(Generic info, vary based on board)
 * Why DMA - Without DMA for every data transfer(from peripherals to memory) MCU Core need to be involved causing unnecessary slowness.
